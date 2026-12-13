@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cálculo a la mano</title>
-<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales (campo de pendientes, condiciones iniciales, clasificación), derivadas (f′ simbólica, tangente y secantes, aproximación lateral, indeterminaciones con L’Hôpital) e integrales (primitiva simbólica comprobada, integral definida e impropia, área sombreada y sumas de Riemann con Simpson). Teclado de símbolos con vista previa. Diseño blanco minimalista con acento verde.">
+<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales (campo de pendientes y clasificación), derivadas (tangente, secantes, aproximación lateral), integrales (primitiva comprobada, impropias, sumas de Riemann) y límites (laterales, en el infinito, indeterminaciones con L’Hôpital, tipos de discontinuidad y definición ε–δ en la gráfica). Teclado de símbolos con vista previa. Diseño blanco minimalista con acento verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ button:hover{border-color:var(--mut)}
   <button class="x" id="sbx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="nm"><span class="dot"></span>Cálculo a la mano</div>
   <small>Secciones</small>
-  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites<span class=pr>Pronto</span></a><a href="#series" data-s="series"><span class="si">Σ</span>Series<span class=pr>Pronto</span></a></nav>
+  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series<span class=pr>Pronto</span></a></nav>
   <div class="ft">Herramientas para practicar cálculo.</div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -344,6 +344,71 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
   </div>
 </section>
 <footer class="wrap">La primitiva se calcula de forma simbólica con nerdamer y se comprueba derivándola. La integral definida se calcula numéricamente (cuadratura doble exponencial) y, cuando se puede, con el teorema fundamental del cálculo.</footer>
+</div>
+<div class="view" id="v-lim" hidden>
+<style>
+.lrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-top:12px}
+.lrow label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
+.lrow label input{width:7.5em;height:44px;border:1.5px solid var(--g);background:var(--gs);border-radius:10px;padding:0 10px;font-family:var(--mono);font-size:16px}
+.ed{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:12px}
+.ed .hs{min-width:200px}
+.ed label.ck{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}
+.ed label.ck input{accent-color:var(--g);width:18px;height:18px;margin:0}
+.res{font-size:22px;margin-top:6px;overflow-x:auto;padding:4px 0}
+.lat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.lat div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}
+.lat b{display:block;font-family:var(--mono);font-size:17px;color:var(--ink);font-weight:500}
+</style>
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>Límites</div>
+  <h1>Calcula límites, laterales e indeterminaciones</h1>
+  <form class="eq" id="l-fm" autocomplete="off">
+    <span>lim</span>
+    <input id="l-eq" value="sen(x)/x" spellcheck="false" autocapitalize="off" aria-label="Función f(x)">
+    <button type="submit">Calcular</button>
+  </form>
+  <div class="lrow">
+    <label>x tiende a<input id="l-a" value="0" inputmode="text"></label>
+    <div class="seg" role="group" aria-label="Dirección" id="l-dir"><button type="button" data-d="B" class="on">Ambos lados</button><button type="button" data-d="L">Por la izquierda (a⁻)</button><button type="button" data-d="R">Por la derecha (a⁺)</button></div>
+  </div>
+  <div class="pv" aria-live="polite"><small>Así se lee</small><span id="l-pv"></span></div>
+  <div class="kp" id="l-kp" aria-label="Teclado de símbolos"></div>
+  <button type="button" class="mf" id="l-mf" aria-expanded="false">Más funciones ▾</button>
+  <div class="kp kp2" id="l-kp2" aria-label="Más funciones"></div>
+  <div id="l-err" class="derr" role="alert"></div>
+  <div class="help">El punto puede ser un número, pi, e, inf o -inf.</div>
+  <div class="ex" id="l-ex" aria-label="Ejemplos"></div>
+</header>
+<main class="wrap main">
+  <section aria-label="Gráfica">
+    <div class="ed">
+      <label class="ck"><input type="checkbox" id="l-sed">Ver la definición ε–δ</label>
+      <div class="hs"><label for="l-e">ε = <b id="l-ev">0.5</b></label><input type="range" id="l-e" min="-2" max="0.3" step="0.01" value="-0.3"></div>
+    </div>
+    <div class="cv"><canvas id="l-cv" role="img" aria-label="Gráfica de f cerca del punto, con el valor del límite"></canvas><div class="zb"><button id="l-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="l-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="l-zh" type="button" aria-label="Vista inicial" title="Inicio: ver todo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
+    <div class="lg"><span><i style="background:var(--g)"></i>f(x)</span><span><i style="background:var(--ink)"></i>Valor del límite</span><span><i style="background:#9c36b5"></i>Acercándose por la izquierda</span><span><i style="background:#e8590c"></i>Por la derecha</span></div>
+    <div class="sl" id="l-sl"></div>
+    <div class="bar"><span id="l-rd">Arrastra para moverte · rueda o pellizco para zoom</span></div>
+  </section>
+  <section class="side" aria-label="Resultado">
+    <h2>Resultado</h2>
+    <div class="cl">
+      <div class="it y" id="l-card"><b>Límite</b><div class="res" id="l-res"></div><div class="vt" id="l-st"></div>
+        <div class="lat" id="l-lat"></div></div>
+      <div class="it"><b>Qué pasa en el punto</b><p id="l-cls" style="margin:6px 0 0;font-size:15px;color:var(--ink)"></p></div>
+    </div>
+  </section>
+</main>
+<section class="wrap data" aria-label="Cómo se resuelve">
+  <h2>Cómo se resuelve</h2>
+  <div class="ind" id="l-how"></div>
+  <div class="tb"><h2>Tabla de aproximación</h2>
+    <p class="nt">Se evalúa f cada vez más cerca del punto. Si los valores se juntan en un número, ese es el límite.</p>
+    <div class="scroll"><table id="l-tab"></table></div>
+    <p class="cc" id="l-cc"></p>
+  </div>
+</section>
+<footer class="wrap">Los límites laterales se estiman numéricamente evaluando f cada vez más cerca del punto, con aceleración de Aitken. La regla de L’Hôpital se aplica con derivadas simbólicas. Tómalo como guía.</footer>
 </div>
 <div class="view wrap" id="v-soon" hidden><div class="soon"><div class="si" id="so-ic"></div><h1 id="so-t"></h1><p id="so-d"></p><a href="#edo">Ir a ecuaciones diferenciales</a></div></div>
 </div>
@@ -1124,14 +1189,235 @@ addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);
 </script>
 <script>
 {
-const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", "Límites con tabla de aproximación, límites laterales y su gráfica."], ["series", "Series", "Σ", "Series de Taylor y Maclaurin, sumas parciales y criterios de convergencia."]];
+const C=window.CK,M=window.math,$=id=>document.getElementById(id);
+if(C&&M){
+const{prep,esc,fmt,texH,lab,KX,step,has}=C;
+const inp=$('l-eq'),cv=$('l-cv'),ctx=cv.getContext('2d');
+let f=null,node=null,geo=null,dir='B',home=null,tm,R={};
+const st={xa:-5,xb:5,ya:-2,yb:2,a:0,eps:10**-0.3};
+const ev=c=>x=>{try{const v=c.evaluate({x});return typeof v==='number'?v:NaN}catch(e){return NaN}};
+const tex=n=>n.toTex({parenthesis:'auto',implicit:'hide',handler:texH});
+const kat=(el,t)=>{if(window.katex)katex.render(t,el,{throwOnError:false});else el.textContent=t};
+const fL=v=>v===Infinity?'+∞':v===-Infinity?'−∞':isNaN(v)?'no existe':fmt(v);
+const tL=v=>v===Infinity?'+\\infty':v===-Infinity?'-\\infty':fmt(v);
+const clean=v=>Math.abs(v)<1e-9?0:Math.abs(v-Math.round(v))<1e-6*(1+Math.abs(v))?Math.round(v):+v.toPrecision(9);
+const near=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<=1e-5*(1+Math.abs(a)+Math.abs(b)));
+
+let cp=[inp.value.length,inp.value.length];
+const sv=()=>{if(inp.selectionStart!=null)cp=[inp.selectionStart,inp.selectionEnd]};
+['keyup','click','select'].forEach(e=>inp.addEventListener(e,sv));
+inp.addEventListener('pointerdown',()=>{inp.inputMode='text'});
+const coarse=matchMedia('(pointer:coarse)').matches;
+function place(p){cp=[p,p];if(coarse)inp.inputMode='none';inp.focus({preventScroll:true});try{inp.setSelectionRange(p,p)}catch(e){}}
+function changed(){inp.dispatchEvent(new Event('input'))}
+function put(t,off,wrap){const[s,e]=cp,v=inp.value,sel=v.slice(s,e);let ins=t,pos;
+  if(wrap&&sel){const i=t.indexOf('()');ins=t.slice(0,i+1)+sel+t.slice(i+1);pos=s+ins.length-(t.indexOf('()')!==t.lastIndexOf('()')?1:0)}
+  else pos=s+ins.length+(off||0);
+  inp.value=v.slice(0,s)+ins+v.slice(e);place(pos);changed()}
+const ACT={'←':()=>place(Math.max(0,cp[0]-1)),'→':()=>place(Math.min(inp.value.length,cp[1]+1)),
+  '⌫':()=>{let[s,e]=cp;const v=inp.value;if(s===e){if(!s)return;s--}inp.value=v.slice(0,s)+v.slice(e);place(s);changed()},
+  'C':()=>{inp.value='';place(0);changed()}};
+const K=[['x','x'],['x²','^2'],['xⁿ','^()',-1],['a/b','()/()',-4,1],['√','sqrt()',-1,1],['(','('],[')',')'],['+','+',0,0,'o'],['−','-',0,0,'o'],['×','*',0,0,'o'],['÷','/',0,0,'o'],['.','.'],
+  ['eˣ','exp()',-1,1],['ln','ln()',-1,1],['sen','sen()',-1,1],['cos','cos()',-1,1],['tan','tan()',-1,1],['|x|','abs()',-1,1],['π','pi'],['e','e'],['←'],['→'],['⌫',0,0,0,'a'],['C',0,0,0,'a']];
+const n1=K.length;K.push(...KX);
+const kb=(k,i)=>`<button type="button" data-i="${i}"${k[4]?` class="${k[4]}"`:''} aria-label="${esc(k[0])}">${lab[k[0]]||esc(k[0])}</button>`;
+$('l-kp').innerHTML=K.slice(0,n1).map(kb).join('');
+$('l-kp2').innerHTML=K.slice(n1).map((k,i)=>kb(k,i+n1)).join('');
+for(const id of['l-kp','l-kp2']){$(id).addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=K[+b.dataset.i];if(ACT[k[0]])ACT[k[0]]();else put(k[1],k[2],k[3])})}
+$('l-mf').addEventListener('click',()=>{const on=$('l-kp2').classList.toggle('on');$('l-mf').setAttribute('aria-expanded',on);$('l-mf').textContent=on?'Menos funciones ▴':'Más funciones ▾'});
+
+function pt(){const s=String($('l-a').value).trim().replace(/∞|infinito|infinity|\binf\b/gi,'Infinity');try{const v=M.evaluate(prep(s));if(typeof v==='number'&&!isNaN(v))return v}catch(e){}return NaN}
+const sup=()=>dir==='L'?'^{-}':dir==='R'?'^{+}':'';
+function preview(){const el=$('l-pv');try{const a=pt();kat(el,`\\lim_{x\\to ${isNaN(a)?'a':tL(a)}${isFinite(a)?sup():''}} `+tex(M.parse(prep(inp.value))))}catch(e){el.innerHTML='<span style="color:var(--mut);font-size:14px">Sigue escribiendo…</span>'}}
+inp.addEventListener('input',()=>{sv();preview();clearTimeout(tm);tm=setTimeout(()=>run(true),600)});
+
+const EX=[['sen(x)/x','0'],['(x^2-1)/(x-1)','1'],['(1-cos(x))/x^2','0'],['(exp(x)-1)/x','0'],['(1+1/x)^x','inf'],['(3x^2+1)/(2x^2-x)','inf'],['sqrt(x^2+x)-x','inf'],['ln(x)/x','inf'],['x*ln(x)','0'],['x^x','0'],['1/x','0'],['abs(x)/x','0'],['sen(1/x)','0'],['x*sen(1/x)','0'],['exp(-x)*x^3','inf'],['(1+x)^(1/x)','0']];
+$('l-ex').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}">${esc(e[0])}  →  ${esc(e[1])}</button>`).join('');
+$('l-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=EX[+b.dataset.i];inp.value=x[0];$('l-a').value=x[1];home=null;
+  if(x[0]==='x*ln(x)'||x[0]==='x^x'){dir='R';$('l-dir').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z.dataset.d==='R'))}else{dir='B';$('l-dir').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z.dataset.d==='B'))}run(true)});
+
+const XS=(a,s)=>a===Infinity?[1e2,1e3,1e4,1e5,1e6,1e7,1e8]:a===-Infinity?[-1e2,-1e3,-1e4,-1e5,-1e6,-1e7,-1e8]:[1e-2,1e-3,1e-4,1e-5,1e-6,1e-7,1e-8].map(h=>a+s*h*(1+Math.abs(a)));
+function est(t){if(t.every(z=>z===Infinity))return{v:Infinity};if(t.every(z=>z===-Infinity))return{v:-Infinity};if(!t.every(isFinite))return{v:NaN};
+  const[Q,P,L]=t,d1=P-Q,d2=L-P,sg=Math.sign(L)===Math.sign(P)&&Math.sign(P)===Math.sign(Q);
+  if(Math.abs(L)>1e5&&Math.abs(L)>Math.abs(P)*1.5&&Math.abs(P)>Math.abs(Q)*1.5)return{v:Math.sign(L)*Infinity};
+  if(Math.abs(L)>5&&sg&&Math.abs(L)>Math.abs(P)&&Math.abs(P)>Math.abs(Q)&&Math.abs(d2)>=0.8*Math.abs(d1)&&Math.abs(d2)>1e-3)return{v:Math.sign(L)*Infinity};
+  if(Math.abs(d2)<=1e-9*(1+Math.abs(L)))return{v:L,x:1};
+  if(Math.abs(d2)<0.9*Math.abs(d1)&&Math.sign(d1)===Math.sign(d2)){const den=d2-d1,e=Math.abs(den)>1e-300?L-d2*d2/den:L;return{v:Math.abs(e)<1e-7?0:e}}
+  if(Math.abs(d2)<=1e-6*(1+Math.abs(L)))return{v:L};
+  return{v:NaN}}
+function lim(g,a,s){const v=XS(a,s).map(g),W=e=>est(v.slice(e-2,e+1)),last=W(6);
+  if(Math.abs(last.v)===Infinity){const p=W(5);return p.v===last.v||Math.abs(p.v)>1e4&&Math.sign(p.v)===Math.sign(last.v)?last.v:NaN}
+  if(last.x)return clean(last.v);
+  for(let e=6;e>=3;e--){const A=W(e),B=W(e-1);if(isFinite(A.v)&&isFinite(B.v)&&Math.abs(A.v-B.v)<=1e-4*(1+Math.abs(A.v)))return clean(A.v)}
+  return NaN}
+const why=(g,a,s)=>{const v=XS(a,s).map(g);return v.filter(z=>isNaN(z)).length>=3?'undef':'osc'};
+
+function form(a){let n=node;while(n.type==='ParenthesisNode')n=n.content;
+  const g=q=>ev(q.compile()),at=q=>{const G=g(q);if(isFinite(a)){const v=G(a);if(isFinite(v)||Math.abs(v)===Infinity)return v;const r=lim(G,a,1);return isNaN(r)?lim(G,a,-1):r}return lim(G,a,1)};
+  const kind=v=>isNaN(v)?'?':!isFinite(v)?'∞':Math.abs(v)<1e-9?'0':Math.abs(v-1)<1e-9?'1':'k';
+  if(n.type!=='OperatorNode'||n.args.length!==2)return null;const A=n.args,k=A.map(q=>kind(at(q)));
+  if(n.op==='/'){if(k[0]==='0'&&k[1]==='0')return{t:'0/0',num:A[0],den:A[1]};if(k[0]==='∞'&&k[1]==='∞')return{t:'∞/∞',num:A[0],den:A[1]};if(k[1]==='0'&&(k[0]==='k'||k[0]==='1'))return{t:'k/0'}}
+  if(n.op==='*'&&k.includes('0')&&k.includes('∞'))return{t:'0·∞'};
+  if(n.op==='-'||n.op==='+'){const v=A.map(at);if(v.every(z=>Math.abs(z)===Infinity)&&((n.op==='-'&&v[0]===v[1])||(n.op==='+'&&v[0]===-v[1])))return{t:'∞ − ∞'}}
+  if(n.op==='^'){const s=k.join(',');if(s==='1,∞')return{t:'1^∞'};if(s==='0,0')return{t:'0^0'};if(s==='∞,0')return{t:'∞^0'}}
+  return null}
+function lhop(num,den,a,s){const out=[];let u=num,v=den;
+  for(let i=0;i<3;i++){let du,dv;try{du=M.simplify(M.derivative(u,'x'));dv=M.simplify(M.derivative(v,'x'))}catch(e){break}
+    const G=ev(M.parse('('+du.toString()+')/('+dv.toString()+')').compile());const r=lim(G,a,s[1]),l=isFinite(a)?lim(G,a,s[0]):r;out.push({du,dv,r,l});
+    const kd=q=>{const G=ev(q.compile()),x=isFinite(a)?lim(G,a,1):lim(G,a,1);return isFinite(x)?(Math.abs(x)<1e-9?'0':'k'):'∞'};const A=kd(du),B=kd(dv);
+    if(!((A==='0'&&B==='0')||(A==='∞'&&B==='∞')))break;u=du;v=dv}
+  return out}
+
+function recog(v){if(!isFinite(v)||Math.abs(v)<1e-12)return'';const CS=[['',1],['e',Math.E],['π',Math.PI],['√2',Math.SQRT2],['√3',Math.sqrt(3)],['1/e',1/Math.E],['ln 2',Math.LN2]];
+  for(const[s,c]of CS)for(let q=1;q<=12;q++){const p=Math.round(v/c*q);if(p!==0&&Math.abs(p)<=200&&Math.abs(v-p*c/q)<1e-7*(1+Math.abs(v))){if(s===''&&q===1)return'';const g=(x,y)=>y?g(y,x%y):x,d=g(Math.abs(p),q),P=p/d,Q=q/d;if(s==='')return Q===1?'':`${P<0?'−':''}${Math.abs(P)}/${Q}`;const co=Math.abs(P)===1?'':String(Math.abs(P));return`${P<0?'−':''}${co}${s}${Q===1?'':'/'+Q}`}}
+  return''}
+
+function deltaFor(a,L,e){const ok=d=>{for(let i=1;i<=240;i++){const t=d*i/240;for(const s of(dir==='L'?[-1]:dir==='R'?[1]:[-1,1])){const y=f(a+s*t);if(!isFinite(y)||Math.abs(y-L)>=e)return false}}return true};
+  const D=Math.max(st.xb-st.xa,1);if(ok(D))return D;if(!ok(1e-9))return NaN;let lo=1e-9,hi=D;for(let k=0;k<50;k++){const m=Math.sqrt(lo*hi);if(ok(m))lo=m;else hi=m}return lo}
+function nFor(a,L,e){const sg=a>0?1:-1,ok=N=>{for(let i=0;i<=300;i++){const x=sg*N*Math.pow(1e3,i/300);const y=f(x);if(!isFinite(y)||Math.abs(y-L)>=e)return false}return true};
+  if(ok(1e-3))return 0;if(!ok(1e7))return NaN;let lo=1e-3,hi=1e7;for(let k=0;k<60;k++){const m=Math.sqrt(lo*hi);if(ok(m))hi=m;else lo=m}return sg*hi}
+
+function analyze(){const a=st.a,fin=isFinite(a);
+  const ll=fin?lim(f,a,-1):NaN,lr=fin?lim(f,a,1):NaN,li=fin?NaN:lim(f,a,1);
+  let L,ex=true,msg='';
+  if(!fin){L=li;ex=!isNaN(L)}
+  else if(dir==='L'){L=ll;ex=!isNaN(L)}else if(dir==='R'){L=lr;ex=!isNaN(L)}
+  else{if(!isNaN(ll)&&!isNaN(lr)&&near(ll,lr)){L=ll}else if(isNaN(ll)&&!isNaN(lr)&&why(f,a,-1)==='undef'){L=lr;msg='f solo está definida a la derecha de a, así que el límite es el lateral derecho.'}else if(isNaN(lr)&&!isNaN(ll)&&why(f,a,1)==='undef'){L=ll;msg='f solo está definida a la izquierda de a, así que el límite es el lateral izquierdo.'}else{L=NaN;ex=false}}
+  R.L=L;R.ll=ll;R.lr=lr;
+  const lhs=`\\lim_{x\\to ${tL(a)}${fin?sup():''}} ${tex(node)}`,card=$('l-card'),stt=$('l-st');card.className='it y';
+  if(ex&&!isNaN(L)){kat($('l-res'),`${lhs} = ${tL(L)}`);const rc=recog(L);stt.className='vt ok';stt.textContent=(Math.abs(L)===Infinity?'El límite es infinito: f crece sin cota (técnicamente el límite no existe como número). ':'')+(rc?`Valor exacto probable: ${rc}. `:'')+msg}
+  else{card.className='it warn';kat($('l-res'),`${lhs}\\ \\text{no existe}`);stt.className='vt bad';
+    const ws=fin?[why(f,a,-1),why(f,a,1)]:[why(f,a,1)];
+    stt.textContent=fin&&dir==='B'&&!isNaN(ll)&&!isNaN(lr)?`Los límites laterales son distintos (${fL(ll)} y ${fL(lr)}), así que el límite no existe.`:ws.includes('osc')?'f oscila sin acercarse a ningún número: el límite no existe.':'f no está definida cerca del punto.'}
+  $('l-lat').innerHTML=fin?`<div>Por la izquierda<b>${esc(fL(ll))}</b></div><div>Por la derecha<b>${esc(fL(lr))}</b></div>`:'';
+  let cls;const fa=fin?f(a):NaN;
+  if(!fin)cls=isFinite(L)?`Cuando x → ${fL(a)}, f se acerca a ${fmt(L)}: hay una asíntota horizontal y = ${fmt(L)}.`:Math.abs(L)===Infinity?`Cuando x → ${fL(a)}, f crece sin límite hacia ${fL(L)}: no hay asíntota horizontal de ese lado.`:`Cuando x → ${fL(a)}, f no se acerca a ningún valor (oscila).`;
+  else{const both=!isNaN(ll)&&!isNaN(lr);
+    if(isFinite(fa)&&both&&near(ll,fa)&&near(lr,fa))cls=`f es continua en x = ${fmt(a)}: el límite coincide con f(a) = ${fmt(fa)}, por eso basta sustituir.`;
+    else if(both&&isFinite(ll)&&near(ll,lr))cls=`Discontinuidad removible (evitable) en x = ${fmt(a)}: el límite existe (${fmt(ll)}) pero ${isFinite(fa)?`f(a) = ${fmt(fa)} es distinto`:'f(a) no está definida'}. Hay un “hueco” en la gráfica.`;
+    else if(Math.abs(ll)===Infinity||Math.abs(lr)===Infinity)cls=`Discontinuidad infinita: hay una asíntota vertical en x = ${fmt(a)}.`;
+    else if(both&&isFinite(ll)&&isFinite(lr))cls=`Discontinuidad de salto en x = ${fmt(a)}: la gráfica brinca de ${fmt(ll)} a ${fmt(lr)}.`;
+    else if(isNaN(ll)&&why(f,a,-1)==='undef'&&isFinite(lr))cls=`f solo existe a la derecha de x = ${fmt(a)}${isFinite(fa)&&near(lr,fa)?' y es continua por la derecha':''}.`;
+    else if(isNaN(lr)&&why(f,a,1)==='undef'&&isFinite(ll))cls=`f solo existe a la izquierda de x = ${fmt(a)}.`;
+    else cls=`Discontinuidad esencial en x = ${fmt(a)}: f oscila y no se acerca a ningún número.`}
+  $('l-cls').textContent=cls;
+  how(a,fa);table(a);info()}
+
+function how(a,fa){const out=[],box=(t,h)=>`<div class="f">${t?`<small>${t}</small>`:''}<div>${h}</div></div>`,K=t=>{const s=document.createElement('span');kat(s,t);return s.outerHTML};
+  if(isFinite(a)&&isFinite(fa)&&isFinite(R.L)&&near(R.L,fa))out.push(box('1. Sustitución directa',`f(${esc(fmt(a))}) = ${esc(fmt(fa))}. Como f es continua ahí, el límite es simplemente f(a).`));
+  else{const fr=form(a);
+    if(!fr)out.push(box('1. Sustitución directa',isFinite(a)?`Al sustituir x = ${esc(fmt(a))} f no da un número${isFinite(fa)?` igual al límite (f(a) = ${esc(fmt(fa))})`:''}, así que se analiza cómo se comporta cerca del punto (tabla de abajo).`:`No se puede sustituir ∞: se analiza qué pasa con f para x cada vez más ${a>0?'grande':'negativa'}.`));
+    else{const T={'0/0':'\\dfrac{0}{0}','∞/∞':'\\dfrac{\\infty}{\\infty}','k/0':'\\dfrac{k}{0}','0·∞':'0\\cdot\\infty','∞ − ∞':'\\infty-\\infty','1^∞':'1^{\\infty}','0^0':'0^{0}','∞^0':'\\infty^{0}'};
+      const H={'0/0':'Es una indeterminación: no dice nada todavía. Se resuelve factorizando y simplificando, racionalizando o con la regla de L’Hôpital.','∞/∞':'Es una indeterminación. Se resuelve dividiendo entre la potencia más alta o con L’Hôpital.','k/0':'No es indeterminación: un número distinto de 0 entre algo que tiende a 0 da ±∞. Revisa el signo de cada lado.','0·∞':'Es una indeterminación. Reescribe u·v = u / (1/v) para llegar a 0/0 o ∞/∞ y usar L’Hôpital.','∞ − ∞':'Es una indeterminación. Busca un denominador común o multiplica por el conjugado (racionalizar).','1^∞':'Es una indeterminación. Escribe uᵛ = e^(v·ln u) y calcula el límite de v·ln u. Así sale, por ejemplo, el número e.','0^0':'Es una indeterminación. Escribe uᵛ = e^(v·ln u) y calcula el límite de v·ln u.','∞^0':'Es una indeterminación. Escribe uᵛ = e^(v·ln u) y calcula el límite de v·ln u.'}[fr.t];
+      out.push(box('1. Sustitución directa',`Al sustituir queda la forma ${K(T[fr.t])}. ${esc(H)}`));
+      if(fr.num){const s=dir==='L'?[-1,-1]:dir==='R'?[1,1]:[-1,1],steps=lhop(fr.num,fr.den,a,s);let h='';const lv=q=>!isNaN(q.r)&&!isNaN(q.l)&&near(q.r,q.l)?tL(q.r):isNaN(q.r)&&isNaN(q.l)?'?':`${tL(q.l)}\\ (\\text{izq.}),\\ ${tL(q.r)}\\ (\\text{der.})`;
+        steps.forEach((q,i)=>{h+=`<div style="margin:6px 0">${i?'Sigue indeterminado, se aplica otra vez: ':''}${K(`\\lim_{x\\to ${tL(a)}}\\dfrac{${tex(q.du)}}{${tex(q.dv)}} = ${lv(q)}`)}</div>`});
+        if(h)out.push(box('2. Regla de L’Hôpital: deriva arriba y abajo por separado',h))}}}
+  if(isFinite(a))out.push(box((out.length+1)+'. Límites laterales',`Por la izquierda ${esc(fL(R.ll))} y por la derecha ${esc(fL(R.lr))}. ${!isNaN(R.ll)&&!isNaN(R.lr)?(near(R.ll,R.lr)?'Coinciden, así que el límite existe.':'No coinciden, así que el límite (por ambos lados) no existe.'):''}`));
+  $('l-how').innerHTML=out.join('')}
+
+function table(a){const q=v=>isFinite(v)?String(+v.toPrecision(9)):v===Infinity?'+∞':v===-Infinity?'−∞':'—';
+  if(isFinite(a)){const ks=[1,2,3,4,5,6,7],sc=1+Math.abs(a);
+    $('l-tab').innerHTML='<thead><tr><th>x por la izquierda</th><th>f(x)</th><th>x por la derecha</th><th>f(x)</th></tr></thead><tbody>'+ks.map(k=>{const h=10**-k*(Math.abs(a)>1?sc:1),xl=a-h,xr=a+h;return`<tr><td>${q(xl)}</td><td>${q(f(xl))}</td><td>${q(xr)}</td><td>${q(f(xr))}</td></tr>`}).join('')+`<tr class="k"><td>x → ${esc(fmt(a))}⁻</td><td>${esc(fL(R.ll))}</td><td>x → ${esc(fmt(a))}⁺</td><td>${esc(fL(R.lr))}</td></tr></tbody>`}
+  else{const sg=a>0?1:-1,ks=[1,2,3,4,5,6,7,8];$('l-tab').innerHTML='<thead><tr><th>x</th><th>f(x)</th></tr></thead><tbody>'+ks.map(k=>{const x=sg*10**k;return`<tr><td>${q(x)}</td><td>${q(f(x))}</td></tr>`}).join('')+`<tr class="k"><td>x → ${esc(fL(a))}</td><td>${esc(fL(R.L))}</td></tr></tbody>`}
+  const cc=$('l-cc');cc.className='cc'+(isNaN(R.L)?' bad':'');
+  cc.textContent=isNaN(R.L)?'Los valores no se juntan en un solo número, por eso el límite no existe.':Math.abs(R.L)===Infinity?`Los valores crecen sin cota: el límite es ${fL(R.L)}.`:`Los valores se juntan en ${fmt(R.L)}: ese es el límite.`}
+
+function info(){const a=st.a,L=R.L,e=st.eps,p=[];$('l-ev').textContent=fmt(+e.toPrecision(3));R.d=NaN;R.N=NaN;
+  if($('l-sed').checked){if(isFinite(L)){if(isFinite(a)){const d=deltaFor(a,L,e);R.d=d;p.push(isFinite(d)?`Con ε = ${fmt(+e.toPrecision(3))} basta δ = ${fmt(+d.toPrecision(3))}: si 0 < |x − a| < δ, entonces |f(x) − L| < ε.`:'No se encontró δ: cerca del punto f no se queda dentro de la franja.')}
+      else{const N=nFor(a,L,e);R.N=N;p.push(isFinite(N)?`Con ε = ${fmt(+e.toPrecision(3))} basta N = ${fmt(+N.toPrecision(3))}: si x ${a>0?'>':'<'} N, entonces |f(x) − L| < ε.`:'No se encontró N en el rango revisado.')}}
+    else p.push('La definición ε–δ aplica cuando el límite es un número.')}
+  $('l-sl').innerHTML=p.map(t=>`<span>${esc(t)}</span>`).join('')}
+
+function colors(){const p=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};return{ink:p('--ink'),mut:p('--mut'),line:p('--line'),g:p('--g'),b:p('--b'),bg:p('--bg'),w:p('--warn')}}
+const alpha=(c,a)=>c.replace(/^rgb\(([^)]+)\)$/,`rgba($1,${a})`);
+function draw(){if(!f)return;const w=cv.parentElement.clientWidth;if(w<80)return;
+  const H=Math.round(Math.min(Math.max(w*0.62,300),560)),dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr;cv.height=H*dpr;cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const{xa,xb,ya,yb}=st,Cc=colors(),L=44,Rr=12,T=12,B=30,W=w-L-Rr,Hh=H-T-B;
+  const sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;geo={L,T,W,Hh};
+  ctx.clearRect(0,0,w,H);ctx.font='11px Inter,sans-serif';
+  const tx=step((xb-xa)/(w<520?5:9)),ty=step((yb-ya)/(H<420?6:8));
+  ctx.lineWidth=1;ctx.strokeStyle=Cc.line;ctx.fillStyle=Cc.mut;ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=Math.ceil(xa/tx)*tx;x<=xb+1e-9;x+=tx){const X=Math.round(sx(x))+.5;ctx.beginPath();ctx.moveTo(X,T);ctx.lineTo(X,T+Hh);ctx.stroke();ctx.fillText(fmt(+x.toPrecision(10)),X,T+Hh+8)}
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let y=Math.ceil(ya/ty)*ty;y<=yb+1e-9;y+=ty){const Y=Math.round(sy(y))+.5;ctx.beginPath();ctx.moveTo(L,Y);ctx.lineTo(L+W,Y);ctx.stroke();ctx.fillText(fmt(+y.toPrecision(10)),L-8,Y)}
+  ctx.strokeStyle=Cc.mut;ctx.lineWidth=1.2;
+  if(ya<0&&yb>0){ctx.beginPath();ctx.moveTo(L,sy(0));ctx.lineTo(L+W,sy(0));ctx.stroke()}
+  if(xa<0&&xb>0){ctx.beginPath();ctx.moveTo(sx(0),T);ctx.lineTo(sx(0),T+Hh);ctx.stroke()}
+  ctx.save();ctx.beginPath();ctx.rect(L,T,W,Hh);ctx.clip();ctx.lineCap='round';ctx.lineJoin='round';
+  const a=st.a,Lv=R.L;
+  if($('l-sed').checked&&isFinite(Lv)){const e=st.eps;ctx.fillStyle=alpha(Cc.g,.13);ctx.fillRect(L,sy(Lv+e),W,sy(Lv-e)-sy(Lv+e));
+    ctx.fillStyle=alpha(Cc.b,.13);if(isFinite(a)&&isFinite(R.d)){const x0=dir==='R'?a:a-R.d,x1=dir==='L'?a:a+R.d;ctx.fillRect(sx(x0),T,sx(x1)-sx(x0),Hh)}
+    else if(!isFinite(a)&&isFinite(R.N)){if(a>0)ctx.fillRect(sx(R.N),T,L+W-sx(R.N),Hh);else ctx.fillRect(L,T,sx(R.N)-L,Hh)}}
+  const N=Math.max(400,Math.round(W*3));ctx.strokeStyle=Cc.g;ctx.lineWidth=3;ctx.beginPath();let on=false,pY=0;
+  for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,y=f(x);if(!isFinite(y)){on=false;continue}const Y=sy(y);if(Math.abs(Y)>1e5){on=false;continue}if(on&&Math.abs(Y-pY)>Hh*1.5)on=false;on?ctx.lineTo(sx(x),Y):ctx.moveTo(sx(x),Y);on=true;pY=Y}ctx.stroke();
+  ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.strokeStyle=Cc.ink;
+  if(isFinite(Lv)){ctx.beginPath();ctx.moveTo(L,sy(Lv));ctx.lineTo(L+W,sy(Lv));ctx.stroke()}
+  if(isFinite(a)){ctx.strokeStyle=Cc.mut;ctx.beginPath();ctx.moveTo(sx(a),T);ctx.lineTo(sx(a),T+Hh);ctx.stroke()}
+  ctx.setLineDash([]);
+  const dot=(x,y,r,col,hollow)=>{if(!isFinite(x)||!isFinite(y))return;ctx.beginPath();ctx.arc(sx(x),sy(y),r,0,7);if(hollow){ctx.fillStyle=Cc.bg;ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle=col;ctx.stroke()}else{ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=Cc.bg;ctx.stroke()}};
+  if(isFinite(a)){const span=(xb-xa);for(const[s,col]of[[-1,'#9c36b5'],[1,'#e8590c']]){if((dir==='L'&&s>0)||(dir==='R'&&s<0))continue;for(let k=0;k<6;k++){const x=a+s*span*0.3*Math.pow(0.55,k),y=f(x);if(isFinite(y))dot(x,y,4,col)}}
+    const fa=f(a);for(const v of[R.ll,R.lr])if(isFinite(v)&&!(isFinite(fa)&&near(v,fa)))dot(a,v,5.5,Cc.g,true);if(isFinite(fa))dot(a,fa,5.5,Cc.g)}
+  else{const sg=a>0?1:-1;for(let k=0;k<6;k++){const x=sg*(Math.abs(sg>0?xb:xa))*(0.25+0.14*k);const y=f(x);if(isFinite(y))dot(x,y,4,sg>0?'#e8590c':'#9c36b5')}}
+  ctx.restore()}
+
+function setWin(xa,xb,ya,yb){if(!(xb-xa>1e-9&&yb-ya>1e-9)||![xa,xb,ya,yb].every(isFinite))return;Object.assign(st,{xa,xb,ya,yb});draw()}
+function homeX(){const a=st.a;if(isFinite(a))return[a-5,a+5];return a>0?[-2,40]:[-40,2]}
+function fitY(){const[xa,xb]=home,ys=[];for(let i=0;i<=800;i++){const y=f(xa+(xb-xa)*i/800);if(isFinite(y))ys.push(y)}if(isFinite(R.L))ys.push(R.L);ys.sort((p,q)=>p-q);if(!ys.length){setWin(xa,xb,-5,5);return}
+  const q=t=>ys[Math.round(t*(ys.length-1))];let lo=q(0.05),hi=q(0.95);if(isFinite(R.L)){lo=Math.min(lo,R.L);hi=Math.max(hi,R.L)}if(hi-lo<1e-6){lo-=1;hi+=1}const pd=(hi-lo)*0.18;setWin(xa,xb,lo-pd,hi+pd)}
+function zoomAt(px,py,k){const{L,T,W,Hh}=geo,fx=Math.min(1,Math.max(0,(px-L)/W)),fy=Math.min(1,Math.max(0,(py-T)/Hh));
+  const wx=st.xa+fx*(st.xb-st.xa),wy=st.yb-fy*(st.yb-st.ya),rx=(st.xb-st.xa)*k,ry=(st.yb-st.ya)*k;if(rx<1e-7||rx>1e8||ry<1e-7||ry>1e8)return;
+  setWin(wx-fx*rx,wx+(1-fx)*rx,wy-(1-fy)*ry,wy+fy*ry)}
+function pan(dx,dy){const kx=(st.xb-st.xa)/geo.W,ky=(st.yb-st.ya)/geo.Hh;setWin(st.xa-dx*kx,st.xb-dx*kx,st.ya+dy*ky,st.yb+dy*ky)}
+const ctr=k=>{if(!geo)return;if(isFinite(st.a)&&st.a>st.xa&&st.a<st.xb&&isFinite(R.L)&&R.L>st.ya&&R.L<st.yb){const{L,T,W,Hh}=geo;zoomAt(L+(st.a-st.xa)/(st.xb-st.xa)*W,T+(st.yb-R.L)/(st.yb-st.ya)*Hh,k)}else zoomAt(geo.L+geo.W/2,geo.T+geo.Hh/2,k)};
+$('l-zi').addEventListener('click',()=>ctr(0.6));$('l-zo').addEventListener('click',()=>ctr(1/0.6));
+$('l-zh').addEventListener('click',()=>{home=homeX();fitY()});
+cv.addEventListener('wheel',e=>{if(!geo)return;e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?0.05:0.0018)))))},{passive:false});
+const pp=new Map();let mv=0;
+const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{if(!pp.size)mv=0;pp.set(e.pointerId,loc(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{const b=loc(e);
+  if(geo&&!pp.size&&f&&b.x>=geo.L&&b.x<=geo.L+geo.W){const x=st.xa+(b.x-geo.L)/geo.W*(st.xb-st.xa);$('l-rd').textContent=`x = ${fmt(+x.toPrecision(4))}, f(x) = ${fmt(+f(x).toPrecision(5))}`}
+  if(!pp.has(e.pointerId)||!geo)return;const a=pp.get(e.pointerId);
+  if(pp.size===1){mv+=Math.hypot(b.x-a.x,b.y-a.y);if(mv>6){cv.classList.add('dg');pan(b.x-a.x,b.y-a.y)}pp.set(e.pointerId,b)}
+  else if(pp.size===2){const o=[...pp.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(b.x-o.x,b.y-o.y);
+    const m0={x:(a.x+o.x)/2,y:(a.y+o.y)/2},m1={x:(b.x+o.x)/2,y:(b.y+o.y)/2};pp.set(e.pointerId,b);if(d1>10&&d0>10)zoomAt(m1.x,m1.y,d0/d1);pan(m1.x-m0.x,m1.y-m0.y)}});
+const up=e=>{pp.delete(e.pointerId);if(!pp.size)cv.classList.remove('dg')};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('dblclick',e=>{e.preventDefault();const p=loc(e);zoomAt(p.x,p.y,0.5)});
+
+$('l-e').addEventListener('input',e=>{st.eps=10**(+e.target.value);info();draw()});
+$('l-sed').addEventListener('change',()=>{info();draw()});
+$('l-dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dir=b.dataset.d;$('l-dir').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run(false)});
+$('l-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run(true)});
+$('l-a').addEventListener('change',()=>{home=null;run(true)});
+
+function run(fit){preview();const er=$('l-err');er.style.display='none';
+  try{const n=M.parse(prep(inp.value)),c=n.compile();c.evaluate({x:0.37});node=n;f=ev(c)}catch(e){er.textContent='No pude leer la función: '+String(e.message||e).replace('Undefined symbol','símbolo desconocido');er.style.display='block';return}
+  const a=pt();if(isNaN(a)){er.textContent='Revisa el punto al que tiende x.';er.style.display='block';return}
+  st.a=a;analyze();if(fit||!home){home=homeX();fitY()}else draw();
+  try{localStorage.setItem('lim-v1',JSON.stringify({f:inp.value,a:$('l-a').value,d:dir}))}catch(e){}}
+
+const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
+const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+try{const s=JSON.parse(localStorage.getItem('lim-v1')||'null');if(s){inp.value=s.f;$('l-a').value=s.a;if(s.d){dir=s.d;$('l-dir').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z.dataset.d===dir))}}}catch(e){}
+run(true);
+}
+}
+</script>
+<script>
+{
+const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", "Series de Taylor y Maclaurin, sumas parciales y criterios de convergencia."]];
 const $=id=>document.getElementById(id),sb=$('sb'),sc=$('scrim'),bo=$('sbo');
 const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o);bo.setAttribute('aria-expanded',o)};
 bo.addEventListener('click',()=>open(true));$('sbx').addEventListener('click',()=>open(false));sc.addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function route(){const h=location.hash.slice(1),k=S.some(s=>s[0]===h)?h:'edo',s=S.find(x=>x[0]===k);
   document.querySelectorAll('.sb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===k)&&a.setAttribute('aria-current','page'));
-  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
+  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
   if(!(k in V)){$('so-ic').textContent=s[2];$('so-t').textContent=s[1]+': muy pronto';$('so-d').textContent=s[3]}
   document.title=(k==='edo'?'Ecuaciones diferenciales':s[1])+' · Cálculo a la mano';open(false);if(h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
