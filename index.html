@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cálculo a la mano</title>
-<meta name="claude:search" content="Sitio de cálculo con panel lateral de secciones. Ecuaciones diferenciales: escribes dy/dx = f(x, y) con teclado de símbolos, grafica el campo de pendientes con curvas por condición inicial, clasifica la ecuación y da método y tabla. Derivadas: deriva f(x) de forma simbólica, grafica f, f′, tangente y secantes, aproxima por la izquierda y por la derecha, detecta esquinas y tangentes verticales e indeterminaciones con L’Hôpital. Diseño blanco minimalista con acento verde.">
+<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales (campo de pendientes, condiciones iniciales, clasificación), derivadas (f′ simbólica, tangente y secantes, aproximación lateral, indeterminaciones con L’Hôpital) e integrales (primitiva simbólica comprobada, integral definida e impropia, área sombreada y sumas de Riemann con Simpson). Teclado de símbolos con vista previa. Diseño blanco minimalista con acento verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ button:hover{border-color:var(--mut)}
   <button class="x" id="sbx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="nm"><span class="dot"></span>Cálculo a la mano</div>
   <small>Secciones</small>
-  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales<span class=pr>Pronto</span></a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites<span class=pr>Pronto</span></a><a href="#series" data-s="series"><span class="si">Σ</span>Series<span class=pr>Pronto</span></a></nav>
+  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites<span class=pr>Pronto</span></a><a href="#series" data-s="series"><span class="si">Σ</span>Series<span class=pr>Pronto</span></a></nav>
   <div class="ft">Herramientas para practicar cálculo.</div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -280,6 +280,70 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
   <div class="tb"><h2>Indeterminaciones</h2><div class="ind" id="d-ind"></div></div>
 </section>
 <footer class="wrap">f′(x) y f″(x) se calculan de forma simbólica. Los límites laterales, la tabla y la detección de indeterminaciones se calculan numéricamente, así que tómalos como guía.</footer>
+</div>
+<div class="view" id="v-int" hidden>
+<style>
+.ibd{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:12px}
+.ibd label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
+.ibd label input{width:7.5em;height:44px;border:1.5px solid var(--g);background:var(--gs);border-radius:10px;padding:0 10px;font-family:var(--mono);font-size:16px}
+.ibd .hs{min-width:180px}
+.seg.wide button{padding:0 10px}
+.big{font-size:20px;margin-top:6px;overflow-x:auto;padding:4px 0}
+.vt{font-size:14px;color:var(--mut);margin-top:4px}
+.vt.ok{color:var(--g)}
+.vt.bad{color:var(--warn)}
+.it.warn{border-color:var(--warn)}
+</style>
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>Integrales</div>
+  <h1>Integra, mira el área y compárala con sumas de Riemann</h1>
+  <form class="eq" id="i-fm" autocomplete="off">
+    <span>∫</span>
+    <input id="i-eq" value="x^2" spellcheck="false" autocapitalize="off" aria-label="Función a integrar f(x)">
+    <span style="padding:0 10px 0 0">dx</span>
+    <button type="submit">Integrar</button>
+  </form>
+  <div class="pv" aria-live="polite"><small>Así se lee</small><span id="i-pv"></span></div>
+  <div class="kp" id="i-kp" aria-label="Teclado de símbolos"></div>
+  <button type="button" class="mf" id="i-mf" aria-expanded="false">Más funciones ▾</button>
+  <div class="kp kp2" id="i-kp2" aria-label="Más funciones"></div>
+  <div id="i-err" class="derr" role="alert"></div>
+  <div class="help">Para los límites puedes usar números, pi, e o inf (infinito), por ejemplo 0 y inf.</div>
+  <div class="ex" id="i-ex" aria-label="Ejemplos"></div>
+</header>
+<main class="wrap main">
+  <section aria-label="Gráfica del área">
+    <div class="ibd">
+      <label>Desde a<input id="i-a" value="0" inputmode="text"></label>
+      <label>Hasta b<input id="i-b" value="2" inputmode="text"></label>
+      <div class="hs"><label for="i-n">Rectángulos n = <b id="i-nv">6</b></label><input type="range" id="i-n" min="1" max="100" step="1" value="6"></div>
+    </div>
+    <div class="seg wide" role="group" aria-label="Método de la suma" id="i-mt" style="margin-bottom:12px;display:inline-flex;flex-wrap:wrap"><button type="button" data-m="L">Izquierda</button><button type="button" data-m="R">Derecha</button><button type="button" data-m="M" class="on">Punto medio</button><button type="button" data-m="T">Trapecio</button><button type="button" data-m="S">Simpson</button><button type="button" data-m="N">Ninguno</button></div>
+    <div class="cv"><canvas id="i-cv" role="img" aria-label="Gráfica de f con el área bajo la curva y la suma de Riemann"></canvas><div class="zb"><button id="i-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="i-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="i-zh" type="button" aria-label="Vista inicial" title="Inicio: ver todo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
+    <div class="lg dlg"><span><i style="background:var(--g)"></i>f(x)</span><label><input type="checkbox" id="i-sar" checked><i style="background:var(--gs);border:1px solid var(--g);height:8px"></i>Área (+ verde, − roja)</label><label><input type="checkbox" id="i-srm" checked><i style="background:#e8590c"></i>Suma de Riemann</label><label><input type="checkbox" id="i-sac"><i style="background:var(--b)"></i>Área acumulada A(x)</label></div>
+    <div class="sl" id="i-sl"></div>
+    <div class="bar"><span id="i-rd">Arrastra para moverte · rueda o pellizco para zoom</span></div>
+  </section>
+  <section class="side" aria-label="Resultado">
+    <h2>Resultado</h2>
+    <div class="cl">
+      <div class="it y" id="i-dcard"><b>Integral definida</b><div class="big" id="i-def"></div><div class="vt" id="i-dst"></div></div>
+      <div class="it"><b>Primitiva (integral indefinida)</b><div class="big" id="i-ind"></div><div class="vt" id="i-ver"></div></div>
+    </div>
+    <h2 style="margin-top:24px">Técnica sugerida</h2>
+    <div class="rl" id="i-tq"></div>
+  </section>
+</main>
+<section class="wrap data" aria-label="Detalles de la integral">
+  <h2>Cómo se obtiene</h2>
+  <div class="fx" id="i-fx"></div>
+  <div class="tb"><h2>Sumas de Riemann</h2>
+    <p class="nt">Se parte [a, b] en n pedazos y se suman áreas de rectángulos (o trapecios, o parábolas en Simpson). Al crecer n, todas se acercan a la integral; Simpson y el punto medio llegan mucho más rápido.</p>
+    <div class="scroll"><table id="i-tab"></table></div>
+    <p class="cc" id="i-cc"></p>
+  </div>
+</section>
+<footer class="wrap">La primitiva se calcula de forma simbólica con nerdamer y se comprueba derivándola. La integral definida se calcula numéricamente (cuadratura doble exponencial) y, cuando se puede, con el teorema fundamental del cálculo.</footer>
 </div>
 <div class="view wrap" id="v-soon" hidden><div class="soon"><div class="si" id="so-ic"></div><h1 id="so-t"></h1><p id="so-d"></p><a href="#edo">Ir a ecuaciones diferenciales</a></div></div>
 </div>
@@ -799,14 +863,275 @@ run(true);
 </script>
 <script>
 {
-const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", "Integrales indefinidas y definidas, el área bajo la curva y las sumas de Riemann animadas."], ["limites", "Límites", "lim", "Límites con tabla de aproximación, límites laterales y su gráfica."], ["series", "Series", "Σ", "Series de Taylor y Maclaurin, sumas parciales y criterios de convergencia."]];
+const C=window.CK,M=window.math,$=id=>document.getElementById(id);
+if(C&&M){
+const{prep,esc,fmt,texH,lab,KX,step,has}=C;
+const inp=$('i-eq'),cv=$('i-cv'),ctx=cv.getContext('2d');
+let f=null,node=null,geo=null,mode='M',home=null,tm,seq=0,R={};
+const st={xa:-1,xb:3,ya:-1,yb:5,a:0,b:2,n:6};
+const ev=c=>x=>{try{const v=c.evaluate({x});return typeof v==='number'?v:NaN}catch(e){return NaN}};
+const tex=n=>n.toTex({parenthesis:'auto',implicit:'hide',handler:texH});
+const kat=(el,t)=>{if(window.katex)katex.render(t,el,{throwOnError:false});else el.textContent=t};
+const close=(a,b,t)=>Math.abs(a-b)<=t*(1+Math.abs(a)+Math.abs(b));
+const fB=v=>v===Infinity?'∞':v===-Infinity?'−∞':fmt(v);
+const tB=v=>v===Infinity?'\\infty':v===-Infinity?'-\\infty':fmt(v);
+
+let cp=[inp.value.length,inp.value.length];
+const sv=()=>{if(inp.selectionStart!=null)cp=[inp.selectionStart,inp.selectionEnd]};
+['keyup','click','select'].forEach(e=>inp.addEventListener(e,sv));
+inp.addEventListener('pointerdown',()=>{inp.inputMode='text'});
+const coarse=matchMedia('(pointer:coarse)').matches;
+function place(p){cp=[p,p];if(coarse)inp.inputMode='none';inp.focus({preventScroll:true});try{inp.setSelectionRange(p,p)}catch(e){}}
+function changed(){inp.dispatchEvent(new Event('input'))}
+function put(t,off,wrap){const[s,e]=cp,v=inp.value,sel=v.slice(s,e);let ins=t,pos;
+  if(wrap&&sel){const i=t.indexOf('()');ins=t.slice(0,i+1)+sel+t.slice(i+1);pos=s+ins.length-(t.indexOf('()')!==t.lastIndexOf('()')?1:0)}
+  else pos=s+ins.length+(off||0);
+  inp.value=v.slice(0,s)+ins+v.slice(e);place(pos);changed()}
+const ACT={'←':()=>place(Math.max(0,cp[0]-1)),'→':()=>place(Math.min(inp.value.length,cp[1]+1)),
+  '⌫':()=>{let[s,e]=cp;const v=inp.value;if(s===e){if(!s)return;s--}inp.value=v.slice(0,s)+v.slice(e);place(s);changed()},
+  'C':()=>{inp.value='';place(0);changed()}};
+const K=[['x','x'],['x²','^2'],['xⁿ','^()',-1],['a/b','()/()',-4,1],['√','sqrt()',-1,1],['(','('],[')',')'],['+','+',0,0,'o'],['−','-',0,0,'o'],['×','*',0,0,'o'],['÷','/',0,0,'o'],['.','.'],
+  ['eˣ','exp()',-1,1],['ln','ln()',-1,1],['sen','sen()',-1,1],['cos','cos()',-1,1],['tan','tan()',-1,1],['|x|','abs()',-1,1],['π','pi'],['e','e'],['←'],['→'],['⌫',0,0,0,'a'],['C',0,0,0,'a']];
+const n1=K.length;K.push(...KX);
+const kb=(k,i)=>`<button type="button" data-i="${i}"${k[4]?` class="${k[4]}"`:''} aria-label="${esc(k[0])}">${lab[k[0]]||esc(k[0])}</button>`;
+$('i-kp').innerHTML=K.slice(0,n1).map(kb).join('');
+$('i-kp2').innerHTML=K.slice(n1).map((k,i)=>kb(k,i+n1)).join('');
+for(const id of['i-kp','i-kp2']){$(id).addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=K[+b.dataset.i];if(ACT[k[0]])ACT[k[0]]();else put(k[1],k[2],k[3])})}
+$('i-mf').addEventListener('click',()=>{const on=$('i-kp2').classList.toggle('on');$('i-mf').setAttribute('aria-expanded',on);$('i-mf').textContent=on?'Menos funciones ▴':'Más funciones ▾'});
+function preview(){const el=$('i-pv');try{kat(el,'\\int '+tex(M.parse(prep(inp.value)))+'\\,dx')}catch(e){el.innerHTML='<span style="color:var(--mut);font-size:14px">Sigue escribiendo…</span>'}}
+inp.addEventListener('input',()=>{sv();preview();clearTimeout(tm);tm=setTimeout(()=>run(true),700)});
+
+const EX=[['x^2','0','2'],['sen(x)','0','pi'],['x*exp(x)','0','1'],['ln(x)','1','e'],['x*sen(x)','0','pi'],['cos(x)^2','0','2pi'],['sqrt(1-x^2)','-1','1'],['1/(1+x^2)','-inf','inf'],['exp(-x^2)','-inf','inf'],['1/x^2','1','inf'],['1/x','1','inf'],['1/sqrt(x)','0','1'],['1/x','-1','1'],['x^3-3x','-2','2'],['sen(x)/x','0','10'],['1/(x^2-1)','2','4']];
+$('i-ex').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}">${esc(e[0])}  [${esc(e[1])}, ${esc(e[2])}]</button>`).join('');
+$('i-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=EX[+b.dataset.i];inp.value=x[0];$('i-a').value=x[1];$('i-b').value=x[2];home=null;run(true)});
+
+const NU='https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/';let wk=null,first=true,pend=null;
+function integ(expr){return new Promise(res=>{
+  if(pend){pend({err:'cancel'});pend=null;if(wk){wk.terminate();wk=null}}
+  try{if(!wk){const src=`importScripts('${NU}nerdamer.core.js','${NU}Algebra.js','${NU}Calculus.js');onmessage=e=>{let r;try{r={ok:nerdamer.integrate(e.data,'x').toString()}}catch(err){r={err:String(err&&err.message||err)}}postMessage(r)}`;wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}}catch(e){res({err:'worker'});return}
+  const done=r=>{clearTimeout(t);pend=null;res(r)};pend=done;
+  const t=setTimeout(()=>{if(wk){wk.terminate();wk=null}done({err:'timeout'})},first?20000:8000);
+  wk.onmessage=e=>{first=false;done(e.data)};wk.onerror=()=>{if(wk){wk.terminate();wk=null}done({err:'load'})};wk.postMessage(expr)})}
+
+function bound(id){const s=String($(id).value).trim().replace(/∞|infinito|infinity|\binf\b/gi,'Infinity');
+  try{const v=M.evaluate(prep(s).replace(/I\*n\*f\*i\*n\*i\*t\*y/g,'Infinity'));if(typeof v==='number'&&!isNaN(v))return v}catch(e){}throw new Error('Revisa el límite '+(id==='i-a'?'a':'b')+'.')}
+
+function de(g,a,b){const P=Math.PI/2;let T,tm=4;
+  if(isFinite(a)&&isFinite(b)){const c=(a+b)/2,r=(b-a)/2;T=t=>{const u=P*Math.sinh(t),q=2/(Math.exp(2*Math.abs(u))+1),ch=Math.cosh(u);return[u>0?b-r*q:a+r*q,r*P*Math.cosh(t)/(ch*ch)]}}
+  else if(isFinite(a)){tm=4.5;T=t=>{const e=Math.exp(P*Math.sinh(t));return[a+e,P*Math.cosh(t)*e]}}
+  else if(isFinite(b)){tm=4.5;T=t=>{const e=Math.exp(P*Math.sinh(t));return[b-e,P*Math.cosh(t)*e]}}
+  else{T=t=>{const u=P*Math.sinh(t);return[Math.sinh(u),P*Math.cosh(t)*Math.cosh(u)]}}
+  const S=h=>{let s=0,tail=0,bad=false;for(let t=-tm;t<=tm+1e-12;t+=h){const[x,w]=T(t);if(!isFinite(x)||!isFinite(w)||w===0)continue;if(isFinite(a)&&x<=a||isFinite(b)&&x>=b)continue;const y=g(x);if(!isFinite(y)){if(w>1e-200&&Math.abs(t)<tm-0.6)bad=true;continue}const v=y*w;s+=v;if(Math.abs(t)>tm-0.5)tail+=v}return{s:s*h,tail:Math.abs(tail*h),bad}};
+  let prev=null,v=null,err=Infinity;for(const h of[0.5,0.25,0.125,0.0625,0.03125]){const r=S(h);if(r.bad)return{ok:false,why:'nan'};v=r;if(prev)err=Math.abs(r.s-prev.s);prev=r;if(err<1e-11*(1+Math.abs(r.s))&&h<=0.125)break}
+  if(!isFinite(v.s)||Math.abs(v.s)>1e12)return{ok:false,why:'div',v:v.s};
+  if(v.tail>1e-2*(1+Math.abs(v.s)))return{ok:false,why:'div',v:v.s};
+  if(v.tail>1e-7*(1+Math.abs(v.s))||err>1e-6*(1+Math.abs(v.s)))return{ok:false,why:'osc',v:v.s};
+  return{ok:true,v:v.s}}
+
+function sing(a,b){const N=4000,xs=[],ys=[];for(let i=1;i<N;i++){const x=a+(b-a)*i/N;xs.push(x);ys.push(f(x))}
+  const bad=ys.filter(y=>!isFinite(y)).length;if(bad>N*0.02)return{dom:true};
+  const ab=ys.filter(isFinite).map(Math.abs).sort((p,q)=>p-q),med=ab.length?ab[Math.floor(ab.length/2)]:1,cand=[];
+  for(let i=0;i<ys.length;i++){const y=ys[i];if(!isFinite(y)||(Math.abs(y)>200*(med+1)&&(i===0||Math.abs(y)>=Math.abs(ys[i-1]))&&(i===ys.length-1||Math.abs(y)>=Math.abs(ys[i+1]))))cand.push(i)}
+  const pts=[];for(const i of cand.slice(0,20)){let lo=i>0?xs[i-1]:a,hi=i<xs.length-1?xs[i+1]:b;
+    for(let k=0;k<80;k++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3,v1=Math.abs(f(m1)),v2=Math.abs(f(m2));if(!isFinite(v1)){hi=m2}else if(!isFinite(v2)){lo=m1}else if(v1>v2)hi=m2;else lo=m1}
+    const x=(lo+hi)/2;if(Math.abs(f(x+1e-9*(1+Math.abs(x))))>1e6||!isFinite(f(x))){const xr=Math.abs(x-Math.round(x))<1e-6?Math.round(x):x;if(!pts.some(p=>Math.abs(p-xr)<1e-6*(1+Math.abs(xr))))pts.push(xr)}}
+  return{dom:false,pts:pts.filter(p=>p>a&&p<b).sort((p,q)=>p-q)}}
+
+function integral(a,b){let sg=1;if(a>b){[a,b]=[b,a];sg=-1}if(a===b)return{ok:true,v:0,pts:[],imp:false};
+  let pts=[];if(isFinite(a)&&isFinite(b)){const s=sing(a,b);if(s.dom)return{ok:false,why:'dom'};pts=s.pts}
+  else{const lo=isFinite(a)?a:-50,hi=isFinite(b)?b:50;const s=sing(lo,hi);if(s.dom)return{ok:false,why:'dom'};pts=s.pts}
+  const cuts=[a,...pts,b];let tot=0;for(let i=0;i<cuts.length-1;i++){const r=de(f,cuts[i],cuts[i+1]);if(!r.ok)return{ok:false,why:r.why,at:[cuts[i],cuts[i+1]],pts};tot+=r.v}
+  const endS=[a,b].filter(x=>{if(!isFinite(x))return false;const e=1e-9*(1+Math.abs(x)),y=x===a?f(x+e):f(x-e);return!isFinite(y)||Math.abs(y)>1e6});
+  return{ok:true,v:sg*tot,pts,imp:pts.length>0||!isFinite(a)||!isFinite(b)||endS.length>0,endS}}
+
+function riem(m,n,a,b){if(m==='S'&&n%2)n++;const h=(b-a)/n,e=1e-9*(b-a),F=x=>{const y=f(x);return isFinite(y)?y:f(x<=a?x+e:x-e)};let s=0;
+  if(m==='L')for(let i=0;i<n;i++)s+=F(a+i*h);else if(m==='R')for(let i=1;i<=n;i++)s+=F(a+i*h);else if(m==='M')for(let i=0;i<n;i++)s+=F(a+(i+.5)*h);
+  else if(m==='T'){s=(F(a)+F(b))/2;for(let i=1;i<n;i++)s+=F(a+i*h)}else{s=F(a)+F(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*F(a+i*h);return s*h/3}
+  return s*h}
+const MN={L:'Izquierda',R:'Derecha',M:'Punto medio',T:'Trapecio',S:'Simpson',N:'Ninguno'};
+
+function recog(v){if(!isFinite(v)||Math.abs(v)<1e-12)return'';const CS=[['',1],['π',Math.PI],['√2',Math.SQRT2],['√3',Math.sqrt(3)],['√π',Math.sqrt(Math.PI)],['e',Math.E],['ln 2',Math.LN2],['π²',Math.PI*Math.PI]];
+  for(const[s,c]of CS)for(let q=1;q<=12;q++){const p=Math.round(v/c*q);if(p!==0&&Math.abs(p)<=200&&Math.abs(v-p*c/q)<1e-9*(1+Math.abs(v))){if(s===''&&q===1)return'';const g=(x,y)=>y?g(y,x%y):x,d=g(Math.abs(p),q),P=p/d,Q=q/d;if(s==='')return Q===1?'':`${P<0?'−':''}${Math.abs(P)}/${Q}`;const co=Math.abs(P)===1?'':String(Math.abs(P));return`${P<0?'−':''}${co}${s}${Q===1?'':'/'+Q}`}}
+  return''}
+
+const SPEC={Si:'Si(x) = ∫₀ˣ sen t / t dt (integral seno)',Ci:'Ci(x): integral coseno',Ei:'Ei(x): integral exponencial',erf:'erf(x) = (2/√π) ∫₀ˣ e^(−t²) dt (función error)',Shi:'Shi(x): integral seno hiperbólico',Chi:'Chi(x): integral coseno hiperbólico',li:'li(x): logaritmo integral',fresnelS:'S(x): integral de Fresnel',fresnelC:'C(x): integral de Fresnel'};
+function tech(n){const out=[],dx=q=>has(q,'x'),bare=q=>{while(q.type==='ParenthesisNode')q=q.content;return q.isSymbolNode};
+  let poly=true,fns=new Set(),inner=null,sqrtq=false,trigPow=false,rat=false;
+  n.traverse(q=>{if(q.type==='FunctionNode'){if(dx(q)){poly=false;fns.add(q.fn.name);const A=q.args[0];if(A&&dx(A)&&!bare(A)&&!inner)inner=A;
+      if(q.fn.name==='sqrt'&&A){const s=A.toString().replace(/\s/g,'');if(/x\^2/.test(s)&&!/x\^[3-9]/.test(s))sqrtq=true}}}
+    if(q.type==='OperatorNode'&&q.op==='^'&&dx(q)){if(dx(q.args[1]))poly=false;else{const e=q.args[1].evaluate?(()=>{try{return q.args[1].evaluate()}catch(e){return NaN}})():NaN;if(!(Number.isInteger(e)&&e>=0))poly=false;
+      let B=q.args[0];while(B.type==='ParenthesisNode')B=B.content;if(B.type==='FunctionNode'&&['sin','cos','tan','sec','csc','cot'].includes(B.fn.name))trigPow=true;
+      if(!bare(q.args[0])&&!inner)inner=q.args[0];if(Math.abs(e-0.5)<1e-12&&/x\^2/.test(q.args[0].toString().replace(/\s/g,'')))sqrtq=true}}
+    if(q.type==='OperatorNode'&&q.op==='/'&&dx(q.args[1]))poly=false});
+  let top=n;while(top.type==='ParenthesisNode')top=top.content;
+  let atn=false,pw=false;if(top.type==='OperatorNode'&&top.op==='/'&&dx(top.args[1])){let pn=true;top.traverse(q=>{if(q.type==='FunctionNode'&&dx(q))pn=false});const ds=top.args[1].toString().replace(/[\s()]/g,'');
+    if(pn){if(/^(\d*\.?\d+\+)?x\^2(\+\d*\.?\d+)?$/.test(ds)&&ds!=='x^2')atn=true;else if(!/[+-]/.test(ds)&&!dx(top.args[0]))pw=true;else rat=true}}
+  const tr=['sin','cos','tan','sec','csc','cot'],hasT=[...fns].some(x=>tr.includes(x)),hasE=fns.has('exp')||(()=>{let r=false;n.traverse(q=>{if(q.type==='OperatorNode'&&q.op==='^'&&dx(q.args[1]))r=true});return r})(),hasL=fns.has('log'),hasInv=['atan','asin','acos'].some(x=>fns.has(x));
+  let prodX=false;if(top.type==='OperatorNode'&&top.op==='*'){const A=top.args;const isP=q=>{let ok=dx(q);q.traverse(z=>{if(z.type==='FunctionNode'&&dx(z))ok=false;if(z.type==='OperatorNode'&&z.op==='^'&&dx(z.args[1]))ok=false});return ok};prodX=A.some(isP)&&A.some(q=>!isP(q)&&dx(q))}
+  if(poly){out.push(['Integral inmediata','Regla de la potencia: ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C, término por término']);return out}
+  if(atn)out.push(['Forma arcotangente','∫ dx/(x² + a²) = (1/a)·arctan(x/a) + C']);
+  if(pw)out.push(['Regla de la potencia',/^x$/.test(top.args[1].toString().replace(/[\s()]/g,''))?'∫ dx/x = ln|x| + C':'Escribe 1/xⁿ como x⁻ⁿ y usa ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C']);
+  if(rat)out.push(['Fracciones parciales','Es un cociente de polinomios: factoriza el denominador y separa en fracciones simples (si el grado de arriba es mayor o igual, divide primero)']);
+  if(sqrtq)out.push(['Sustitución trigonométrica','√(a² − x²): x = a·sen θ · √(a² + x²): x = a·tan θ · √(x² − a²): x = a·sec θ']);
+  if(prodX&&(hasE||hasT||hasL||hasInv))out.push(['Por partes','∫ u dv = u·v − ∫ v du. Elige u con LIATE: logaritmos, inversas, algebraicas, trigonométricas, exponenciales']);
+  if(!prodX&&(hasL||hasInv)&&top.type==='FunctionNode')out.push(['Por partes con dv = dx',`u = ${top.toString()}, dv = dx`]);
+  if(hasE&&hasT)out.push(['Por partes dos veces','Al integrar por partes dos veces reaparece la integral original: despéjala']);
+  if(trigPow)out.push(['Identidades trigonométricas','sen²x = (1 − cos 2x)/2, cos²x = (1 + cos 2x)/2, tan²x = sec²x − 1']);
+  if(inner&&!sqrtq&&!rat&&!trigPow&&!atn&&!pw){let du='';try{du=M.simplify(M.derivative(inner,'x')).toString()}catch(e){}out.push(['Sustitución (cambio de variable)',`u = ${inner.toString()}${du?`, du = (${du}) dx`:''}`])}
+  if(!out.length)out.push(['Tabla de integrales','Busca la forma en las integrales básicas (trigonométricas, exponenciales, logarítmicas)']);
+  return out}
+
+function absLog(n){return n.transform(q=>q.type==='FunctionNode'&&q.fn.name==='log'&&q.args.length===1&&!(q.args[0].type==='FunctionNode'&&q.args[0].fn.name==='abs')?new M.FunctionNode('log',[new M.FunctionNode('abs',[q.args[0]])]):q)}
+function verify(F){const g=ev(F.compile());let ok=0,tot=0;const L=isFinite(st.a)&&isFinite(st.b)?[Math.min(st.a,st.b),Math.max(st.a,st.b)]:[st.xa,st.xb];
+  for(let i=1;i<=9;i++){const x=L[0]+(L[1]-L[0])*i/10+0.0137*i,y=f(x);if(!isFinite(y))continue;const h=1e-5*(1+Math.abs(x)),d=(g(x+h)-g(x-h))/(2*h);if(!isFinite(d))continue;tot++;if(close(d,y,2e-4))ok++}
+  return tot>=3&&ok===tot}
+
+async function anti(my){$('i-ind').innerHTML='<span class="vt">Calculando la primitiva…</span>';$('i-ver').textContent='';$('i-ver').className='vt';
+  let s;try{s=node.toString({implicit:'show'}).replace(/nthRoot/g,'nthroot')}catch(e){return}
+  const r=await integ(s);if(my!==seq)return;
+  const fail=t=>{$('i-ind').innerHTML=`<span class="vt">${esc(t)}</span>`;R.F=null;fillFTC()};
+  if(!r.ok||/integrate\(/.test(r.ok))return fail(r.err==='timeout'?'No encontré una primitiva a tiempo. La integral definida sí se calcula numéricamente.':r.err==='load'||r.err==='worker'?'No se pudo cargar el motor simbólico (revisa tu conexión). La integral definida se calcula numéricamente.':'No encontré una primitiva con funciones elementales. La integral definida sí se calcula numéricamente.');
+  let F;try{F=M.parse(r.ok.replace(/nthroot/g,'nthRoot'))}catch(e){return fail('No pude leer la primitiva que se encontró.')}
+  const spec=Object.keys(SPEC).filter(k=>new RegExp('\\b'+k+'\\(').test(r.ok));
+  let Fa=absLog(F),useAbs=false;if(!spec.length&&verify(Fa)&&Fa.toString()!==F.toString())useAbs=true;
+  const Fs=useAbs?Fa:F,good=spec.length?false:verify(Fs);
+  kat($('i-ind'),'\\int '+tex(node)+'\\,dx = '+tex(Fs)+' + C');
+  const v=$('i-ver');
+  if(spec.length){v.className='vt';v.textContent='No es elemental: '+spec.map(k=>SPEC[k]).join(' · ')}
+  else if(good){v.className='vt ok';v.textContent='✓ Comprobada: al derivar F(x) se obtiene f(x).'+(useAbs?' Se usa ln|u| para que valga también donde u < 0.':'')}
+  else{v.className='vt';v.textContent='No pude comprobarla numéricamente en este intervalo; tómala con cuidado.'}
+  R.F=good?ev(Fs.compile()):null;R.Fn=Fs;fillFTC()}
+
+function fillFTC(){const el=$('i-ftc');if(!el)return;const{a,b}=st;
+  if(!R.F){el.innerHTML='<small>Teorema fundamental del cálculo</small><div style="font-family:Inter,sans-serif;font-size:15px">Se necesita una primitiva comprobada; aquí se usa el valor numérico.</div>';return}
+  if(!isFinite(a)||!isFinite(b)||(R.I&&R.I.imp)){el.innerHTML='<small>Teorema fundamental del cálculo</small><div style="font-family:Inter,sans-serif;font-size:15px">No se aplica directo: la integral es impropia (hay infinito o una asíntota). Se calcula como límite.</div>';return}
+  const Fb=R.F(b),Fa=R.F(a),d=Fb-Fa;if(R.I&&!R.I.ok){el.innerHTML=`<small>Teorema fundamental del cálculo</small><div style="font-family:Inter,sans-serif;font-size:15px">No se puede usar: f no es continua (ni acotada) en [${esc(fmt(a))}, ${esc(fmt(b))}].${isFinite(d)?` Si restaras F(b) − F(a) sin fijarte obtendrías ${esc(fmt(d))}, pero ese número es falso: la integral no existe.`:''}</div>`;return}
+  el.innerHTML=`<small>Teorema fundamental del cálculo</small><div>F(${esc(fmt(b))}) − F(${esc(fmt(a))}) = ${esc(fmt(Fb))} − (${esc(fmt(Fa))}) = <b>${esc(fmt(d))}</b>${R.I&&R.I.ok&&isFinite(d)?(close(d,R.I.v,1e-6)?' ✓ coincide con el numérico':' (no coincide con el numérico: revisa la continuidad)'):''}</div>`}
+
+function analyze(){const{a,b}=st,I=integral(a,b);R.I=I;
+  const dc=$('i-dcard'),ds=$('i-dst');dc.className='it y';
+  const lhs=`\\int_{${tB(a)}}^{${tB(b)}} ${tex(node)}\\,dx`;
+  if(I.ok){const rc=recog(I.v);kat($('i-def'),`${lhs} = ${fmt(I.v)}`);ds.className='vt ok';ds.textContent=(rc?`Valor exacto probable: ${rc}. `:'')+(I.imp?'Es una integral impropia y converge.':'')}
+  else{dc.className='it warn';kat($('i-def'),lhs);ds.className='vt bad';ds.textContent=I.why==='dom'?'f no está definida en parte del intervalo: la integral no existe ahí.':I.why==='osc'?'Los cálculos no se estabilizan: puede oscilar o converger muy lento.':I.why==='nan'?'f no se puede evaluar en parte del intervalo.':`Diverge: el área no es finita${I.at?` (en el tramo [${fB(I.at[0])}, ${fB(I.at[1])}])`:''}.`}
+  const F=[];F.push(['Teorema fundamental del cálculo','',1,'i-ftc']);
+  F.push(['Valor numérico',I.ok?fmt(I.v):'—']);
+  if(I.ok&&isFinite(a)&&isFinite(b)&&!I.pts.length){const g=f;const sv=f;f=x=>Math.abs(sv(x));const A=integral(a,b);f=sv;
+    if(A.ok){F.push(['Área geométrica ∫|f(x)| dx',fmt(A.v)+(close(A.v,Math.abs(I.v),1e-9)?' (f no cambia de signo)':' (f cambia de signo: las partes negativas restan en la integral)')]);F.push(['Valor promedio de f en [a, b]',fmt(I.v/(b-a))])}}
+  const imp=[];if(!isFinite(a)||!isFinite(b))imp.push('tiene un límite infinito (tipo 1)');if(I.pts&&I.pts.length)imp.push(`f tiene asíntota vertical en x = ${I.pts.map(fmt).join(', ')} (tipo 2)`);if(I.endS&&I.endS.length)imp.push(`f no está acotada en el extremo x = ${I.endS.map(fmt).join(', ')} (tipo 2)`);
+  if(imp.length)F.push(['Integral impropia',`Es impropia porque ${imp.join(' y ')}. Se calcula como un límite: ${I.ok?'el límite existe, así que converge.':'el límite no es finito, así que diverge.'}`,1]);
+  $('i-fx').innerHTML=F.map(([k,v,w,id])=>`<div class="f${w?' w':''}"${id?` id="${id}"`:''}><small>${k}</small><div${w?' style="font-family:Inter,sans-serif;font-size:15px"':''}>${esc(v)}</div></div>`).join('');
+  fillFTC();
+  const okR=isFinite(a)&&isFinite(b)&&a!==b&&I.ok&&!I.imp;
+  if(okR){const ns=[2,4,8,16,32,64,128,256,1024],ex=I.v;
+    $('i-tab').innerHTML='<thead><tr><th>n</th><th>Izquierda</th><th>Derecha</th><th>Punto medio</th><th>Trapecio</th><th>Simpson</th></tr></thead><tbody>'+ns.map(n=>`<tr><td>${n}</td>${['L','R','M','T','S'].map(m=>`<td>${fmt(riem(m,n,a,b))}</td>`).join('')}</tr>`).join('')+`<tr class="k"><td>Exacto</td><td colspan="5" style="text-align:center">${fmt(ex)}</td></tr></tbody>`;
+    const e=['L','M','T','S'].map(m=>Math.abs(riem(m,16,a,b)-ex));
+    $('i-cc').className='cc';$('i-cc').textContent=`Con n = 16 el error es: izquierda ${fmt(e[0])}, punto medio ${fmt(e[1])}, trapecio ${fmt(e[2])}, Simpson ${fmt(e[3])}. Por eso Simpson suele ser el más preciso con pocos pedazos.`}
+  else{$('i-tab').innerHTML='';$('i-cc').className='cc bad';$('i-cc').textContent=a===b?'Con a = b la integral vale 0.':'Las sumas de Riemann necesitan un intervalo finito donde f esté acotada. Esta integral es impropia o no existe, así que se calcula como límite.'}
+  sumInfo()}
+
+function sumInfo(){const{a,b,n}=st,I=R.I,p=[];$('i-nv').textContent=String(mode==='S'&&n%2?n+1:n);
+  if(I&&I.ok&&!I.imp&&isFinite(a)&&isFinite(b)&&mode!=='N'){const v=riem(mode,n,a,b);p.push(`${MN[mode]} con n = ${mode==='S'&&n%2?n+1:n}: ${fmt(v)}`,`Integral: ${fmt(I.v)}`,`Error: ${fmt(Math.abs(v-I.v))}`)}
+  $('i-sl').innerHTML=p.map(t=>`<span>${esc(t)}</span>`).join('')}
+
+function colors(){const p=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};return{ink:p('--ink'),mut:p('--mut'),line:p('--line'),g:p('--g'),b:p('--b'),bg:p('--bg'),w:p('--warn')}}
+const alpha=(c,a)=>c.replace(/^rgb\(([^)]+)\)$/,`rgba($1,${a})`);
+function draw(){if(!f)return;const w=cv.parentElement.clientWidth;if(w<80)return;
+  const H=Math.round(Math.min(Math.max(w*0.62,300),560)),dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr;cv.height=H*dpr;cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const{xa,xb,ya,yb}=st,Cc=colors(),L=44,Rr=12,T=12,B=30,W=w-L-Rr,Hh=H-T-B;
+  const sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;geo={L,T,W,Hh};
+  ctx.clearRect(0,0,w,H);ctx.font='11px Inter,sans-serif';
+  const tx=step((xb-xa)/(w<520?5:9)),ty=step((yb-ya)/(H<420?6:8));
+  ctx.lineWidth=1;ctx.strokeStyle=Cc.line;ctx.fillStyle=Cc.mut;ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=Math.ceil(xa/tx)*tx;x<=xb+1e-9;x+=tx){const X=Math.round(sx(x))+.5;ctx.beginPath();ctx.moveTo(X,T);ctx.lineTo(X,T+Hh);ctx.stroke();ctx.fillText(fmt(+x.toPrecision(10)),X,T+Hh+8)}
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let y=Math.ceil(ya/ty)*ty;y<=yb+1e-9;y+=ty){const Y=Math.round(sy(y))+.5;ctx.beginPath();ctx.moveTo(L,Y);ctx.lineTo(L+W,Y);ctx.stroke();ctx.fillText(fmt(+y.toPrecision(10)),L-8,Y)}
+  ctx.strokeStyle=Cc.mut;ctx.lineWidth=1.2;
+  if(ya<0&&yb>0){ctx.beginPath();ctx.moveTo(L,sy(0));ctx.lineTo(L+W,sy(0));ctx.stroke()}
+  if(xa<0&&xb>0){ctx.beginPath();ctx.moveTo(sx(0),T);ctx.lineTo(sx(0),T+Hh);ctx.stroke()}
+  ctx.save();ctx.beginPath();ctx.rect(L,T,W,Hh);ctx.clip();ctx.lineCap='round';ctx.lineJoin='round';
+  const lo=Math.max(Math.min(st.a,st.b),xa),hi=Math.min(Math.max(st.a,st.b),xb),Y0=sy(0),clampY=y=>Math.max(-1e4,Math.min(H+1e4,y));
+  if($('i-sar').checked&&hi>lo){const N=Math.max(200,Math.round((sx(hi)-sx(lo))*2));
+    for(const[pos,col]of[[1,alpha(Cc.g,.2)],[-1,alpha(Cc.w,.2)]]){ctx.save();ctx.beginPath();if(pos>0)ctx.rect(L,T,W,Math.max(0,Y0-T));else ctx.rect(L,Y0,W,Math.max(0,T+Hh-Y0));ctx.clip();
+      ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(sx(lo),Y0);for(let i=0;i<=N;i++){const x=lo+(hi-lo)*i/N,y=f(x);ctx.lineTo(sx(x),isFinite(y)?clampY(sy(y)):Y0)}ctx.lineTo(sx(hi),Y0);ctx.closePath();ctx.fill();ctx.restore()}}
+  const I=R.I;
+  if($('i-srm').checked&&mode!=='N'&&I&&I.ok&&!I.imp&&isFinite(st.a)&&isFinite(st.b)&&st.a!==st.b){let n=st.n;if(mode==='S'&&n%2)n++;const a=st.a,h=(st.b-st.a)/n;ctx.fillStyle='rgba(232,89,12,.14)';ctx.strokeStyle='#e8590c';ctx.lineWidth=1.2;
+    for(let i=0;i<n;i++){const x0=a+i*h,x1=x0+h;ctx.beginPath();
+      if(mode==='L'||mode==='R'||mode==='M'){const y=f(mode==='L'?x0:mode==='R'?x1:x0+h/2);ctx.rect(sx(Math.min(x0,x1)),Math.min(sy(y),Y0),Math.abs(sx(x1)-sx(x0)),Math.abs(sy(y)-Y0))}
+      else if(mode==='T'){ctx.moveTo(sx(x0),Y0);ctx.lineTo(sx(x0),sy(f(x0)));ctx.lineTo(sx(x1),sy(f(x1)));ctx.lineTo(sx(x1),Y0);ctx.closePath()}
+      else{if(i%2)continue;const x2=x1+h,y0=f(x0),y1=f(x1),y2=f(x2);ctx.moveTo(sx(x0),Y0);for(let k=0;k<=24;k++){const t=k/24*2,y=y0*(t-1)*(t-2)/2-y1*t*(t-2)+y2*t*(t-1)/2;ctx.lineTo(sx(x0+t*h),sy(y))}ctx.lineTo(sx(x2),Y0);ctx.closePath()}
+      ctx.fill();ctx.stroke()}}
+  const curve=(g,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();let on=false,pY=0;const N=Math.max(300,Math.round(W*2));
+    for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,y=g(x);if(!isFinite(y)){on=false;continue}const Y=sy(y);if(Math.abs(Y)>1e5){on=false;continue}if(on&&Math.abs(Y-pY)>Hh*1.5)on=false;on?ctx.lineTo(sx(x),Y):ctx.moveTo(sx(x),Y);on=true;pY=Y}ctx.stroke()};
+  if($('i-sac').checked&&isFinite(st.a)&&I&&!(I.pts&&I.pts.length)){const N=Math.max(200,Math.round(W)),dxs=(xb-xa)/N,A=new Map();ctx.strokeStyle=Cc.b;ctx.lineWidth=2;
+    for(const dir of[1,-1]){let x=st.a,acc=0;ctx.beginPath();ctx.moveTo(sx(x),sy(0));let on=true;
+      for(let i=0;i<N*2;i++){const x1=x+dir*dxs,m=(x+x1)/2,y=(f(x)+4*f(m)+f(x1))/6*dir*dxs;if(!isFinite(y))break;acc+=y;x=x1;if(dir>0&&x>xb||dir<0&&x<xa)break;ctx.lineTo(sx(x),sy(acc))}ctx.stroke()}}
+  curve(f,Cc.g,3);
+  ctx.setLineDash([5,4]);ctx.strokeStyle=Cc.ink;ctx.lineWidth=1.3;for(const x of[st.a,st.b])if(isFinite(x)&&x>=xa&&x<=xb){ctx.beginPath();ctx.moveTo(sx(x),T);ctx.lineTo(sx(x),T+Hh);ctx.stroke()}
+  if(I&&I.pts)for(const x of I.pts){ctx.strokeStyle=Cc.w;ctx.beginPath();ctx.moveTo(sx(x),T);ctx.lineTo(sx(x),T+Hh);ctx.stroke()}
+  ctx.setLineDash([]);ctx.restore()}
+
+function setWin(xa,xb,ya,yb){if(!(xb-xa>1e-9&&yb-ya>1e-9)||![xa,xb,ya,yb].every(isFinite))return;Object.assign(st,{xa,xb,ya,yb});draw()}
+function homeX(){const{a,b}=st;if(isFinite(a)&&isFinite(b)){const lo=Math.min(a,b),hi=Math.max(a,b),w=Math.max(hi-lo,1);return[lo-0.3*w,hi+0.3*w]}
+  if(isFinite(a))return[a-2,a+12];if(isFinite(b))return[b-12,b+2];return[-6,6]}
+function fitY(){const[xa,xb]=home,ys=[];for(let i=0;i<=600;i++){const y=f(xa+(xb-xa)*i/600);if(isFinite(y))ys.push(y)}ys.push(0);ys.sort((p,q)=>p-q);
+  const q=t=>ys[Math.round(t*(ys.length-1))];let lo=Math.min(q(0.03),0),hi=Math.max(q(0.97),0);if(hi-lo<1e-6){lo-=1;hi+=1}const pd=(hi-lo)*0.12;setWin(xa,xb,lo-pd,hi+pd)}
+function zoomAt(px,py,k){const{L,T,W,Hh}=geo,fx=Math.min(1,Math.max(0,(px-L)/W)),fy=Math.min(1,Math.max(0,(py-T)/Hh));
+  const wx=st.xa+fx*(st.xb-st.xa),wy=st.yb-fy*(st.yb-st.ya),rx=(st.xb-st.xa)*k,ry=(st.yb-st.ya)*k;if(rx<1e-6||rx>1e7||ry<1e-6||ry>1e7)return;
+  setWin(wx-fx*rx,wx+(1-fx)*rx,wy-(1-fy)*ry,wy+fy*ry)}
+function pan(dx,dy){const kx=(st.xb-st.xa)/geo.W,ky=(st.yb-st.ya)/geo.Hh;setWin(st.xa-dx*kx,st.xb-dx*kx,st.ya+dy*ky,st.yb+dy*ky)}
+const ctr=k=>{if(geo)zoomAt(geo.L+geo.W/2,geo.T+geo.Hh/2,k)};
+$('i-zi').addEventListener('click',()=>ctr(0.7));$('i-zo').addEventListener('click',()=>ctr(1/0.7));
+$('i-zh').addEventListener('click',()=>{home=homeX();fitY()});
+cv.addEventListener('wheel',e=>{if(!geo)return;e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?0.05:0.0018)))))},{passive:false});
+const pp=new Map();let mv=0;
+const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{if(!pp.size)mv=0;pp.set(e.pointerId,loc(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{const b=loc(e);
+  if(geo&&!pp.size&&f&&b.x>=geo.L&&b.x<=geo.L+geo.W){const x=st.xa+(b.x-geo.L)/geo.W*(st.xb-st.xa);$('i-rd').textContent=`x = ${fmt(+x.toPrecision(3))}, f(x) = ${fmt(+f(x).toPrecision(4))}`}
+  if(!pp.has(e.pointerId)||!geo)return;const a=pp.get(e.pointerId);
+  if(pp.size===1){mv+=Math.hypot(b.x-a.x,b.y-a.y);if(mv>6){cv.classList.add('dg');pan(b.x-a.x,b.y-a.y)}pp.set(e.pointerId,b)}
+  else if(pp.size===2){const o=[...pp.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(b.x-o.x,b.y-o.y);
+    const m0={x:(a.x+o.x)/2,y:(a.y+o.y)/2},m1={x:(b.x+o.x)/2,y:(b.y+o.y)/2};pp.set(e.pointerId,b);if(d1>10&&d0>10)zoomAt(m1.x,m1.y,d0/d1);pan(m1.x-m0.x,m1.y-m0.y)}});
+const up=e=>{pp.delete(e.pointerId);if(!pp.size)cv.classList.remove('dg')};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('dblclick',e=>{e.preventDefault();const p=loc(e);zoomAt(p.x,p.y,0.5)});
+
+$('i-n').addEventListener('input',e=>{st.n=+e.target.value;sumInfo();draw()});
+$('i-mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('i-mt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sumInfo();draw()});
+['i-sar','i-srm','i-sac'].forEach(id=>$(id).addEventListener('change',draw));
+$('i-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run(true)});
+['i-a','i-b'].forEach(id=>$(id).addEventListener('change',()=>{home=null;run(true,true)}));
+
+function run(fit,keepF){preview();const er=$('i-err');er.style.display='none';
+  let n;try{n=M.parse(prep(inp.value));const c=n.compile();c.evaluate({x:0.37});node=n;f=ev(c)}catch(e){er.textContent='No pude leer la función: '+String(e.message||e).replace('Undefined symbol','símbolo desconocido');er.style.display='block';return}
+  try{st.a=bound('i-a');st.b=bound('i-b')}catch(e){er.textContent=e.message;er.style.display='block';return}
+  const my=++seq;analyze();
+  const q=tech(node);$('i-tq').innerHTML=q.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
+  if(fit||!home){home=homeX();fitY()}else draw();
+  if(!keepF||!R.Fn)anti(my);else fillFTC();
+  try{localStorage.setItem('int-v1',JSON.stringify({f:inp.value,a:$('i-a').value,b:$('i-b').value}))}catch(e){}}
+
+const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
+const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+try{const s=JSON.parse(localStorage.getItem('int-v1')||'null');if(s){inp.value=s.f;$('i-a').value=s.a;$('i-b').value=s.b}}catch(e){}
+let started=false;const go=()=>{if(started||$('v-int').hidden)return;started=true;run(true)};
+addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);
+}
+}
+</script>
+<script>
+{
+const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", "Límites con tabla de aproximación, límites laterales y su gráfica."], ["series", "Series", "Σ", "Series de Taylor y Maclaurin, sumas parciales y criterios de convergencia."]];
 const $=id=>document.getElementById(id),sb=$('sb'),sc=$('scrim'),bo=$('sbo');
 const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o);bo.setAttribute('aria-expanded',o)};
 bo.addEventListener('click',()=>open(true));$('sbx').addEventListener('click',()=>open(false));sc.addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function route(){const h=location.hash.slice(1),k=S.some(s=>s[0]===h)?h:'edo',s=S.find(x=>x[0]===k);
   document.querySelectorAll('.sb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===k)&&a.setAttribute('aria-current','page'));
-  const V={edo:'v-edo',derivadas:'v-der'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
+  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
   if(!(k in V)){$('so-ic').textContent=s[2];$('so-t').textContent=s[1]+': muy pronto';$('so-d').textContent=s[3]}
   document.title=(k==='edo'?'Ecuaciones diferenciales':s[1])+' · Cálculo a la mano';open(false);if(h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
