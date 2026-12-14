@@ -29,6 +29,44 @@ button:hover{border-color:var(--mut)}
     const h=this.strokeStyle,k=this.getTransform().a||1;this.save();this.shadowColor=`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},0.45)`;this.shadowBlur=9*k;st.apply(this,a);this.restore()}
   else st.apply(this,a)}})();
 </script>
+<script>
+window.FX=(()=>{
+const NU='https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/';let wk=null,first=true,busy=null;const Q=[];
+function pump(){if(busy||!Q.length)return;const[s,res]=Q.shift();
+  try{if(!wk){const src=`importScripts('${NU}nerdamer.core.js','${NU}Algebra.js','${NU}Calculus.js');onmessage=e=>{let r;try{r={ok:nerdamer.integrate(e.data,'x').toString()}}catch(err){r={err:String(err&&err.message||err)}}postMessage(r)}`;wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}}catch(e){res({err:'worker'});pump();return}
+  const done=r=>{clearTimeout(t);busy=null;res(r);pump()};busy=done;
+  const t=setTimeout(()=>{if(wk){wk.terminate();wk=null}done({err:'timeout'})},first?20000:8000);
+  wk.onmessage=e=>{first=false;done(e.data)};wk.onerror=()=>{if(wk){wk.terminate();wk=null}done({err:'load'})};wk.postMessage(s)}
+const integ=s=>new Promise(res=>{Q.push([s,res]);pump()});
+const M=()=>window.math,ev=c=>x=>{try{const v=c.evaluate({x});return typeof v==='number'?v:NaN}catch(e){return NaN}};
+const tex=n=>{let t;try{t=n.toTex({parenthesis:'auto',implicit:'hide',handler:window.CK&&CK.texH})}catch(e){return n.toString()}return t.replace(/\\cdot(?=[A-Za-z])/g,'\\cdot ').replace(/(^|[^\\a-zA-Z])erf\b/g,'$1\\operatorname{erf}')};
+const D=new Map(),P=new Map();
+function der(node){const k=node.toString();if(D.has(k))return D.get(k);let r=null;try{const d=M().simplify(M().derivative(node,'x'));r={n:d,f:ev(d.compile()),t:tex(d)}}catch(e){}D.set(k,r);return r}
+function verify(F,f){let ok=0,bad=0;for(let i=0;i<14;i++){const x=-3.3+i*0.53+0.011*i*i,h=1e-4*(1+Math.abs(x)),a=F(x+h),b=F(x-h),y=f(x);if(![a,b,y].every(isFinite)||Math.abs(y)>1e6)continue;const d=(a-b)/(2*h);if(Math.abs(d-y)<=1e-4*(1+Math.abs(y)))ok++;else bad++}return ok>=3&&bad===0}
+function absLog(n){return n.transform(q=>q.isFunctionNode&&(q.fn.name==='log')&&q.args.length===1?new (M().FunctionNode)('log',[new (M().FunctionNode)('abs',[q.args[0]])]):q)}
+function prim(node,f,cb){const k=node.toString();const c=P.get(k);if(c){if(c.p)c.w.push(cb);return c.r}
+  const e={p:true,w:[cb],r:null};P.set(k,e);let s;try{s=node.toString({implicit:'show'}).replace(/nthRoot/g,'nthroot')}catch(_){s=k}
+  integ(s).then(r=>{let out={fail:r.err==='load'||r.err==='worker'?'load':'none'};
+    if(r.ok&&!/integrate\(|\b(Si|Ci|Ei|Shi|Chi|Li|gamma_incomplete)\(/.test(r.ok)){try{const F=M().parse(r.ok.replace(/nthroot/g,'nthRoot'));const Fa=absLog(F),fa=ev(Fa.compile()),f0=ev(F.compile());
+      if(Fa.toString()!==F.toString()&&verify(fa,f))out={n:Fa,f:fa,t:tex(Fa)};else if(verify(f0,f))out={n:F,f:f0,t:tex(F)};else if(F.toString().length<400)out={n:F,f:f0,t:tex(F),unv:true}}catch(_){}}
+    e.p=false;e.r=out;e.w.forEach(g=>{try{g()}catch(_){}});e.w=[]});return null}
+function numF(f0,xa,xb){let f=f0,c=xa;if(xa<0&&xb>0){if(isFinite(f0(0)))c=0;else{const l=f0(-1e-7),r=f0(1e-7);if(isFinite(l)&&isFinite(r)&&Math.abs(l-r)<1e-4*(1+Math.abs(l))){c=0;const m=(l+r)/2;f=x=>x===0?m:f0(x)}}}const N=900,h=(xb-xa)/N,X=[],Y=[];
+  const go=dir=>{const xs=[c],ys=[0];let x=c,acc=0;while(dir>0?x<xb-1e-12:x>xa+1e-12){const x1=dir>0?Math.min(xb,x+h):Math.max(xa,x-h),s=(f(x)+4*f((x+x1)/2)+f(x1))/6*(x1-x);if(!isFinite(s))break;acc+=s;x=x1;xs.push(x);ys.push(acc)}return[xs,ys]};
+  const[ra,ya]=go(-1),[rb,yb]=go(1);ra.reverse();ya.reverse();X.push(...ra,...rb.slice(1));Y.push(...ya,...yb.slice(1));
+  return{c,f:x=>{if(x<X[0]||x>X[X.length-1])return NaN;let lo=0,hi=X.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(X[m]<=x)lo=m;else hi=m}const t=(x-X[lo])/((X[hi]-X[lo])||1);return Y[lo]+(Y[hi]-Y[lo])*t}}}
+const fmtc=c=>{const v=+(+c).toPrecision(4);return String(v).replace('-','−')};
+/* o: {ctx,node,f,xa,xb,sx,sy,Hh,W,showD,showI,drawD,el,redraw} */
+function draw(o){const{ctx,sx,sy,Hh,W,xa,xb}=o;let d=null,F=null,txt=[];
+  const curve=(g,col,lw,dash)=>{ctx.save();ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();let on=false,pY=0;const N=Math.max(300,Math.round(W*2));
+    for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,y=g(x);if(!isFinite(y)){on=false;continue}const Y=sy(y);if(Math.abs(Y)>1e5){on=false;continue}if(on&&Math.abs(Y-pY)>Hh*1.5)on=false;on?ctx.lineTo(sx(x),Y):ctx.moveTo(sx(x),Y);on=true;pY=Y}ctx.stroke();ctx.restore()};
+  if(o.showD&&o.node){d=der(o.node);const g=d?d.f:(x=>(o.f(x+1e-5)-o.f(x-1e-5))/2e-5);if(o.drawD!==false)curve(g,o.colD||getComputedStyle(document.documentElement).getPropertyValue('--b').trim()||'#3b6fe0',2.2);if(d)txt.push(`f'(x)=${d.t}`)}
+  if(o.showI&&o.node){const r=prim(o.node,o.f,()=>o.redraw&&o.redraw());
+    if(r&&r.n&&!r.unv){curve(r.f,'#d6336c',2.4);txt.push(`F(x)=\\int f(x)\\,dx=${r.t}+C`);F='s'}
+    else{const nf=numF(o.f,xa,xb);curve(nf.f,'#d6336c',2.4,r?[]:[7,5]);
+      txt.push(r==null?`F(x)=\\int_{${fmtc(nf.c)}}^{x} f(t)\\,dt\\quad\\text{(buscando la fórmula…)}`:r.fail==='load'?`F(x)=\\int_{${fmtc(nf.c)}}^{x} f(t)\\,dt\\quad\\text{(sin conexión para la fórmula; curva numérica)}`:`F(x)=\\int_{${fmtc(nf.c)}}^{x} f(t)\\,dt\\quad\\text{(no tiene fórmula elemental; curva numérica)}`)}}
+  if(o.el){if(!txt.length){o.el.innerHTML='';o.el.hidden=true}else{o.el.hidden=false;const key=txt.join('|');if(o.el.dataset.k!==key){o.el.dataset.k=key;o.el.innerHTML=txt.map(()=>'<div></div>').join('');txt.forEach((t,i)=>{const e=o.el.children[i];if(window.katex)katex.render(t,e,{throwOnError:false});else e.textContent=t})}}}}
+return{der,prim,numF,draw}})();
+</script>
 </head>
 <body>
 <style>
@@ -228,6 +266,7 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
 .seg button.on{background:var(--ink);color:var(--bg)}
 .dlg label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
 .dlg input{accent-color:var(--g);width:16px;height:16px;margin:0}
+.fxr{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:15px;overflow-x:auto}.fxr[hidden]{display:none}.fxr>div{white-space:nowrap}
 .sl{margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 18px}
 .kt{margin-top:6px;font-size:17px;overflow-x:auto;padding:4px 0}
 .rl{display:flex;flex-direction:column;gap:6px}
@@ -263,7 +302,7 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
       <div class="seg" role="group" aria-label="Lado de la secante"><button type="button" data-m="L">Izquierda</button><button type="button" data-m="B" class="on">Ambas</button><button type="button" data-m="R">Derecha</button></div>
     </div>
     <div class="cv"><canvas id="d-cv" role="img" aria-label="Gráfica de f, su derivada, la recta tangente y las secantes"></canvas><div class="zb"><button id="d-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="d-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="d-zh" type="button" aria-label="Vista inicial" title="Inicio: ver todo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
-    <div class="lg dlg"><span><i style="background:var(--g)"></i>f(x)</span><label><input type="checkbox" id="d-sfp" checked><i style="background:var(--b)"></i>f′(x)</label><label><input type="checkbox" id="d-stg" checked><i style="background:var(--ink)"></i>Tangente</label><label><input type="checkbox" id="d-ssc" checked><i style="background:#e8590c"></i>Secantes</label></div>
+    <div class="lg dlg"><span><i style="background:var(--g)"></i>f(x)</span><label><input type="checkbox" id="d-sfp" checked><i style="background:var(--b)"></i>f′(x)</label><label><input type="checkbox" id="d-sint"><i style="background:#d6336c"></i>F(x) = ∫ f(x) dx</label><label><input type="checkbox" id="d-stg" checked><i style="background:var(--ink)"></i>Tangente</label><label><input type="checkbox" id="d-ssc" checked><i style="background:#e8590c"></i>Secantes</label></div><div class="fxr" id="d-fxr" hidden></div>
     <div class="sl" id="d-sl"></div>
     <div class="bar"><span id="d-rd">Toca la gráfica para mover el punto a · arrastra para moverte · rueda o pellizco para zoom</span></div>
   </section>
@@ -328,7 +367,7 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
     </div>
     <div class="seg wide" role="group" aria-label="Método de la suma" id="i-mt" style="margin-bottom:12px;display:inline-flex;flex-wrap:wrap"><button type="button" data-m="L">Izquierda</button><button type="button" data-m="R">Derecha</button><button type="button" data-m="M" class="on">Punto medio</button><button type="button" data-m="T">Trapecio</button><button type="button" data-m="S">Simpson</button><button type="button" data-m="N">Ninguno</button></div>
     <div class="cv"><canvas id="i-cv" role="img" aria-label="Gráfica de f con el área bajo la curva y la suma de Riemann"></canvas><div class="zb"><button id="i-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="i-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="i-zh" type="button" aria-label="Vista inicial" title="Inicio: ver todo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
-    <div class="lg dlg"><span><i style="background:var(--g)"></i>f(x)</span><label><input type="checkbox" id="i-sar" checked><i style="background:var(--gs);border:1px solid var(--g);height:8px"></i>Área (+ verde, − roja)</label><label><input type="checkbox" id="i-srm" checked><i style="background:#e8590c"></i>Suma de Riemann</label><label><input type="checkbox" id="i-sac"><i style="background:var(--b)"></i>Área acumulada A(x)</label></div>
+    <div class="lg dlg"><span><i style="background:var(--g)"></i>f(x)</span><label><input type="checkbox" id="i-sar" checked><i style="background:var(--gs);border:1px solid var(--g);height:8px"></i>Área (+ verde, − roja)</label><label><input type="checkbox" id="i-srm" checked><i style="background:#e8590c"></i>Suma de Riemann</label><label><input type="checkbox" id="i-sac"><i style="background:var(--b)"></i>Área acumulada A(x)</label><label><input type="checkbox" id="i-sder"><i style="background:#7048e8"></i>f′(x)</label><label><input type="checkbox" id="i-sint"><i style="background:#d6336c"></i>F(x) = ∫ f(x) dx</label></div><div class="fxr" id="i-fxr" hidden></div>
     <div class="sl" id="i-sl"></div>
     <div class="bar"><span id="i-rd">Arrastra para moverte · rueda o pellizco para zoom</span></div>
   </section>
@@ -394,7 +433,7 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
       <div class="hs"><label for="l-e">ε = <b id="l-ev">0.5</b></label><input type="range" id="l-e" min="-2" max="0.3" step="0.01" value="-0.3"></div>
     </div>
     <div class="cv"><canvas id="l-cv" role="img" aria-label="Gráfica de f cerca del punto, con el valor del límite"></canvas><div class="zb"><button id="l-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="l-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="l-zh" type="button" aria-label="Vista inicial" title="Inicio: ver todo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
-    <div class="lg"><span><i style="background:var(--g)"></i>f(x)</span><span><i style="background:var(--ink)"></i>Valor del límite</span><span><i style="background:#9c36b5"></i>Acercándose por la izquierda</span><span><i style="background:#e8590c"></i>Por la derecha</span></div>
+    <div class="lg dlg"><span><i style="background:var(--g)"></i>f(x)</span><span><i style="background:var(--ink)"></i>Valor del límite</span><span><i style="background:#9c36b5"></i>Acercándose por la izquierda</span><span><i style="background:#e8590c"></i>Por la derecha</span><label><input type="checkbox" id="l-sder"><i style="background:var(--b)"></i>f′(x)</label><label><input type="checkbox" id="l-sint"><i style="background:#d6336c"></i>F(x) = ∫ f(x) dx</label></div><div class="fxr" id="l-fxr" hidden></div>
     <div class="sl" id="l-sl"></div>
     <div class="bar"><span id="l-rd">Arrastra para moverte · rueda o pellizco para zoom</span></div>
   </section>
@@ -1109,7 +1148,7 @@ function draw(){if(!f)return;const w=cv.parentElement.clientWidth;if(w<80)return
     for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,y=g(x);if(!isFinite(y)){on=false;continue}const Y=sy(y);if(Math.abs(Y)>1e5){on=false;continue}if(on&&Math.abs(Y-pY)>Hh*1.5)on=false;on?ctx.lineTo(sx(x),Y):ctx.moveTo(sx(x),Y);on=true;pY=Y}ctx.stroke()};
   const line=(x0,y0,m,col,lw,dash)=>{ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(sx(xa),sy(y0+m*(xa-x0)));ctx.lineTo(sx(xb),sy(y0+m*(xb-x0)));ctx.stroke();ctx.setLineDash([])};
   const dot=(x,y,r,col,hollow)=>{ctx.beginPath();ctx.arc(sx(x),sy(y),r,0,7);if(hollow){ctx.fillStyle=Cc.bg;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=col;ctx.stroke()}else{ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=Cc.bg;ctx.stroke()}};
-  if($('d-sfp').checked)curve(fp,Cc.b,2);
+  if($('d-sfp').checked)curve(fp,Cc.b,2);if(window.FX)FX.draw({ctx,node,f,xa,xb,sx,sy,Hh,W,showD:$('d-sfp').checked,drawD:false,showI:$('d-sint').checked,el:$('d-fxr'),redraw:draw});
   curve(f,Cc.g,3);
   const a=st.a,fa=st.fa,h=st.h;
   if(isFinite(fa)){
@@ -1149,7 +1188,7 @@ cv.addEventListener('click',e=>{if(sup){sup=false;return}if(!geo)return;const p=
 
 $('d-h').addEventListener('input',e=>{st.h=10**(+e.target.value);secInfo();draw()});
 document.querySelector('#v-der .seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#v-der .seg button').forEach(x=>x.classList.toggle('on',x===b));secInfo();draw()});
-['d-sfp','d-stg','d-ssc'].forEach(id=>$(id).addEventListener('change',draw));
+['d-sfp','d-stg','d-ssc','d-sint'].forEach(id=>$(id).addEventListener('change',draw));
 $('d-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run(true)});
 $('d-a').addEventListener('change',()=>run(false));
 
@@ -1373,6 +1412,7 @@ function draw(){if(!f)return;const w=cv.parentElement.clientWidth;if(w<80)return
   if($('i-sac').checked&&isFinite(st.a)&&I&&!(I.pts&&I.pts.length)){const N=Math.max(200,Math.round(W)),dxs=(xb-xa)/N,A=new Map();ctx.strokeStyle=Cc.b;ctx.lineWidth=2;
     for(const dir of[1,-1]){let x=st.a,acc=0;ctx.beginPath();ctx.moveTo(sx(x),sy(0));let on=true;
       for(let i=0;i<N*2;i++){const x1=x+dir*dxs,m=(x+x1)/2,y=(f(x)+4*f(m)+f(x1))/6*dir*dxs;if(!isFinite(y))break;acc+=y;x=x1;if(dir>0&&x>xb||dir<0&&x<xa)break;ctx.lineTo(sx(x),sy(acc))}ctx.stroke()}}
+  if(window.FX)FX.draw({ctx,node,f,xa,xb,sx,sy,Hh,W,showD:$('i-sder').checked,colD:'#7048e8',showI:$('i-sint').checked,el:$('i-fxr'),redraw:draw});
   curve(f,Cc.g,3);
   ctx.setLineDash([5,4]);ctx.strokeStyle=Cc.ink;ctx.lineWidth=1.3;for(const x of[st.a,st.b])if(isFinite(x)&&x>=xa&&x<=xb){ctx.beginPath();ctx.moveTo(sx(x),T);ctx.lineTo(sx(x),T+Hh);ctx.stroke()}
   if(I&&I.pts)for(const x of I.pts){ctx.strokeStyle=Cc.w;ctx.beginPath();ctx.moveTo(sx(x),T);ctx.lineTo(sx(x),T+Hh);ctx.stroke()}
@@ -1406,7 +1446,7 @@ cv.addEventListener('dblclick',e=>{e.preventDefault();const p=loc(e);zoomAt(p.x,
 
 $('i-n').addEventListener('input',e=>{st.n=+e.target.value;sumInfo();draw()});
 $('i-mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('i-mt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sumInfo();draw()});
-['i-sar','i-srm','i-sac'].forEach(id=>$(id).addEventListener('change',draw));
+['i-sar','i-srm','i-sac','i-sder','i-sint'].forEach(id=>$(id).addEventListener('change',draw));
 $('i-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run(true)});
 ['i-a','i-b'].forEach(id=>$(id).addEventListener('change',()=>{home=null;run(true,true)}));
 
@@ -1592,6 +1632,7 @@ function draw(){if(!f)return;const w=cv.parentElement.clientWidth;if(w<80)return
   if($('l-sed').checked&&isFinite(Lv)){const e=st.eps;ctx.fillStyle=alpha(Cc.g,.13);ctx.fillRect(L,sy(Lv+e),W,sy(Lv-e)-sy(Lv+e));
     ctx.fillStyle=alpha(Cc.b,.13);if(isFinite(a)&&isFinite(R.d)){const x0=dir==='R'?a:a-R.d,x1=dir==='L'?a:a+R.d;ctx.fillRect(sx(x0),T,sx(x1)-sx(x0),Hh)}
     else if(!isFinite(a)&&isFinite(R.N)){if(a>0)ctx.fillRect(sx(R.N),T,L+W-sx(R.N),Hh);else ctx.fillRect(L,T,sx(R.N)-L,Hh)}}
+  if(window.FX)FX.draw({ctx,node,f,xa,xb,sx,sy,Hh,W,showD:$('l-sder').checked,colD:Cc.b,showI:$('l-sint').checked,el:$('l-fxr'),redraw:draw});
   const N=Math.max(400,Math.round(W*3));ctx.strokeStyle=Cc.g;ctx.lineWidth=3;ctx.beginPath();let on=false,pY=0;
   for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,y=f(x);if(!isFinite(y)){on=false;continue}const Y=sy(y);if(Math.abs(Y)>1e5){on=false;continue}if(on&&Math.abs(Y-pY)>Hh*1.5)on=false;on?ctx.lineTo(sx(x),Y):ctx.moveTo(sx(x),Y);on=true;pY=Y}ctx.stroke();
   ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.strokeStyle=Cc.ink;
@@ -1630,7 +1671,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('dblclick',e=>{e.preventDefault();const p=loc(e);zoomAt(p.x,p.y,0.5)});
 
 $('l-e').addEventListener('input',e=>{st.eps=10**(+e.target.value);info();draw()});
-$('l-sed').addEventListener('change',()=>{info();draw()});
+$('l-sed').addEventListener('change',()=>{info();draw()});['l-sder','l-sint'].forEach(id=>$(id).addEventListener('change',draw));
 $('l-dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dir=b.dataset.d;$('l-dir').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run(false)});
 $('l-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run(true)});
 $('l-a').addEventListener('change',()=>{home=null;run(true)});
@@ -3258,7 +3299,7 @@ const EX={S:[['sin(x)*cos(y)','-pi','pi','-pi','pi','Ondas'],['x^2+y^2','-2','2'
   I:[['D','e^(-(x^2+y^2))',{R:'inf'},'Gauss en todo el plano'],['R','e^(-(x^2+y^2))',{a:'-inf',b:'inf',c:'-inf',d:'inf'},'Gauss (rectángulo infinito)'],['D','sqrt(1-x^2-y^2)',{R:'1'},'Media esfera'],['D','x^2+y^2',{R:'1'},'x²+y² en el disco'],['D','1',{R:'2'},'Área del disco'],['R','x*y',{a:'0',b:'1',c:'0',d:'2'},'xy en rectángulo'],['R','sin(x)*sin(y)',{a:'0',b:'pi',c:'0',d:'pi'},'sen x sen y'],['G','x+y',{xa:'0',xb:'1',g1:'x^2',g2:'x'},'Entre y = x² y y = x'],['D','1/(1+x^2+y^2)^2',{R:'inf'},'1/(1+r²)²'],['D','e^(-(x^2+y^2))',{R:'1'},'Gauss en disco R = 1']],
   C:[['x^3-3x+y^2','-2.5','2.5','-2.5','2.5','x³ − 3x + y²'],['x^2+y^2','-2','2','-2','2','x² + y²'],['x^2-y^2','-2','2','-2','2','x² − y²'],['x*y*e^(-(x^2+y^2)/2)','-3','3','-3','3','Cuatro lomas'],['sin(x)*cos(y)','-pi','pi','-pi','pi','sen x cos y'],['(x^2+3y^2)*e^(1-x^2-y^2)','-2.5','2.5','-2.5','2.5','(x²+3y²)e^(1−r²)'],['x^4+y^4-4x*y','-2','2','-2','2','x⁴ + y⁴ − 4xy']],
   EF:[['y-x','-2','2','-2','2','y − x'],['y*(1-y)','0','6','-0.5','1.5','Logística'],['-y+sin(3x)','0','8','-2','2','Forzada'],['x-y^2','-2','3','-2','2','x − y²'],['-2x*y','-2','2','-2','2','Campanas −2xy']],
-  ES:[['10(y-x)','x(28-z)-y','x*y-8z/3','1','1','1','30',true,'Lorenz'],['-y-z','x+0.2y','0.2+z*(x-5.7)','1','1','0','150',true,'Rössler'],['-y','x','0.1','1','0','0','40',false,'Hélice'],['-0.1x-y','x-0.1y','-0.2z','2','0','3','40',false,'Espiral amortiguada'],['y','-x-0.3y+z','-0.5z+cos(t)','1','0','0','60',false,'Oscilador forzado']]};
+  ES:[['10(y-x)','x(28-z)-y','x*y-8z/3','1','1','1','30',true,'Lorenz'],['-y-z','x+0.2y','0.2+z*(x-5.7)','1','1','0','150',true,'Rössler'],['-y','x','0.1','1','0','0','40',false,'Hélice'],['-0.1x-y','x-0.1y','-0.2z','2','0','3','40',false,'Espiral amortiguada'],['y','-x-0.3y+z','-0.5z+cos(t)','1','0','0','60',false,'Oscilador forzado'],['35*(y-x)','-7*x-x*z+28*y','x*y-3*z','-10','0','37','30',true,'Chen']]};
 const HELP={S:'Escribe z = f(x, y) y el rectángulo. Arrastra para girar la gráfica; con la rueda o pellizcando la acercas.',I:'Elige la región: rectángulo (usa inf para límites infinitos), disco centrado en el origen o la región entre dos curvas y = g1(x) y y = g2(x).',
   C:'Mapa de curvas de nivel con el gradiente. Toca un punto para ver ∇f y el plano tangente ahí.',E:'Familia de soluciones de dy/dx = f(x, y) como superficie, o trayectorias de sistemas x′, y′, z′ (puedes usar t).'};
 function setEx(){const key=mode==='E'?'E'+sub.E:mode;$('g3-ex').innerHTML=EX[key].map((e,i)=>`<button type="button" data-i="${i}">${esc(e[e.length-1])}</button>`).join('');$('g3-help').textContent=HELP[mode]}
