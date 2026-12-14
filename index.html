@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cálculo a la mano</title>
-<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) y gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
+<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) y matrices (operaciones, determinante, inversa, rango, sistemas y eigenvalores) con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@ return{der,prim,numF,draw}})();
   <button class="x" id="sbx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="nm"><span class="dot"></span>Cálculo a la mano</div>
   <small>Secciones</small>
-  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a></nav>
+  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a><a href="#matrices" data-s="matrices"><span class="si">[ ]</span>Matrices</a></nav>
   <small style="margin-top:18px">Formularios</small>
   <nav><a href="#form-derivadas" data-s="form-derivadas"><span class="si">f′</span>Derivadas</a><a href="#form-integrales" data-s="form-integrales"><span class="si">∫dx</span>Integrales</a><a href="#form-trig" data-s="form-trig"><span class="si">sen</span>Identidades trig.</a></nav>
   <div class="ft">Herramientas para practicar cálculo.</div>
@@ -689,6 +689,76 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
 </main>
 <section class="wrap data" aria-label="Detalles"><div id="g3-data"></div></section>
 <footer class="wrap">La gráfica 3D se dibuja aquí mismo con perspectiva y sombreado. Las integrales dobles se calculan con cuadratura doble exponencial (también en regiones infinitas) y se reconoce el valor exacto cuando es una constante conocida. Las EDO se integran con RK4.</footer>
+</div>
+<div class="view" id="v-mx" hidden>
+<style>
+#v-mx .smode{margin-top:18px}
+#mx-sub{margin-top:10px}
+.mxeds{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:16px;align-items:flex-start}
+.mxed{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
+.mxhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mxhd .nm{font-family:var(--mono);font-size:20px;font-weight:600;min-width:1.4em}
+.mxsz{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mut)}
+.mxsz button,.mxtool button{height:32px;min-width:32px;padding:0 9px;border-radius:9px;font-size:15px;line-height:1;background:var(--bg)}
+.mxsz b{font-family:var(--mono);color:var(--ink);font-weight:500;min-width:1.2em;text-align:center}
+.mxtool{display:inline-flex;gap:4px;flex-wrap:wrap}
+.mxtool button{font-size:12.5px;color:var(--mut)}
+.mxwrap{position:relative;padding:4px 10px;max-width:100%;overflow-x:auto;width:fit-content}
+.mxwrap::before,.mxwrap::after{content:"";position:absolute;top:0;bottom:0;width:9px;border:2px solid var(--ink);opacity:.75}
+.mxwrap::before{left:0;border-right:0;border-radius:10px 0 0 10px}
+.mxwrap::after{right:0;border-left:0;border-radius:0 10px 10px 0}
+.mxg{display:grid;gap:6px}
+.mxg input{width:100%;min-width:52px;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 6px;text-align:center;font-family:var(--mono);font-size:16px;background:var(--bg);color:var(--ink)}
+.mxg input:focus{border-color:var(--g);background:var(--gs);outline:none}
+.mxg input.bad{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.mxg .sep{justify-self:center;width:0;border-left:2px dashed var(--mut);opacity:.55;margin:2px 0}
+.mxlab{display:grid;gap:6px;width:fit-content;font-family:var(--mono);font-size:12px;color:var(--mut);text-align:center;padding:0 10px}
+.mxx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.mxx input{width:5.5em;height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-family:var(--mono);font-size:16px;background:var(--bg);color:var(--ink)}
+.mxres{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:radial-gradient(120% 80% at 12% -10%,var(--glA),transparent 60%),var(--bg);min-height:120px}
+.mxres .big{font-size:21px;overflow-x:auto;padding:6px 0}
+.mxres .lead{font-size:14px;color:var(--mut);margin:0 0 4px}
+.mxres .ok{color:var(--g);font-size:14px;margin-top:6px}
+.mxres .no{color:var(--warn);font-size:14px;margin-top:6px}
+#mx-cvw{margin-top:14px}
+#mx-cvw[hidden]{display:none}
+#mx-cv{touch-action:none;cursor:grab}
+#mx-cv.dg{cursor:grabbing}
+.mxani{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.mxani input{width:150px;accent-color:var(--g)}
+.mxani button{height:32px;padding:0 12px;border-radius:9px;font-size:13px}
+.mxani[hidden]{display:none}
+#mx-data h3{font-size:17px;margin:26px 0 12px}
+#mx-data h3:first-of-type{margin-top:6px}
+.mxops{font-size:15px;color:var(--ink);overflow-x:auto}
+.mxtab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px 18px;font-size:15px}
+.mxtab>div{overflow-x:auto}
+#mx-mode,#mx-sub{flex-wrap:wrap}#mx-mode button,#mx-sub button{flex:1 1 auto;white-space:nowrap}.mxs{display:none}
+@media (max-width:560px){.mxl{display:none}.mxs{display:inline}.mxg input{min-width:46px;font-size:15px;height:42px}.mxres .big{font-size:18px}}
+</style>
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>Matrices</div>
+  <h1>Matrices</h1>
+  <div class="seg smode" role="group" aria-label="Qué hacer" id="mx-mode"><button type="button" data-m="O" class="on">Operaciones</button><button type="button" data-m="D"><span class="mxl">Determinante</span><span class="mxs">Det</span> · inversa · rango</button><button type="button" data-m="S">Sistemas Ax = b</button><button type="button" data-m="E">Eigenvalores</button></div>
+  <div class="seg" role="group" aria-label="Opciones" id="mx-sub"></div>
+  <form id="mx-fm" autocomplete="off"><div class="mxeds" id="mx-eds"></div><div class="mxx" id="mx-x"></div><div class="foact"><button type="submit">Calcular</button></div></form>
+  <div id="mx-err" class="derr" role="alert"></div>
+  <div class="help" id="mx-help"></div>
+  <div class="ex" id="mx-ex" aria-label="Ejemplos"></div>
+</header>
+<main class="wrap main">
+  <section aria-label="Resultado principal">
+    <div class="mxres" id="mx-res"></div>
+    <div id="mx-cvw" hidden>
+      <div class="cv"><canvas id="mx-cv" role="img" aria-label="Gráfica"></canvas><div class="zb"><button id="mx-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="mx-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="mx-zh" type="button" aria-label="Vista inicial" title="Vista inicial"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
+      <div class="lg" id="mx-lg"></div>
+      <div class="bar"><span id="mx-rd"></span><div class="mxani" id="mx-ani" hidden><span>I</span><input type="range" id="mx-t" min="0" max="1000" value="1000" aria-label="Aplicar la transformación poco a poco"><span>A</span><button type="button" id="mx-play">▶ Animar</button></div></div>
+    </div>
+  </section>
+  <section class="side" aria-label="Propiedades"><h2>Propiedades</h2><div class="cl" id="mx-side"></div></section>
+</main>
+<section class="wrap data" aria-label="Paso a paso"><div id="mx-data"></div></section>
+<footer class="wrap">Todo se calcula con fracciones exactas (enteros de cualquier tamaño). Los eigenvalores se dan exactos cuando son racionales o raíces cuadradas; si el polinomio no se factoriza así, se calculan numéricamente.</footer>
 </div>
 <div class="view wrap" id="v-soon" hidden><div class="soon"><div class="si" id="so-ic"></div><h1 id="so-t"></h1><p id="so-d"></p><a href="#edo">Ir a ecuaciones diferenciales</a></div></div>
 </div>
@@ -3350,14 +3420,433 @@ addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new Mutatio
 </script>
 <script>
 {
-const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
+const MX=(()=>{
+/* ---------- racionales exactos (BigInt) ---------- */
+const ab=a=>a<0n?-a:a,gcd=(a,b)=>{a=ab(a);b=ab(b);while(b){const t=a%b;a=b;b=t}return a},lcm=(a,b)=>a/gcd(a,b)*b;
+const R=(n,d=1n)=>{if(d===0n)throw new Error('División entre cero.');if(d<0n){n=-n;d=-d}const g=gcd(n,d);return g>1n?{n:n/g,d:d/g}:{n,d}};
+const big=x=>typeof x==='bigint'?x:BigInt(x);
+const qnum=a=>{const n=a.n,d=a.d;if(ab(n)<2n**52n&&d<2n**52n)return Number(n)/Number(d);const s=n.toString().length-d.toString().length;const k=BigInt(Math.max(0,17-s));return Number(n*10n**k/d)/Math.pow(10,Number(k))};
+const qtex=a=>a.d===1n?a.n.toString():(a.n<0n?'-':'')+`\\frac{${ab(a.n)}}{${a.d}}`;
+const qstr=a=>a.d===1n?a.n.toString():`${a.n}/${a.d}`;
+const Q={name:'Q',zero:R(0n),one:R(1n),add:(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),sub:(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d),mul:(a,b)=>R(a.n*b.n,a.d*b.d),
+  div:(a,b)=>{if(b.n===0n)throw new Error('División entre cero.');return R(a.n*b.d,a.d*b.n)},neg:a=>({n:-a.n,d:a.d}),isZ:a=>a.n===0n,isOne:a=>a.n===a.d,eq:(a,b)=>a.n===b.n&&a.d===b.d,
+  tex:qtex,num:a=>[qnum(a),0],of:q=>q,simple:()=>true,abs1:a=>ab(a.n)===a.d,neg0:a=>a.n<0n};
+/* Q(√m): a + b√m, m entero sin cuadrados (m<0 da complejos) */
+function SQ(m){m=big(m);const M=R(m);const im=m<0n,k=im?-m:m;
+  const rt=k===1n?'':`\\sqrt{${k}}`,unit=im?(k===1n?'i':`${rt}\\,i`):rt;
+  const btex=b=>{if(b.d===1n){const v=ab(b.n);return(v===1n?(unit||'1'):`${v}${unit}`)}return`\\frac{${ab(b.n)===1n?'':ab(b.n)}${rt||(im?'':'1')}}{${b.d}}${im?(rt?'\\,i':'i'):''}`.replace('\\frac{}{','\\frac{1}{')};
+  const K={name:'S'+m,m,zero:{a:Q.zero,b:Q.zero},one:{a:Q.one,b:Q.zero},
+    add:(x,y)=>({a:Q.add(x.a,y.a),b:Q.add(x.b,y.b)}),sub:(x,y)=>({a:Q.sub(x.a,y.a),b:Q.sub(x.b,y.b)}),
+    mul:(x,y)=>({a:Q.add(Q.mul(x.a,y.a),Q.mul(M,Q.mul(x.b,y.b))),b:Q.add(Q.mul(x.a,y.b),Q.mul(x.b,y.a))}),
+    div:(x,y)=>{const den=Q.sub(Q.mul(y.a,y.a),Q.mul(M,Q.mul(y.b,y.b)));if(Q.isZ(den))throw new Error('División entre cero.');const inv={a:Q.div(y.a,den),b:Q.neg(Q.div(y.b,den))};return K.mul(x,inv)},
+    neg:x=>({a:Q.neg(x.a),b:Q.neg(x.b)}),isZ:x=>Q.isZ(x.a)&&Q.isZ(x.b),isOne:x=>Q.isOne(x.a)&&Q.isZ(x.b),eq:(x,y)=>Q.eq(x.a,y.a)&&Q.eq(x.b,y.b),
+    of:q=>({a:q,b:Q.zero}),simple:x=>Q.isZ(x.a)||Q.isZ(x.b),abs1:x=>Q.isZ(x.b)&&Q.abs1(x.a),neg0:x=>Q.isZ(x.b)?Q.neg0(x.a):Q.isZ(x.a)?Q.neg0(x.b):Q.neg0(x.a),
+    num:x=>{const a=qnum(x.a),b=qnum(x.b),s=Math.sqrt(Number(k));return im?[a,b*s]:[a+b*s,0]},
+    tex:x=>{if(Q.isZ(x.b))return qtex(x.a);const sb=(Q.neg0(x.b)?'-':'')+btex(x.b);if(Q.isZ(x.a))return sb;return qtex(x.a)+(Q.neg0(x.b)?'-':'+')+btex(x.b)}};
+  return K}
+/* complejos numéricos (respaldo) */
+function CN(tol){const z=(a,b)=>[a,b];const K={name:'N',tol,zero:[0,0],one:[1,0],add:(x,y)=>[x[0]+y[0],x[1]+y[1]],sub:(x,y)=>[x[0]-y[0],x[1]-y[1]],
+  mul:(x,y)=>[x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]],div:(x,y)=>{const d=y[0]*y[0]+y[1]*y[1];return[(x[0]*y[0]+x[1]*y[1])/d,(x[1]*y[0]-x[0]*y[1])/d]},
+  neg:x=>[-x[0],-x[1]],isZ:x=>Math.hypot(x[0],x[1])<=tol,isOne:x=>Math.abs(x[0]-1)<=tol&&Math.abs(x[1])<=tol,eq:(x,y)=>Math.hypot(x[0]-y[0],x[1]-y[1])<=tol,of:q=>[qnum(q),0],num:x=>x,
+  simple:x=>Math.abs(x[1])<=tol||Math.abs(x[0])<=tol,abs1:x=>Math.abs(x[1])<=tol&&Math.abs(Math.abs(x[0])-1)<=tol,neg0:x=>Math.abs(x[1])<=tol?x[0]<0:Math.abs(x[0])<=tol?x[1]<0:x[0]<0,mag:x=>Math.hypot(x[0],x[1]),
+  tex:x=>{const f=v=>{const s=+v.toPrecision(5);return String(Math.abs(s)<1e-12?0:s).replace(/e\+?(-?\d+)/,'\\cdot10^{$1}')};const re=Math.abs(x[0])<=tol?0:x[0],im=Math.abs(x[1])<=tol?0:x[1];
+    if(!im)return f(re);const it=(Math.abs(Math.abs(im)-1)<1e-12?'':f(Math.abs(im)))+'i';if(!re)return(im<0?'-':'')+it;return f(re)+(im<0?'-':'+')+it}};return K}
+
+/* ---------- lectura de entradas ---------- */
+const NUM=/^([+-]?)(\d+(?:[.,]\d*)?|[.,]\d+)(?:e([+-]?\d+))?$/i;
+function dec(s){const m=s.match(NUM);if(!m)return null;let[_,sg,body,ex]=m;body=body.replace(',','.');const[ip,fp='']=body.split('.');let n=BigInt((ip||'0')+fp),d=10n**BigInt(fp.length);const e=ex?parseInt(ex):0;if(e>0)n*=10n**BigInt(e);else if(e<0)d*=10n**BigInt(-e);if(sg==='-')n=-n;return R(n,d)}
+let MF=null;
+function parse(s){s=String(s==null?'':s).trim().replace(/−/g,'-').replace(/\s+/g,'');if(!s)return Q.zero;
+  const d0=dec(s);if(d0)return d0;const fr=s.match(/^([+-]?[\d.,]+(?:e[+-]?\d+)?)\/([+-]?[\d.,]+(?:e[+-]?\d+)?)$/i);
+  if(fr){const a=dec(fr[1]),b=dec(fr[2]);if(a&&b)return Q.div(a,b)}
+  try{if(!MF&&window.math)MF=math.create(math.all,{number:'Fraction'});const v=MF.evaluate(s.replace(/,/g,'.'));if(v&&v.constructor&&v.constructor.name==='Fraction'||(v&&typeof v.n==='number'&&typeof v.d==='number'&&typeof v.s==='number'))return R(BigInt(v.s)*BigInt(v.n),BigInt(v.d));}catch(e){}
+  throw new Error(`«${s}» no es un número racional. Usa enteros, decimales o fracciones como 3/4.`)}
+
+/* ---------- utilidades de matrices ---------- */
+const clone=A=>A.map(r=>r.slice());
+const conv=(A,K)=>A.map(r=>r.map(x=>K.of(x)));
+const eye=(n,K=Q)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?K.one:K.zero));
+const T=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+const madd=(A,B,K=Q,s=1)=>A.map((r,i)=>r.map((x,j)=>s>0?K.add(x,B[i][j]):K.sub(x,B[i][j])));
+const mmul=(A,B,K=Q)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>K.add(s,K.mul(x,B[k][j])),K.zero)));
+const msc=(A,k,K=Q)=>A.map(r=>r.map(x=>K.mul(k,x)));
+const meq=(A,B,K=Q)=>A.length===B.length&&A.every((r,i)=>r.length===B[i].length&&r.every((x,j)=>K.eq(x,B[i][j])));
+const trace=(A,K=Q)=>A.reduce((s,r,i)=>K.add(s,r[i]),K.zero);
+function mtex(A,K=Q,o={}){const cols=A[0]?A[0].length:0,bar=o.bar;const spec=bar!=null?'c'.repeat(bar)+'|'+'c'.repeat(cols-bar):'c'.repeat(cols);
+  const cell=(x,i,j)=>{let t=K.tex(x);if(o.hl&&o.hl[0]===i&&o.hl[1]===j)t=`\\color{#0ca678}{\\boldsymbol{${t}}}`;return t};
+  const body=A.map((r,i)=>r.map((x,j)=>cell(x,i,j)).join(' & ')).join(' \\\\ ');
+  return bar!=null?`\\left(\\begin{array}{${spec}}${body}\\end{array}\\right)`:`\\begin{pmatrix}${body}\\end{pmatrix}`}
+/* coeficiente para escribir "R_2 - 3R_1" */
+function coef(f,K){if(K.isOne(f))return'';if(K.isOne(K.neg(f)))return'-';const t=K.tex(f);return K.simple(f)&&!/^-/.test(t.slice(1))?t:`\\left(${t}\\right)`}
+function rowOp(i,f,j,K){// R_i -> R_i - f R_j
+  const neg=K.neg0(f),g=neg?K.neg(f):f;return`R_{${i+1}}\\to R_{${i+1}}${neg?'+':'-'}${coef(g,K)}R_{${j+1}}`}
+/* eliminación con pasos: mode 'ech' (Gauss) o 'rref' (Gauss-Jordan); nc = columnas donde buscar pivotes */
+function elim(A0,K=Q,o={}){const A=clone(A0),m=A.length,n=A[0].length,nc=o.nc==null?n:o.nc,full=o.mode==='rref',steps=[],piv=[];let r=0,swaps=0;
+  const num=K.name==='N',mag=x=>Math.hypot(...K.num(x));
+  for(let c=0;c<nc&&r<m;c++){let p=-1;
+    if(num){let best=0;for(let i=r;i<m;i++){const v=mag(A[i][c]);if(v>best&&!K.isZ(A[i][c])){best=v;p=i}}}
+    else{for(let i=r;i<m;i++)if(!K.isZ(A[i][c])){if(p<0)p=i;if(o.pref1!==false&&K.abs1(A[i][c])){p=i;break}}}
+    if(p<0)continue;
+    if(p!==r){const was0=K.isZ(A[r][c]);[A[p],A[r]]=[A[r],A[p]];swaps++;if(o.steps!==false)steps.push({ops:[`R_{${r+1}}\\leftrightarrow R_{${p+1}}`],M:clone(A),hl:[r,c],why:was0?'Intercambiamos renglones para tener un pivote distinto de cero.':'Intercambiamos renglones para usar un pivote ±1 y evitar fracciones.'})}
+    if(full&&!K.isOne(A[r][c])){const pv=A[r][c];A[r]=A[r].map(x=>K.div(x,pv));if(num)A[r][c]=K.one;if(o.steps!==false){const inv=K.div(K.one,pv);steps.push({ops:[`R_{${r+1}}\\to ${coef(inv,K)||''}R_{${r+1}}`.replace('\\to R','\\to R')],M:clone(A),hl:[r,c],why:'Hacemos 1 el pivote.'})}}
+    const ops=[];for(let i=full?0:r+1;i<m;i++){if(i===r||K.isZ(A[i][c]))continue;const f=K.div(A[i][c],A[r][c]);A[i]=A[i].map((x,k)=>K.sub(x,K.mul(f,A[r][k])));A[i][c]=K.zero;ops.push(rowOp(i,f,r,K))}
+    if(ops.length&&o.steps!==false)steps.push({ops,M:clone(A),hl:[r,c],why:full?`Hacemos ceros arriba y abajo del pivote de la columna ${c+1}.`:`Hacemos ceros debajo del pivote de la columna ${c+1}.`});
+    piv.push([r,c]);r++}
+  if(num)for(const row of A)for(let k=0;k<row.length;k++)if(K.isZ(row[k]))row[k]=K.zero;
+  return{A,steps,piv,rank:r,swaps}}
+function det(A,K=Q){const n=A.length;if(!n)return K.one;const e=elim(A,K,{mode:'ech',steps:false,pref1:false});if(e.rank<n)return K.zero;let d=e.swaps%2?K.neg(K.one):K.one;for(let i=0;i<n;i++)d=K.mul(d,e.A[i][i]);return d}
+function inverse(A,K=Q){const n=A.length,Au=A.map((r,i)=>r.concat(eye(n,K)[i])),e=elim(Au,K,{mode:'rref',nc:n});if(e.rank<n)return{ok:false,e};return{ok:true,inv:e.A.map(r=>r.slice(n)),e}}
+function nullspace(Rr,piv,n,K=Q){const pc=piv.map(p=>p[1]),free=[];for(let j=0;j<n;j++)if(!pc.includes(j))free.push(j);
+  return free.map(f=>{const v=Array(n).fill(K.zero);v[f]=K.one;piv.forEach(([r,c])=>{v[c]=K.neg(Rr[r][f])});return v})}
+function nice(v,K=Q){// escala un vector racional a enteros primitivos
+  if(K!==Q)return v;let L=1n;for(const x of v)L=lcm(L,x.d);let w=v.map(x=>x.n*(L/x.d)),g=0n;for(const x of w)g=gcd(g,x);if(g>1n)w=w.map(x=>x/g);const fz=w.find(x=>x!==0n);if(fz<0n&&w.filter(x=>x<0n).length>w.filter(x=>x>0n).length)w=w.map(x=>-x);return w.map(x=>R(x))}
+/* polinomio característico (Faddeev–LeVerrier, exacto): coeficientes de det(λI−A), ascendente */
+function charpoly(A){const n=A.length;let Mk=eye(n).map(r=>r.map(()=>Q.zero));const c=Array(n+1).fill(Q.zero);c[n]=Q.one;
+  for(let k=1;k<=n;k++){const AM=mmul(A,Mk);Mk=AM.map((r,i)=>r.map((x,j)=>i===j?Q.add(x,c[n-k+1]):x));const t=trace(mmul(A,Mk));c[n-k]=Q.neg(Q.div(t,R(BigInt(k))))}return c}
+function ptex(c,v='\\lambda'){let s='';for(let k=c.length-1;k>=0;k--){const x=c[k];if(Q.isZ(x))continue;const neg=Q.neg0(x),a=neg?Q.neg(x):x,one=Q.isOne(a)&&k>0;
+    s+=(s?(neg?' - ':' + '):(neg?'-':''))+(one?'':qtex(a))+(k>0?(k===1?v:`${v}^{${k}}`):'')}return s||'0'}
+const peval=(c,x)=>c.reduceRight((s,a)=>Q.add(Q.mul(s,x),a),Q.zero);
+function pdiv1(c,r){const n=c.length-1,q=Array(n).fill(Q.zero);let acc=c[n];for(let k=n-1;k>=0;k--){q[k]=acc;acc=Q.add(c[k],Q.mul(acc,r))}return q}
+function divisors(N){N=ab(N);if(N===0n)return[];if(N>10n**13n)return null;const out=[];for(let d=1n;d*d<=N;d++)if(N%d===0n){out.push(d);if(d*d!==N)out.push(N/d)}return out}
+function sqfree(N){// N>0 → [k,m] con N=k²m
+  let k=1n,m=N;for(let p=2n;p*p<=m&&p<1000000n;p++){while(m%(p*p)===0n){m/=p*p;k*=p}}return[k,m]}
+/* eigenvalores exactos cuando se puede */
+function eigen(A){const n=A.length,cp=charpoly(A);let p=cp.slice();const ev=[];
+  while(p.length>1&&Q.isZ(p[0])){p=p.slice(1);const e=ev.find(x=>x.K===Q&&Q.isZ(x.v));if(e)e.m++;else ev.push({K:Q,v:Q.zero,m:1})}
+  const ints=()=>{let L=1n;for(const x of p)L=lcm(L,x.d);return p.map(x=>x.n*(L/x.d))};
+  if(p.length>2){const z=ints(),A0=divisors(z[0]),AN=divisors(z[z.length-1]);
+    if(A0&&AN){const cand=[];for(const a of A0)for(const b of AN){cand.push(R(a,b),R(-a,b))}const seen=new Set();
+      for(const r of cand){const key=qstr(r);if(seen.has(key))continue;seen.add(key);while(p.length>1&&Q.isZ(peval(p,r))){p=pdiv1(p,r);const e=ev.find(x=>x.K===Q&&Q.eq(x.v,r));if(e)e.m++;else ev.push({K:Q,v:r,m:1})}if(p.length<=2)break}}}
+  const d=p.length-1;let rest=null;
+  if(d===1)ev.push({K:Q,v:Q.neg(Q.div(p[0],p[1])),m:1});
+  else if(d===2){const[c0,b,a]=p,D=Q.sub(Q.mul(b,b),Q.mul(R(4n),Q.mul(a,c0))),al=Q.neg(Q.div(b,Q.mul(R(2n),a)));
+    if(Q.isZ(D)){const e=ev.find(x=>x.K===Q&&Q.eq(x.v,al));if(e)e.m+=2;else ev.push({K:Q,v:al,m:2})}
+    else{const s=D.n*D.d,sg=s<0n?-1n:1n,[k,m]=sqfree(ab(s)),mm=sg*m;
+      if(mm===1n){const sq=R(k,D.d),q=Q.div(sq,Q.mul(R(2n),a));for(const r of[Q.add(al,q),Q.sub(al,q)])ev.push({K:Q,v:r,m:1})}
+      else{const K=SQ(mm),bb=Q.div(R(k,D.d),Q.mul(R(2n),a));ev.push({K,v:{a:al,b:bb},m:1},{K,v:{a:al,b:Q.neg(bb)},m:1})}}}
+  else if(d>2){rest=p;const fl=p.map(qnum);const rts=window.LP?LP.factorRoots(fl):[];const sc=Math.max(1,...A.flat().map(x=>Math.abs(qnum(x))));
+    for(const r of rts){const K=CN(1e-7*sc*n);ev.push({K,v:[r.r[0],Math.abs(r.r[1])<1e-10*sc?0:r.r[1]],m:r.m})}}
+  // orden: reales primero (ascendente), luego complejos
+  const nv=e=>e.K.num(e.v);ev.sort((x,y)=>{const a=nv(x),b=nv(y),ca=Math.abs(a[1])>1e-12,cb=Math.abs(b[1])>1e-12;if(ca!==cb)return ca?1:-1;return a[0]-b[0]||b[1]-a[1]});
+  for(const e of ev){const K=e.K,An=conv(A,K).map((r,i)=>r.map((x,j)=>i===j?K.sub(x,e.v):x)),el=elim(An,K,{mode:'rref',steps:false});
+    e.geo=n-el.rank;e.vecs=nullspace(el.A,el.piv,n,K).map(v=>nice(v,K));
+    if(K.name==='N'&&!e.vecs.length){// tolerancia: tomar el vector de menor residuo por iteración inversa simple
+      e.geo=1;e.vecs=[invIter(A,e.v)]}
+    e.tex=K.tex(e.v);e.real=Math.abs(K.num(e.v)[1])<1e-12}
+  return{cp,ev,rest}}
+function invIter(A,lam){const n=A.length,K=CN(0),M=A.map((r,i)=>r.map((x,j)=>{const v=[qnum(x),0];return i===j?[v[0]-lam[0]-1e-9,-lam[1]]:v}));let v=Array(n).fill(0).map((_,i)=>[1+i*0.1,0]);
+  for(let it=0;it<30;it++){const Au=M.map((r,i)=>r.concat([v[i]])),e=elim(Au,CN(1e-300),{mode:'rref',steps:false,nc:n});const w=e.A.map(r=>r[n]);const nr=Math.hypot(...w.map(z=>Math.hypot(z[0],z[1])))||1;v=w.map(z=>[z[0]/nr,z[1]/nr])}
+  const k=v.reduce((b,z,i)=>Math.hypot(z[0],z[1])>Math.hypot(v[b][0],v[b][1])?i:b,0),p=v[k];return v.map(z=>K.div(z,p))}
+return{Q,SQ,CN,R,parse,qtex,qnum,clone,conv,eye,T,madd,mmul,msc,meq,trace,mtex,elim,det,inverse,nullspace,nice,charpoly,ptex,eigen,coef,rowOp}})();
+
+const C=window.CK,$=id=>document.getElementById(id);
+if(C&&window.math){
+const{esc}=C,{Q,parse,mtex,elim,det,inverse,nullspace,nice,charpoly,ptex,eigen,mmul,madd,msc,T,eye,meq,trace,qtex,qnum,R}=MX;
+const kat=(el,t)=>{if(window.katex)katex.render(t,el,{throwOnError:false,displayMode:false});else el.textContent=t},Ktx=t=>{const s=document.createElement('span');kat(s,t);return s.outerHTML};
+const card=(cls,title,body)=>`<div class="it${cls?' '+cls:''}"><b>${title}</b>${body}</div>`;
+const stepsH=L=>`<ol class="lpst">${L.map(([t,b,p,q])=>`<li><div><b>${t}</b>${p||''}${b?`<div class="kt">${Ktx(b)}</div>`:''}${q||''}</div></li>`).join('')}</ol>`;
+const P_=t=>`<p>${esc(t)}</p>`;
+const VN=n=>n<=4?['x','y','z','w'].slice(0,n):Array.from({length:n},(_,i)=>`x_{${i+1}}`);
+const VT=n=>n<=4?['x','y','z','w'].slice(0,n):Array.from({length:n},(_,i)=>`x${'₁₂₃₄₅₆₇₈₉'[i]||i+1}`);
+const MAXN=8;
+/* ---------- estado ---------- */
+const mk=(r,c,v)=>({r,c,v:v||Array.from({length:r},()=>Array(c).fill(''))});
+const fromArr=a=>mk(a.length,a[0].length,a.map(r=>r.map(String)));
+let mode='O',sub={O:'mul',D:'det',S:'gj'},ED={A:fromArr([[1,2],[3,4]]),B:fromArr([[5,6],[7,8]]),S:fromArr([[2,1,-1,8],[-3,-1,2,-11],[-2,1,2,-3]])},X={k:'2',n:'3'},tm;
+try{const s=JSON.parse(localStorage.getItem('mx-v1')||'null');if(s&&s.ED&&s.ED.A&&s.ED.B&&s.ED.S){ED=s.ED;mode=['O','D','S','E'].includes(s.mode)?s.mode:'O';Object.assign(sub,s.sub||{});Object.assign(X,s.X||{})}}catch(e){}
+const SUBS={O:[['add','A + B'],['sub','A − B'],['mul','A · B'],['bmul','B · A'],['k','k · A'],['T','Aᵀ'],['pow','Aⁿ'],['tr','traza']],D:[['det','Determinante'],['inv','Inversa'],['rank','Rango']],S:[['gj','Gauss-Jordan'],['gauss','Gauss'],['cramer','Cramer']]};
+const HELP={O:'Escribe las entradas (enteros, decimales o fracciones como 3/4). Las casillas vacías cuentan como 0. Puedes pegar una tabla desde Excel o texto como «1 2; 3 4».',
+  D:'El determinante y la inversa necesitan una matriz cuadrada; el rango funciona con cualquier tamaño. Verás cada operación de renglones.',
+  S:'Cada renglón es una ecuación; la última columna (después de la línea) son los términos independientes b. Con 2 o 3 incógnitas también se grafica.',
+  E:'Calcula el polinomio característico, los eigenvalores (exactos cuando se puede), sus eigenvectores y si la matriz es diagonalizable. En 2×2 se ve la transformación.'};
+const EX={O:[['Producto 2×2',{A:[[1,2],[3,4]],B:[[5,6],[7,8]]},'mul'],['AB ≠ BA',{A:[[1,1],[0,1]],B:[[1,0],[1,1]]},'bmul'],['2×3 por 3×2',{A:[[1,0,2],[-1,3,1]],B:[[3,1],[2,1],[1,0]]},'mul'],['Rotación al cubo',{A:[[0,-1],[1,0]]},'pow'],['Fracciones',{A:[['1/2','1/3'],['1/4','1/5']],B:[['2','-1'],['3/2','4']]},'add'],['Transpuesta 2×3',{A:[[1,2,3],[4,5,6]]},'T']],
+  D:[['Det 3×3',{A:[[2,-1,0],[-1,2,-1],[0,-1,2]]},'det'],['Singular',{A:[[1,2,3],[4,5,6],[7,8,9]]},'det'],['Det 4×4',{A:[[1,0,2,-1],[3,0,0,5],[2,1,4,-3],[1,0,5,0]]},'det'],['Inversa 2×2',{A:[[2,1],[5,3]]},'inv'],['Inversa 3×3',{A:[[1,2,3],[0,1,4],[5,6,0]]},'inv'],['Rango 3×4',{A:[[1,2,1,0],[2,4,0,2],[3,6,1,2]]},'rank']],
+  S:[['2×2 única',[[1,1,5],[2,-1,1]]],['3×3 única',[[2,1,-1,8],[-3,-1,2,-11],[-2,1,2,-3]]],['Infinitas',[[1,2,-1,3],[2,4,-2,6],[1,1,1,2]]],['Sin solución',[[1,1,1,1],[1,1,1,2],[1,-1,0,0]]],['Rectas paralelas',[[1,-2,1],[-2,4,3]]],['4×4',[[2,1,0,1,8],[1,3,1,0,10],[0,1,4,1,18],[1,0,1,2,12]]]],
+  E:[['Simétrica 2×2',[[2,1],[1,2]]],['[4 1; 2 3]',[[4,1],[2,3]]],['Raíces √33',[[1,2],[3,4]]],['Rotación (complejos)',[[0,-1],[1,0]]],['Cizalla (no diag.)',[[1,1],[0,1]]],['3×3',[[2,0,0],[0,3,4],[0,4,9]]],['3×3 con complejos',[[1,2,0],[0,1,2],[2,0,1]]],['Repetido',[[1,1,1],[1,1,1],[1,1,1]]]]};
+/* ---------- editores ---------- */
+function edHTML(key,name,o={}){const e=ED[key],aug=!!o.aug,cols=e.c;
+  const GT=aug?`repeat(${cols-1},minmax(52px,72px)) 8px minmax(52px,72px)`:`repeat(${cols},minmax(52px,72px))`;const lab=aug?`<div class="mxlab" style="grid-template-columns:${GT}">${VT(cols-1).map(v=>`<span>${v}</span>`).join('')}<span></span><span>b</span></div>`:'';
+  const cells=e.v.map((row,i)=>row.map((x,j)=>`${aug&&j===cols-1?'<span class="sep"></span>':''}<input data-ed="${key}" data-i="${i}" data-j="${j}" value="${esc(x)}" placeholder="0" inputmode="text" autocomplete="off" spellcheck="false" aria-label="${aug&&j===cols-1?`b, ecuación ${i+1}`:`${name} fila ${i+1} columna ${j+1}`}">`).join('')).join('');
+  const sz=o.sq?`<span class="mxsz">n <button type="button" data-a="n-" data-ed="${key}">−</button><b>${e.r}</b><button type="button" data-a="n+" data-ed="${key}">+</button></span>`
+    :`<span class="mxsz">${aug?'ecuaciones':'filas'} <button type="button" data-a="r-" data-ed="${key}">−</button><b>${e.r}</b><button type="button" data-a="r+" data-ed="${key}">+</button></span><span class="mxsz">${aug?'incógnitas':'columnas'} <button type="button" data-a="c-" data-ed="${key}">−</button><b>${aug?e.c-1:e.c}</b><button type="button" data-a="c+" data-ed="${key}">+</button></span>`;
+  const tools=`<span class="mxtool">${aug?'':`<button type="button" data-a="I" data-ed="${key}" title="Matriz identidad">I</button>`}<button type="button" data-a="rnd" data-ed="${key}">Aleatoria</button><button type="button" data-a="clr" data-ed="${key}">Limpiar</button></span>`;
+  return`<div class="mxed"><div class="mxhd"><span class="nm">${name}</span>${sz}${tools}</div>${lab}<div class="mxwrap"><div class="mxg" style="grid-template-columns:${GT}">${cells}</div></div></div>`}
+function resize(e,r,c){r=Math.max(1,Math.min(MAXN,r));c=Math.max(1,Math.min(MAXN+1,c));const v=Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>e.v[i]&&e.v[i][j]!=null?e.v[i][j]:''));Object.assign(e,{r,c,v})}
+const needB=()=>['add','sub','mul','bmul'].includes(sub.O);
+function renderEds(){let h='';
+  if(mode==='O'){h=edHTML('A','A');if(needB())h+=edHTML('B','B')}
+  else if(mode==='D')h=edHTML('A','A',{sq:sub.D!=='rank'});
+  else if(mode==='S')h=edHTML('S','[A | b]',{aug:true});
+  else h=edHTML('A','A',{sq:true});
+  $('mx-eds').innerHTML=h;
+  let x='';if(mode==='O'&&sub.O==='k')x=`<label>k =</label><input data-x="k" value="${esc(X.k)}" aria-label="escalar k" spellcheck="false">`;
+  if(mode==='O'&&sub.O==='pow')x=`<label>n =</label><input data-x="n" value="${esc(X.n)}" aria-label="exponente n" spellcheck="false" inputmode="numeric"><span>(entero; negativo usa la inversa)</span>`;
+  $('mx-x').innerHTML=x;$('mx-x').hidden=!x;validate()}
+function renderSub(){const L=SUBS[mode];const s=$('mx-sub');if(!L){s.hidden=true;s.innerHTML='';return}s.hidden=false;s.innerHTML=L.map(([k,t])=>`<button type="button" data-s="${k}"${sub[mode]===k?' class="on"':''}>${t}</button>`).join('')}
+function setEx(){const L=EX[mode];$('mx-ex').innerHTML=L.map((e,i)=>`<button type="button" data-i="${i}">${esc(e[0])}</button>`).join('');$('mx-help').textContent=HELP[mode]}
+function squareA(){const e=ED.A;if(e.r!==e.c){const n=Math.max(e.r,e.c);resize(e,n,n)}}
+function validate(){let bad=0;$('mx-eds').querySelectorAll('input[data-ed]').forEach(inp=>{let ok=true;try{parse(inp.value)}catch(_){ok=false;bad++}inp.classList.toggle('bad',!ok)});return bad}
+function setMode(m){mode=m;$('mx-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));if(m==='E'||(m==='D'&&sub.D!=='rank'))squareA();renderSub();renderEds();setEx()}
+$('mx-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;setMode(b.dataset.m);home();run()});
+$('mx-sub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub[mode]=b.dataset.s;if(mode==='D'&&sub.D!=='rank')squareA();renderSub();renderEds();run()});
+$('mx-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=EX[mode][+b.dataset.i];
+  if(mode==='O'){ED.A=fromArr(x[1].A);if(x[1].B)ED.B=fromArr(x[1].B);sub.O=x[2]}else if(mode==='D'){ED.A=fromArr(x[1].A);sub.D=x[2]}else if(mode==='S')ED.S=fromArr(x[1]);else ED.A=fromArr(x[1]);
+  renderSub();renderEds();home();run()});
+const eds=$('mx-eds');
+eds.addEventListener('input',e=>{const t=e.target;if(t.dataset.ed){ED[t.dataset.ed].v[+t.dataset.i][+t.dataset.j]=t.value;let ok=true;try{parse(t.value)}catch(_){ok=false}t.classList.toggle('bad',!ok)}clearTimeout(tm);tm=setTimeout(run,650)});
+$('mx-x').addEventListener('input',e=>{const t=e.target;if(t.dataset.x){X[t.dataset.x]=t.value;clearTimeout(tm);tm=setTimeout(run,650)}});
+eds.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const ed=ED[b.dataset.ed],a=b.dataset.a,aug=b.dataset.ed==='S';
+  if(a==='r+')resize(ed,ed.r+1,ed.c);else if(a==='r-')resize(ed,ed.r-1,ed.c);else if(a==='c+'){if(aug){if(ed.c<MAXN+1){ed.v=ed.v.map(r=>{const q=r.slice();q.splice(q.length-1,0,'');return q});ed.c++}}else resize(ed,ed.r,Math.min(MAXN,ed.c+1))}else if(a==='c-'){if(aug){if(ed.c>2){ed.v=ed.v.map(r=>{const q=r.slice();q.splice(q.length-2,1);return q});ed.c--}}else resize(ed,ed.r,ed.c-1)}
+  else if(a==='n+')resize(ed,Math.min(MAXN,ed.r+1),Math.min(MAXN,ed.r+1));else if(a==='n-')resize(ed,ed.r-1,ed.r-1);
+  else if(a==='I'){ed.v=ed.v.map((r,i)=>r.map((_,j)=>i===j?'1':'0'))}
+  else if(a==='rnd'){const sym=mode==='E'&&Math.random()<0.5;ed.v=ed.v.map(r=>r.map(()=>String(Math.floor(Math.random()*11)-4)));if(sym)for(let i=0;i<ed.r;i++)for(let j=0;j<i;j++)ed.v[i][j]=ed.v[j][i]}
+  else if(a==='clr')ed.v=ed.v.map(r=>r.map(()=>''));
+  if(aug&&(a==='c+'||a==='c-')){/* mantener b en la última columna */}
+  renderEds();clearTimeout(tm);tm=setTimeout(run,200)});
+eds.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.ed)return;const ed=ED[t.dataset.ed];let i=+t.dataset.i,j=+t.dataset.j;const go=(a,b)=>{const n=eds.querySelector(`input[data-ed="${t.dataset.ed}"][data-i="${a}"][data-j="${b}"]`);if(n){e.preventDefault();n.focus();n.select()}};
+  if(e.key==='Enter'){if(j<ed.c-1)go(i,j+1);else if(i<ed.r-1)go(i+1,0);else{e.preventDefault();clearTimeout(tm);run()}}
+  else if(e.key==='ArrowDown')go(i+1,j);else if(e.key==='ArrowUp')go(i-1,j);
+  else if(e.key==='ArrowRight'&&t.selectionStart===t.value.length)go(i,j+1);else if(e.key==='ArrowLeft'&&t.selectionStart===0)go(i,j-1)});
+eds.addEventListener('paste',e=>{const t=e.target;if(!t.dataset||!t.dataset.ed)return;const txt=(e.clipboardData||window.clipboardData).getData('text');if(!/[\s;\t]/.test(txt.trim()))return;e.preventDefault();
+  const rows=txt.trim().split(/\s*[\n;]\s*/).filter(Boolean).map(r=>/[\t ]/.test(r.trim())?r.trim().split(/[\t ]+/):r.split(','));const ed=ED[t.dataset.ed],i0=+t.dataset.i,j0=+t.dataset.j;
+  const nr=Math.max(ed.r,i0+rows.length),nc=Math.max(ed.c,j0+Math.max(...rows.map(r=>r.length)));resize(ed,nr,nc);rows.forEach((r,a)=>r.forEach((x,b)=>{ed.v[i0+a][j0+b]=x.trim()}));
+  if(mode==='E'||(mode==='D'&&sub.D!=='rank'))squareA();renderEds();clearTimeout(tm);tm=setTimeout(run,100)});
+$('mx-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run()});
+/* ---------- lectura ---------- */
+function read(key){const e=ED[key];return e.v.map((r,i)=>r.map((x,j)=>{try{return parse(x)}catch(err){throw new Error(`En ${key==='S'?'el sistema':'la matriz '+key}, fila ${i+1}, columna ${j+1}: ${err.message}`)}}))}
+const dims=A=>`${A.length}\\times ${A[0].length}`;
+const isSq=A=>A.length===A[0].length;
+/* propiedades */
+function props(A,name='A'){const n=A.length,m=A[0].length,el=elim(A,Q,{mode:'rref',steps:false}),rk=el.rank;const L=[`${Ktx(`${n}\\times ${m}`)}`,Ktx(`\\operatorname{rango}${name}=${rk}`)];let tags=[];
+  if(n===m){const d=det(A);L.push(Ktx(`\\det ${name}=${qtex(d)}`),Ktx(`\\operatorname{tr}${name}=${qtex(trace(A))}`));
+    const sym=meq(A,T(A)),ske=meq(A,msc(T(A),Q.neg(Q.one))),up=A.every((r,i)=>r.every((x,j)=>j>=i||Q.isZ(x))),lo=A.every((r,i)=>r.every((x,j)=>j<=i||Q.isZ(x))),orth=meq(mmul(T(A),A),eye(n)),idem=meq(mmul(A,A),A);
+    tags=[Q.isZ(d)?'singular (no invertible)':'invertible',sym?'simétrica':'',ske&&!sym?'antisimétrica':'',up&&lo?'diagonal':up?'triangular superior':lo?'triangular inferior':'',orth?'ortogonal':'',idem&&!(up&&lo&&meq(A,eye(n)))?'idempotente (A² = A)':''].filter(Boolean)}
+  else tags=[rk===Math.min(n,m)?'rango completo':'sin rango completo'];
+  return card('y',`Matriz ${name}`,`<div class="mxtab">${L.map(x=>`<div>${x}</div>`).join('')}</div><p>${esc(tags.join(' · '))}</p>`)}
+/* pasos de eliminación a HTML */
+function elimSteps(A0,e,o={}){const L=[[o.first||'Matriz inicial',mtex(A0,Q,{bar:o.bar}),'']];for(const s of e.steps)L.push([esc(s.why),mtex(s.M,Q,{bar:o.bar,hl:s.hl}),`<div class="mxops">${Ktx(s.ops.join(',\\quad '))}</div>`]);return L}
+/* ---------- cálculo ---------- */
+let SC=null;// escena de la gráfica
+function run(){const er=$('mx-err');er.style.display='none';SC=null;
+  try{if(mode==='O')doO();else if(mode==='D')doD();else if(mode==='S')doS();else doE()}
+  catch(e){er.textContent=String(e&&e.message||e);er.style.display='block';$('mx-res').innerHTML='';$('mx-data').innerHTML='';$('mx-side').innerHTML=''}
+  showCanvas();try{localStorage.setItem('mx-v1',JSON.stringify({mode,sub,ED,X}))}catch(e){}}
+const res=(lead,tex,extra='')=>{$('mx-res').innerHTML=`${lead?`<p class="lead">${lead}</p>`:''}<div class="big">${Ktx(tex)}</div>${extra}`};
+function doO(){const A=read('A'),op=sub.O;let B=null,R0,L=[],tex;const side=[props(A,'A')];
+  if(needB()){B=read('B');side.push(props(B,'B'))}
+  if(op==='add'||op==='sub'){if(A.length!==B.length||A[0].length!==B[0].length)throw new Error(`Para sumar o restar, A y B deben tener el mismo tamaño (A es ${A.length}×${A[0].length} y B es ${B.length}×${B[0].length}).`);
+    R0=op==='add'?madd(A,B):madd(A,B,Q,-1);const s=op==='add'?'+':'-';
+    const mid=`\\begin{pmatrix}${A.map((r,i)=>r.map((x,j)=>`${qtex(x)}${s}${/^-/.test(qtex(B[i][j]))?`\\left(${qtex(B[i][j])}\\right)`:qtex(B[i][j])}`).join(' & ')).join(' \\\\ ')}\\end{pmatrix}`;
+    tex=`A${s}B=${mtex(R0)}`;L=[['Se opera entrada por entrada',`${mtex(A)}${s}${mtex(B)}=${mid}`,''],['Resultado',`A${s}B=${mtex(R0)}`,'']]}
+  else if(op==='mul'||op==='bmul'){const[X1,X2,n1,n2]=op==='mul'?[A,B,'A','B']:[B,A,'B','A'];
+    if(X1[0].length!==X2.length)throw new Error(`Para multiplicar ${n1}·${n2}, las columnas de ${n1} (${X1[0].length}) deben ser igual a las filas de ${n2} (${X2.length}).`);
+    R0=mmul(X1,X2);tex=`${n1}${n2}=${mtex(R0)}`;const m=X1.length,p=X2[0].length,k=X2.length;
+    const ent=[];for(let i=0;i<m;i++)for(let j=0;j<p;j++)ent.push(`c_{${i+1}${j+1}}=${Array.from({length:k},(_,t)=>{const a=qtex(X1[i][t]),b=qtex(X2[t][j]);return`${/^-|frac/.test(a)?`\\left(${a}\\right)`:a}\\cdot${/^-|frac/.test(b)?`\\left(${b}\\right)`:b}`}).join('+')}=${qtex(R0[i][j])}`);
+    L=[['Tamaños',`(${m}\\times ${k})\\cdot(${k}\\times ${p})\\ \\Rightarrow\\ ${m}\\times ${p}`,P_('El número de columnas de la primera debe ser igual al de filas de la segunda.')],
+      ['Cada entrada es renglón por columna',null,`<p>c<sub>ij</sub> = (renglón i de ${n1}) · (columna j de ${n2})</p><div class="mxtab">${ent.slice(0,24).map(t=>`<div>${Ktx(t)}</div>`).join('')}</div>${ent.length>24?P_(`… y ${ent.length-24} entradas más.`):''}`],
+      ['Resultado',`${n1}${n2}=${mtex(R0)}`,'']];
+    if(B&&isSq(A)&&isSq(B)&&A.length===B.length){const o=op==='mul'?mmul(B,A):mmul(A,B);L.push(['¿Conmutan?',null,P_(meq(o,R0)?'Aquí AB = BA (no siempre pasa).':'AB ≠ BA: el producto de matrices no es conmutativo.')])}}
+  else if(op==='k'){const k=parse(X.k);R0=msc(A,k);tex=`${qtex(k)}A=${mtex(R0)}`;L=[['Se multiplica cada entrada por k',`${/^-|frac/.test(qtex(k))?`\\left(${qtex(k)}\\right)`:qtex(k)}${mtex(A)}=${mtex(R0)}`,'']]}
+  else if(op==='T'){R0=T(A);tex=`A^{T}=${mtex(R0)}`;L=[['Los renglones se vuelven columnas',`A=${mtex(A)}\\ \\Rightarrow\\ A^{T}=${mtex(R0)}`,P_(`A es ${A.length}×${A[0].length} y Aᵀ es ${A[0].length}×${A.length}.`)]]}
+  else if(op==='tr'){if(!isSq(A))throw new Error('La traza solo existe para matrices cuadradas.');const t=trace(A);tex=`\\operatorname{tr}A=${qtex(t)}`;R0=null;L=[['Suma de la diagonal principal',`\\operatorname{tr}A=${A.map((r,i)=>/^-/.test(qtex(r[i]))&&i?`\\left(${qtex(r[i])}\\right)`:qtex(r[i])).join('+')}=${qtex(t)}`,'']]}
+  else if(op==='pow'){if(!isSq(A))throw new Error('Solo se pueden elevar a potencias las matrices cuadradas.');const n=parseInt(X.n,10);if(!/^\s*-?\d+\s*$/.test(X.n)||Math.abs(n)>60)throw new Error('n debe ser un entero entre −60 y 60.');
+    let base=A;if(n<0){const iv=inverse(A);if(!iv.ok)throw new Error('A no es invertible (det A = 0), así que Aⁿ con n negativo no existe.');base=iv.inv;L.push(['Como n < 0, usamos la inversa',`A^{-1}=${mtex(base)}`,''])}
+    const N=Math.abs(n);let P=eye(A.length);const shown=[];for(let i=1;i<=N;i++){P=mmul(P,base);if(i>=2&&(i<=4||i===N))shown.push([i,P])}
+    R0=P;tex=`A^{${n}}=${mtex(P)}`;if(n===0)L.push(['Por definición',`A^{0}=I`,'']);
+    for(const[i,M2]of shown)L.push([i===N&&i>4?`Multiplicando hasta llegar a la potencia ${i}`:`Potencia ${i}`,`${n<0?`(A^{-1})^{${i}}`:`A^{${i}}`}=${mtex(M2)}`,i===2?P_(n<0?'A⁻² = A⁻¹·A⁻¹':'A² = A·A'):'']);
+    if(N>=2&&isSq(A)&&meq(mmul(base,base),eye(A.length)))L.push(['Observación',null,P_('A² = I, así que las potencias se repiten cada 2.')])}
+  res('',tex);$('mx-side').innerHTML=side.join('');$('mx-data').innerHTML=`<h2>Paso a paso</h2>${stepsH(L)}`;
+  if(op==='T'||op==='k'||!R0)return}
+function cofactor(A,lvl=0){const n=A.length;if(n===1)return{t:qtex(A[0][0]),v:A[0][0]};
+  // elegir la fila o columna con más ceros
+  let best={z:-1};for(let i=0;i<n;i++){const z=A[i].filter(Q.isZ).length;if(z>best.z)best={z,row:true,k:i}}for(let j=0;j<n;j++){const z=A.filter(r=>Q.isZ(r[j])).length;if(z>best.z)best={z,row:false,k:j}}
+  const terms=[];for(let t=0;t<n;t++){const i=best.row?best.k:t,j=best.row?t:best.k,a=A[i][j];if(Q.isZ(a))continue;const minor=A.filter((_,r)=>r!==i).map(r=>r.filter((_,c)=>c!==j)),sg=(i+j)%2?-1:1;terms.push({i,j,a,sg,minor,md:det(minor)})}
+  return{best,terms,v:det(A)}}
+function doD(){const A=read('A'),op=sub.D,n=A.length,side=[props(A)];let L=[];
+  if(op!=='rank'&&!isSq(A))throw new Error('El determinante y la inversa solo existen para matrices cuadradas.');
+  if(op==='det'){const e=elim(A,Q,{mode:'ech',pref1:true}),d=det(A);
+    res(Q.isZ(d)?'La matriz es singular: no tiene inversa.':'Como det A ≠ 0, A es invertible.',`\\det A=${qtex(d)}`);
+    let h='';
+    if(n===2){const[[a,b],[c,dd]]=A;h+=`<h3>Fórmula 2×2</h3>${stepsH([['ad − bc',`\\det A=(${qtex(a)})(${qtex(dd)})-(${qtex(b)})(${qtex(c)})=${qtex(d)}`,'']])}`}
+    if(n===3){const g=(i,j)=>A[i][j],pr=(x,y,z)=>Q.mul(Q.mul(x,y),z),p=[[0,0,1,1,2,2],[0,1,1,2,2,0],[0,2,1,0,2,1]],m=[[0,2,1,1,2,0],[0,0,1,2,2,1],[0,1,1,0,2,2]];
+      const ft=t=>`(${qtex(g(t[0],t[1]))})(${qtex(g(t[2],t[3]))})(${qtex(g(t[4],t[5]))})`,pv=p.map(t=>pr(g(t[0],t[1]),g(t[2],t[3]),g(t[4],t[5]))),mv=m.map(t=>pr(g(t[0],t[1]),g(t[2],t[3]),g(t[4],t[5])));
+      h+=`<h3>Regla de Sarrus</h3>${stepsH([['Diagonales hacia abajo (suman)',p.map(ft).join('+')+'='+qtex(pv.reduce(Q.add)),''],['Diagonales hacia arriba (restan)',m.map(ft).join('+')+'='+qtex(mv.reduce(Q.add)),''],['Resta',`\\det A=${qtex(pv.reduce(Q.add))}-${/^-/.test(qtex(mv.reduce(Q.add)))?`\\left(${qtex(mv.reduce(Q.add))}\\right)`:qtex(mv.reduce(Q.add))}=${qtex(d)}`,'']])}`}
+    if(n>=3&&n<=5){const cf=cofactor(A),b=cf.best,lab=b.row?`renglón ${b.k+1}`:`columna ${b.k+1}`;
+      const exp=cf.terms.map(t=>`${t.sg<0?'-':'+'}${/^-|frac/.test(qtex(t.a))?`\\left(${qtex(t.a)}\\right)`:qtex(t.a)}\\det${mtex(t.minor)}`).join('').replace(/^\+/,'')||'0';
+      const vals=cf.terms.map(t=>`${t.sg<0?'-':'+'}${/^-|frac/.test(qtex(t.a))?`\\left(${qtex(t.a)}\\right)`:qtex(t.a)}\\cdot${/^-|frac/.test(qtex(t.md))?`\\left(${qtex(t.md)}\\right)`:qtex(t.md)}`).join('').replace(/^\+/,'')||'0';
+      h+=`<h3>Por cofactores</h3>${stepsH([[`Desarrollamos por el ${lab} (el que tiene más ceros)`,`\\det A=${exp}`,P_('Cada término lleva el signo (−1)^(i+j) y el determinante del menor que queda al quitar ese renglón y esa columna.')],['Calculamos los menores',`\\det A=${vals}=${qtex(d)}`,'']])}`}
+    const fin=e.rank<n?`\\det A=0`:`\\det A=${e.swaps%2?'-':''}${A.map((_,i)=>{const t=qtex(e.A[i][i]);return/^-|frac/.test(t)?`\\left(${t}\\right)`:t}).join('\\cdot')}=${qtex(d)}`;
+    const G=elimSteps(A,e);G.push(['Producto de la diagonal',fin,P_(e.rank<n?'Quedó un renglón de ceros: el determinante es 0.':`En forma triangular el determinante es el producto de la diagonal${e.swaps?`; cada intercambio de renglones cambia el signo (${e.swaps} intercambio${e.swaps>1?'s':''})`:''}. Restar múltiplos de un renglón no lo cambia.`)]);
+    h=`<h3>Por eliminación (forma triangular)</h3>${stepsH(G)}`+h;$('mx-data').innerHTML=`<h2>Paso a paso</h2>${h}`;
+    if(n===2)SC={type:'lin',A:A.map(r=>r.map(qnum)),det:qtex(d)}}
+  else if(op==='inv'){const iv=inverse(A),d=det(A);
+    if(!iv.ok){res('No tiene inversa.',`\\det A=0`,'<p class="no">Al reducir [A | I] aparece un renglón de ceros en el lado de A: A es singular.</p>');}
+    else{const ok=meq(mmul(A,iv.inv),eye(n));res('',`A^{-1}=${mtex(iv.inv)}`,ok?'<p class="ok">✓ Comprobado: A · A⁻¹ = I</p>':'')}
+    const Au=A.map((r,i)=>r.concat(eye(n)[i]));let h=`<h3>Gauss-Jordan sobre [A | I]</h3>${stepsH(elimSteps(Au,iv.e,{bar:n,first:'Escribimos A junto a la identidad'}).concat(iv.ok?[['Leemos la inversa a la derecha',`A^{-1}=${mtex(iv.inv)}`,'']]:[]))}`;
+    if(n===2&&iv.ok){const[[a,b],[c,dd]]=A;h+=`<h3>Fórmula 2×2</h3>${stepsH([['Cambia la diagonal, cambia de signo la otra y divide entre el determinante',`A^{-1}=\\frac{1}{${qtex(d)}}\\begin{pmatrix}${qtex(dd)} & ${qtex(Q.neg(b))}\\\\ ${qtex(Q.neg(c))} & ${qtex(a)}\\end{pmatrix}=${mtex(iv.inv)}`,'']])}`}
+    $('mx-data').innerHTML=`<h2>Paso a paso</h2>${h}`;if(n===2)SC={type:'lin',A:A.map(r=>r.map(qnum)),det:qtex(d)}}
+  else{const e=elim(A,Q,{mode:'rref'}),m=A[0].length,rk=e.rank,ns=nullspace(e.A,e.piv,m).map(v=>nice(v)),pc=e.piv.map(p=>p[1]);
+    res(`Hay ${rk} pivote${rk===1?'':'s'} en la forma escalonada.`,`\\operatorname{rango}A=${rk}`);
+    const colv=v=>`\\begin{pmatrix}${v.map(qtex).join('\\\\')}\\end{pmatrix}`;
+    const L2=[['Forma escalonada reducida',mtex(e.A,Q,{}),P_(`Columnas pivote: ${pc.map(c=>c+1).join(', ')||'ninguna'}.`)],
+      ['Espacio columna',rk?`\\operatorname{Col}A=\\operatorname{gen}\\left\\{${pc.map(c=>colv(A.map(r=>r[c]))).join(',\\ ')}\\right\\}`:'\\operatorname{Col}A=\\{0\\}',P_('Una base son las columnas de A (originales) donde hay pivote.')],
+      ['Espacio nulo',ns.length?`\\operatorname{Nul}A=\\operatorname{gen}\\left\\{${ns.map(colv).join(',\\ ')}\\right\\}`:'\\operatorname{Nul}A=\\{0\\}',P_(`Dimensión ${ns.length} = columnas (${m}) − rango (${rk}). Es el teorema rango–nulidad.`)]];
+    $('mx-data').innerHTML=`<h2>Paso a paso</h2><h3>Reducción por renglones</h3>${stepsH(elimSteps(A,e))}<h3>Qué nos dice</h3>${stepsH(L2)}`}
+  $('mx-side').innerHTML=side.join('')}
+/* ----- sistemas ----- */
+function eqTex(row,n,vn){let s='';for(let j=0;j<n;j++){const x=row[j];if(Q.isZ(x))continue;const neg=Q.neg0(x),a=neg?Q.neg(x):x,c=Q.isOne(a)?'':qtex(a);s+=(s?(neg?' - ':' + '):(neg?'-':''))+c+vn[j]}return(s||'0')+'='+qtex(row[n])}
+function sysTex(S,n,vn){return`\\left\\{\\begin{aligned}${S.map(r=>eqTex(r,n,vn).replace('=','&=')).join('\\\\')}\\end{aligned}\\right.`}
+function linTex(c,terms){// c + Σ k·t
+  let s=Q.isZ(c)?'':qtex(c);for(const[k,v]of terms){if(Q.isZ(k))continue;const neg=Q.neg0(k),a=neg?Q.neg(k):k;s+=(s?(neg?' - ':' + '):(neg?'-':''))+(Q.isOne(a)?'':qtex(a))+v}return s||'0'}
+function doS(){const S=read('S'),m=S.length,n=S[0].length-1;if(n<1)throw new Error('Agrega al menos una incógnita.');const vn=VN(n),A=S.map(r=>r.slice(0,n)),b=S.map(r=>r[n]);
+  const e=elim(S,Q,{mode:'rref',nc:n}),rA=e.rank,bad=e.A.findIndex(r=>r.slice(0,n).every(Q.isZ)&&!Q.isZ(r[n])),rAb=rA+(bad>=0?1:0);
+  const kind=bad>=0?'none':rA===n?'one':'inf';let L=[['El sistema',sysTex(S,n,vn),''],['Matriz aumentada [A | b]',mtex(S,Q,{bar:n}),'']];
+  const free=[];for(let j=0;j<n;j++)if(!e.piv.some(p=>p[1]===j))free.push(j);const pn=['t','s','r','u','v','p','q'];
+  let sol=null,ptxt='';
+  if(kind==='one'){sol=Array(n).fill(Q.zero);e.piv.forEach(([r,c])=>{sol[c]=e.A[r][n]});ptxt=`\\left(${vn.join(',')}\\right)=\\left(${sol.map(qtex).join(',\\ ')}\\right)`}
+  else if(kind==='inf'){const par={};free.forEach((f,i)=>par[f]=pn[i]||`t_{${i+1}}`);const rows=vn.map((v,j)=>{if(free.includes(j))return`${v}=${par[j]}`;const r=e.piv.find(p=>p[1]===j)[0];return`${v}=${linTex(e.A[r][n],free.map(f=>[Q.neg(e.A[r][f]),par[f]]))}`});
+    ptxt=`\\begin{aligned}${rows.map(x=>x.replace('=','&=')).join('\\\\')}\\end{aligned}`}
+  const head=kind==='one'?'Solución única':kind==='inf'?`Infinitas soluciones (${free.length} parámetro${free.length>1?'s':''} libre${free.length>1?'s':''})`:'El sistema no tiene solución (es inconsistente)';
+  res(head,kind==='none'?`\\operatorname{rango}A=${rA}\\neq\\operatorname{rango}[A\\,|\\,b]=${rAb}`:ptxt,kind==='inf'?`<p class="lead" style="margin-top:6px">${free.map((f,i)=>`${pn[i]}`).join(', ')} puede${free.length>1?'n':''} ser cualquier número real.</p>`:'');
+  const side=[card('y','Rouché–Frobenius',`<div class="mxtab"><div>${Ktx(`\\operatorname{rango}A=${rA}`)}</div><div>${Ktx(`\\operatorname{rango}[A|b]=${rAb}`)}</div><div>${Ktx(`n=${n}\\ \\text{incógnitas}`)}</div></div><p>${esc(kind==='none'?'Los rangos son distintos: no hay solución.':kind==='one'?'Rangos iguales y = n: solución única (sistema compatible determinado).':`Rangos iguales y < n: infinitas soluciones con ${n-rA} parámetro(s) (compatible indeterminado).`)}</p>`)];
+  if(m===n){const d=det(A);side.push(card('','Matriz de coeficientes',`<div>${Ktx(`\\det A=${qtex(d)}`)}</div><p>${esc(Q.isZ(d)?'det A = 0: no hay solución única.':'det A ≠ 0: la solución es única.')}</p>`))}
+  $('mx-side').innerHTML=side.join('');
+  const meth=sub.S;let h='';
+  if(meth==='cramer'){if(m!==n||Q.isZ(det(A))){h+=`<h3>Cramer</h3>${stepsH([['No se puede usar Cramer',null,P_(m!==n?'Cramer necesita tantas ecuaciones como incógnitas.':'Cramer necesita det A ≠ 0. Aquí det A = 0, así que lo resolvemos con Gauss-Jordan.')]])}`}
+    else{const d=det(A),Ls=[['Determinante de los coeficientes',`\\det A=\\det${mtex(A)}=${qtex(d)}`,'']];
+      vn.forEach((v,j)=>{const Aj=A.map((r,i)=>r.map((x,k)=>k===j?b[i]:x)),dj=det(Aj);Ls.push([`Para ${VT(n)[j]}: cambiamos la columna ${j+1} por b`,`${v}=\\frac{\\det A_{${j+1}}}{\\det A}=\\frac{${qtex(dj)}}{${qtex(d)}}=${qtex(Q.div(dj,d))}`,`<div class="kt">${Ktx(`A_{${j+1}}=${mtex(Aj)}`)}</div>`])});
+      $('mx-data').innerHTML=`<h2>Paso a paso</h2>${stepsH(L)}<h3>Regla de Cramer</h3>${stepsH(Ls)}`;sceneSys(S,n,kind,sol,e,free);return}}
+  if(meth==='gauss'){const g=elim(S,Q,{mode:'ech',nc:n});const G=elimSteps(S,g,{bar:n,first:'Matriz aumentada'});
+    if(kind==='one'){const vals=Array(n).fill(null),sub2=[];for(let k=g.piv.length-1;k>=0;k--){const[r,c]=g.piv[k],row=g.A[r];let rhs=row[n];const parts=[];
+        for(let j=c+1;j<n;j++){if(Q.isZ(row[j]))continue;rhs=Q.sub(rhs,Q.mul(row[j],vals[j]));parts.push(`${qtex(row[j])}\\cdot(${qtex(vals[j])})`)}vals[c]=Q.div(rhs,row[c]);
+        sub2.push([`Despejamos ${VT(n)[c]} del renglón ${r+1}`,`${eqTex(row,n,vn)}\\ \\Rightarrow\\ ${vn[c]}=${qtex(vals[c])}`,''])}
+      h+=`<h3>Eliminación de Gauss (forma escalonada)</h3>${stepsH(G)}<h3>Sustitución hacia atrás</h3>${stepsH(sub2)}`}
+    else h+=`<h3>Eliminación de Gauss (forma escalonada)</h3>${stepsH(G.concat([['Seguimos hasta la forma reducida para leer la solución',mtex(e.A,Q,{bar:n}),'']]))}`}
+  else{h+=`<h3>Gauss-Jordan (forma escalonada reducida)</h3>${stepsH(elimSteps(S,e,{bar:n,first:'Matriz aumentada'}))}`}
+  const fin=[];if(kind==='none')fin.push(['Renglón imposible',`${vn.map(v=>'0'+v).join('+')}=${qtex(e.A[bad][n])}`,P_('Ese renglón dice que 0 es igual a un número distinto de 0, lo cual es imposible: no hay solución.')]);
+  else if(kind==='one')fin.push(['Solución',ptxt,'']);else{fin.push(['Variables libres',null,P_(`${free.map(f=>VT(n)[f]).join(', ')} no tiene${free.length>1?'n':''} pivote: se vuelve${free.length>1?'n':''} parámetro${free.length>1?'s':''}.`)]);fin.push(['Solución general',ptxt,''])}
+  $('mx-data').innerHTML=`<h2>Paso a paso</h2>${stepsH(L)}${h}<h3>Resultado</h3>${stepsH(fin)}`;sceneSys(S,n,kind,sol,e,free)}
+function sceneSys(S,n,kind,sol,e,free){if(n!==2&&n!==3)return;const rows=S.map(r=>r.map(qnum));
+  let p0=null,dir=null;if(kind==='one')p0=sol.map(qnum);else if(kind==='inf'){p0=Array(n).fill(0);e.piv.forEach(([r,c])=>{p0[c]=qnum(e.A[r][n])});if(free.length===1){dir=Array(n).fill(0);dir[free[0]]=1;e.piv.forEach(([r,c])=>{dir[c]=-qnum(e.A[r][free[0]])})}}
+  SC={type:n===2?'sys2':'sys3',rows,kind,p0,dir,free:free.length}}
+/* ----- eigen ----- */
+function doE(){const A=read('A'),n=A.length;if(!isSq(A))throw new Error('Los eigenvalores solo existen para matrices cuadradas.');
+  const r=eigen(A),ev=r.ev,q=r.cp.map((c,k)=>n%2?Q.neg(c):c);// det(A−λI)=(−1)^n p(λ)
+  const allQ=ev.every(e=>e.K===Q),exactAll=ev.every(e=>e.K.name!=='N');
+  const lamList=ev.map(e=>`\\lambda=${e.tex}${e.m>1?`\\ (\\times${e.m})`:''}`).join(',\\quad ');
+  const diag=ev.every(e=>e.geo===e.m)&&ev.reduce((s,e)=>s+e.m,0)===n,real=ev.every(e=>e.real);
+  res(`Eigenvalores de A (${n}×${n})`,lamList,`<p class="${diag?'ok':'no'}">${diag?(real?'✓ A es diagonalizable.':'A es diagonalizable sobre los complejos (no sobre los reales).'):'A no es diagonalizable: falta algún eigenvector.'}</p>`);
+  const AmL=`A-\\lambda I=\\begin{pmatrix}${A.map((row,i)=>row.map((x,j)=>i===j?(Q.isZ(x)?'-\\lambda':`${qtex(x)}-\\lambda`):qtex(x)).join(' & ')).join(' \\\\ ')}\\end{pmatrix}`;
+  const L=[['Restamos λ en la diagonal',AmL,'']];
+  if(n===2){const[[a,b],[c,d]]=A;L.push(['Determinante 2×2',`\\det(A-\\lambda I)=(${qtex(a)}-\\lambda)(${qtex(d)}-\\lambda)-(${qtex(b)})(${qtex(c)})=${ptex(q)}`,P_('Para 2×2 siempre queda λ² − (traza)·λ + det.')])}
+  else L.push(['Polinomio característico',`\\det(A-\\lambda I)=${ptex(q)}`,P_(n<=4?'Se obtiene desarrollando el determinante (aquí se calcula con el método de Faddeev–LeVerrier, que da el mismo polinomio).':'Se calcula con el método de Faddeev–LeVerrier.')]);
+  const fac=allQ?ev.map(e=>{const t=e.tex,neg=/^-/.test(t),f=Q.isZ(e.v)?'\\lambda':`\\left(\\lambda${neg?'+'+t.slice(1):'-'+t}\\right)`;return f+(e.m>1?`^{${e.m}}`:'')}).join(''):null;
+  L.push(['Raíces del polinomio',`${ptex(q)}=0${fac?`\\ \\Longleftrightarrow\\ ${n%2?'-':''}${fac}=0`:''}`,'',`<div class="kt">${Ktx(lamList)}</div>${!exactAll?P_('Una parte del polinomio no se factoriza con raíces racionales ni cuadradas, así que esas raíces se calcularon numéricamente.'):ev.some(e=>e.K!==Q)?P_('Las raíces no racionales salen de la fórmula general de segundo grado.'):''}`]);
+  let h=`<h3>Eigenvalores</h3>${stepsH(L)}<h3>Eigenvectores</h3>`;const V=[],LV=[];
+  for(const e of ev){const K=e.K,Am=MX.conv(A,K).map((row,i)=>row.map((x,j)=>i===j?K.sub(x,e.v):x)),el=elim(Am,K,{mode:'rref',steps:false});
+    const colv=v=>`\\begin{pmatrix}${v.map(x=>K.tex(x)).join('\\\\')}\\end{pmatrix}`;
+    V.push(...e.vecs.map(v=>({v,K,e})));
+    LV.push([`Para ${Ktx(`\\lambda=${e.tex}`)} resolvemos (A − λI)v = 0`,`${mtex(Am,K)}\\ \\to\\ ${mtex(el.A,K)}`,'',`<div class="kt">${Ktx(`v\\in\\operatorname{gen}\\left\\{${e.vecs.map(colv).join(',\\ ')}\\right\\}`)}</div><p>${esc(`Multiplicidad algebraica ${e.m}, geométrica ${e.geo}${e.geo<e.m?' (faltan eigenvectores)':''}.${K.name==='N'?' Valores aproximados.':''}`)}</p>`])}
+  h+=stepsH(LV);
+  if(diag){const Pm=Array.from({length:n},(_,i)=>V.map(x=>x.K.tex(x.v[i]))),Dg=V.map(x=>x.e.tex),pt=`\\begin{pmatrix}${Pm.map(r=>r.join(' & ')).join('\\\\')}\\end{pmatrix}`,dt=`\\begin{pmatrix}${Dg.map((t,i)=>Dg.map((_,j)=>i===j?t:'0').join(' & ')).join('\\\\')}\\end{pmatrix}`;
+    let extra='';if(allQ){const Pq=Array.from({length:n},(_,i)=>V.map(x=>x.v[i])),iv=inverse(Pq);if(iv.ok){const Dq=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?V[i].e.v:Q.zero)),ok=meq(mmul(mmul(Pq,Dq),iv.inv),A);extra=`<div class="kt">${Ktx(`P^{-1}=${mtex(iv.inv)}`)}</div>${ok?'<p class="ok" style="color:var(--g)">✓ Comprobado: P D P⁻¹ = A</p>':''}`}}
+    h+=`<h3>Diagonalización</h3>${stepsH([['Las columnas de P son los eigenvectores y D lleva los eigenvalores',`A=PDP^{-1},\\quad P=${pt},\\quad D=${dt}`,'',extra]])}`}
+  else h+=`<h3>Diagonalización</h3>${stepsH([['No se puede diagonalizar',null,P_('Para diagonalizar hacen falta n eigenvectores independientes. Aquí algún eigenvalor repetido tiene menos eigenvectores que su multiplicidad.')]])}`;
+  $('mx-data').innerHTML=`<h2>Paso a paso</h2>${h}`;
+  const sum=ev.reduce((s,e)=>{const v=e.K.num(e.v);return[s[0]+v[0]*e.m,s[1]+v[1]*e.m]},[0,0]),sym=meq(A,T(A));
+  $('mx-side').innerHTML=props(A)+card('',`Comprobaciones`,`<div class="mxtab"><div>${Ktx(`\\textstyle\\sum\\lambda=\\operatorname{tr}A=${qtex(trace(A))}`)}</div><div>${Ktx(`\\textstyle\\prod\\lambda=\\det A=${qtex(det(A))}`)}</div></div><p>${esc('La suma de los eigenvalores (con multiplicidad) es la traza y su producto es el determinante.')}</p>`)+(sym?card('','Matriz simétrica','<p>Por el teorema espectral: todos sus eigenvalores son reales y sus eigenvectores de eigenvalores distintos son perpendiculares.</p>'):'');
+  if(n===2){const dirs=[];for(const x of V)if(x.e.real){const v=x.v.map(z=>x.K.num(z)[0]);dirs.push({v,lam:x.e.tex})}SC={type:'lin',A:A.map(r=>r.map(qnum)),det:qtex(det(A)),eig:dirs}}}
+/* ---------- gráfica ---------- */
+const cv=$('mx-cv'),ctx=cv.getContext('2d');let view=null,cam={yaw:-0.75,pitch:0.42,zoom:1},tA=1,anim=0;
+function colors(){const p=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};return{ink:p('--ink'),mut:p('--mut'),line:p('--line'),g:p('--g'),b:p('--b'),bg:p('--bg')}}
+const PAL=['#6741d9','#1098ad','#d6336c','#f08c00','#2b8a3e','#5c7cfa','#e64980','#0ca678'];
+function home(){view=null;cam={yaw:-0.75,pitch:0.42,zoom:1}}
+function showCanvas(){const w=$('mx-cvw');w.hidden=!SC;$('mx-ani').hidden=!(SC&&SC.type==='lin');
+  if(!SC)return;const lg=$('mx-lg');
+  if(SC.type==='lin'){lg.innerHTML=`<span><i style="background:#2b8a3e"></i>A·e₁ (1.ª columna)</span><span><i style="background:#1971c2"></i>A·e₂ (2.ª columna)</span><span><i style="background:rgba(103,65,217,.35);height:8px"></i>cuadrado unitario transformado: área = |det A| = |${esc(SC.det.replace(/\\frac\{(-?\d+)\}\{(\d+)\}/g,'$1/$2'))}|</span>${SC.eig&&SC.eig.length?'<span><i style="background:#d6336c"></i>eigenvectores (se estiran sin girar)</span>':''}`;$('mx-rd').textContent='Arrastra para moverte · rueda o pellizco para acercar'}
+  else if(SC.type==='sys2'){lg.innerHTML=SC.rows.map((r,i)=>`<span><i style="background:${PAL[i%8]}"></i>ecuación ${i+1}</span>`).join('')+(SC.kind==='one'?'<span><i style="background:var(--ink);height:8px;width:8px;border-radius:50%"></i>solución</span>':'');$('mx-rd').textContent=SC.kind==='one'?'Las rectas se cruzan en un solo punto.':SC.kind==='inf'?'Las rectas coinciden: infinitas soluciones.':'Las rectas no tienen un punto común.'}
+  else{lg.innerHTML=SC.rows.map((r,i)=>`<span><i style="background:${PAL[i%8]}"></i>plano ${i+1}</span>`).join('')+(SC.kind==='one'?'<span><i style="background:var(--ink);height:8px;width:8px;border-radius:50%"></i>solución</span>':SC.kind==='inf'&&SC.dir?'<span><i style="background:var(--ink)"></i>recta de soluciones</span>':'');$('mx-rd').textContent='Arrastra para girar · rueda o pellizco para acercar'}
+  draw()}
+function size(){const w=cv.parentElement.clientWidth;if(w<80)return null;const H=Math.round(Math.min(Math.max(w*0.68,300),560)),dpr=window.devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,H);return{w,H}}
+function draw(){if(!SC||$('mx-cvw').hidden)return;const z=size();if(!z)return;if(SC.type==='sys3')draw3(z);else draw2(z)}
+function draw2({w,H}){const Cc=colors(),dark=(()=>{const m=Cc.bg.match(/\d+/g);return m&&(+m[0]+ +m[1]+ +m[2])<300})(),gl=dark?'255,255,255':'20,28,60';
+  if(!view){let R=3;if(SC.type==='lin'){const A=SC.A;for(const p of[[1,0],[0,1],[1,1]])R=Math.max(R,Math.abs(A[0][0]*p[0]+A[0][1]*p[1])*1.4,Math.abs(A[1][0]*p[0]+A[1][1]*p[1])*1.4)}else if(SC.p0)R=Math.max(5,Math.abs(SC.p0[0])*1.6,Math.abs(SC.p0[1])*1.6);
+    R=Math.min(R,1e6);view={cx:SC.type==='sys2'&&SC.kind==='one'?SC.p0[0]:0,cy:SC.type==='sys2'&&SC.kind==='one'?SC.p0[1]:0,s:Math.min(w,H)/(2.3*R)}}
+  const{cx,cy,s}=view,X=x=>w/2+(x-cx)*s,Y=y=>H/2-(y-cy)*s,x0=cx-w/2/s,x1=cx+w/2/s,y0=cy-H/2/s,y1=cy+H/2/s;
+  // cuadrícula
+  const st=(()=>{const r=(x1-x0)/10,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return(m<2?1:m<5?2:5)*p})();
+  ctx.lineWidth=1;ctx.strokeStyle=`rgba(${gl},0.07)`;ctx.beginPath();for(let x=Math.ceil(x0/st)*st;x<=x1;x+=st){ctx.moveTo(X(x),0);ctx.lineTo(X(x),H)}for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st){ctx.moveTo(0,Y(y));ctx.lineTo(w,Y(y))}ctx.stroke();
+  ctx.strokeStyle=`rgba(${gl},0.35)`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke();
+  ctx.fillStyle=Cc.mut;ctx.font='11px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';const fm=v=>String(+v.toPrecision(6));
+  for(let x=Math.ceil(x0/st)*st;x<=x1;x+=st)if(Math.abs(x)>st/2)ctx.fillText(fm(x),X(x),Math.min(H-14,Math.max(2,Y(0)+4)));ctx.textAlign='right';ctx.textBaseline='middle';for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st)if(Math.abs(y)>st/2)ctx.fillText(fm(y),Math.max(30,Math.min(w-4,X(0)-5)),Y(y));
+  const arrow=(ax,ay,bx,by,col,lw=2.6)=>{const X1=X(ax),Y1=Y(ay),X2=X(bx),Y2=Y(by),a=Math.atan2(Y2-Y1,X2-X1),L=Math.hypot(X2-X1,Y2-Y1);if(L<2)return;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(X1,Y1);ctx.lineTo(X2-Math.cos(a)*6,Y2-Math.sin(a)*6);ctx.stroke();ctx.beginPath();ctx.moveTo(X2,Y2);ctx.lineTo(X2-11*Math.cos(a-0.4),Y2-11*Math.sin(a-0.4));ctx.lineTo(X2-11*Math.cos(a+0.4),Y2-11*Math.sin(a+0.4));ctx.closePath();ctx.fill()};
+  const glow=(x,y,col)=>{const g=ctx.createRadialGradient(X(x),Y(y),0,X(x),Y(y),18);g.addColorStop(0,col+'88');g.addColorStop(1,col+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X(x),Y(y),18,0,7);ctx.fill();ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(x),Y(y),6,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()};
+  if(SC.type==='lin'){const t=tA,A=SC.A,Mt=[[1-t+t*A[0][0],t*A[0][1]],[t*A[1][0],1-t+t*A[1][1]]],ap=(p)=>[Mt[0][0]*p[0]+Mt[0][1]*p[1],Mt[1][0]*p[0]+Mt[1][1]*p[1]];
+    const N=Math.ceil(Math.max(Math.abs(x0),Math.abs(x1),Math.abs(y0),Math.abs(y1))*2/Math.max(1e-9,Math.min(...[Math.hypot(Mt[0][0],Mt[1][0]),Math.hypot(Mt[0][1],Mt[1][1])].map(v=>v||1)))),K=Math.min(N,60);
+    ctx.strokeStyle=dark?'rgba(151,117,250,0.32)':'rgba(103,65,217,0.22)';ctx.lineWidth=1;ctx.beginPath();for(let k=-K;k<=K;k++){let a=ap([k,-K]),b=ap([k,K]);ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));a=ap([-K,k]);b=ap([K,k]);ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]))}ctx.stroke();
+    const q=[[0,0],[1,0],[1,1],[0,1]].map(ap);ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.closePath();const gr=ctx.createLinearGradient(X(q[0][0]),Y(q[0][1]),X(q[2][0]),Y(q[2][1]));gr.addColorStop(0,'rgba(103,65,217,0.30)');gr.addColorStop(1,'rgba(21,170,191,0.30)');ctx.fillStyle=gr;ctx.fill();ctx.strokeStyle='rgba(103,65,217,0.8)';ctx.lineWidth=1.4;ctx.stroke();
+    for(const e of SC.eig||[]){const v=e.v,n=Math.hypot(...v)||1,u=[v[0]/n,v[1]/n],L=Math.max(x1-x0,y1-y0)*2;ctx.save();ctx.setLineDash([7,6]);ctx.strokeStyle='rgba(214,51,108,0.85)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(X(-u[0]*L),Y(-u[1]*L));ctx.lineTo(X(u[0]*L),Y(u[1]*L));ctx.stroke();ctx.restore();
+      const lab=`λ = ${e.lam.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,'($1)/$2').replace(/\\sqrt\{(\d+)\}/g,'√$1').replace(/\\,|\\/g,'')}`,px=u[0]*Math.min(x1-cx,cx-x0,y1-cy,cy-y0)*0.8,py=u[1]*Math.min(x1-cx,cx-x0,y1-cy,cy-y0)*0.8;ctx.font='600 12px Inter,sans-serif';ctx.fillStyle='#d6336c';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(lab,X(px)+6,Y(py)-4)}
+    arrow(0,0,Mt[0][0],Mt[1][0],'#2b8a3e');arrow(0,0,Mt[0][1],Mt[1][1],'#1971c2')}
+  else{SC.rows.forEach((r,i)=>{const[a,b,c]=r,col=PAL[i%8];ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.beginPath();
+      if(Math.abs(b)>1e-12){ctx.moveTo(X(x0),Y((c-a*x0)/b));ctx.lineTo(X(x1),Y((c-a*x1)/b))}else if(Math.abs(a)>1e-12){ctx.moveTo(X(c/a),0);ctx.lineTo(X(c/a),H)}ctx.stroke();
+      // etiqueta
+      let lx,ly;if(Math.abs(b)>1e-12){lx=x0+(x1-x0)*(0.08+0.12*i);ly=(c-a*lx)/b}else if(Math.abs(a)>1e-12){lx=c/a;ly=y1-(y1-y0)*(0.08+0.1*i)}if(lx!=null&&ly>y0&&ly<y1){ctx.font='600 12px Inter,sans-serif';ctx.fillStyle=col;ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(`E${i+1}`,X(lx)+4,Y(ly)-4)}});
+    if(SC.kind==='one'){glow(SC.p0[0],SC.p0[1],dark?'#ffffff':'#1c1f2e');ctx.font='600 12px "JetBrains Mono",monospace';ctx.fillStyle=Cc.ink;ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(`(${fm(SC.p0[0])}, ${fm(SC.p0[1])})`,X(SC.p0[0])+12,Y(SC.p0[1])-10)}}}
+function draw3({w,H}){const Cc=colors(),dark=(()=>{const m=Cc.bg.match(/\d+/g);return m&&(+m[0]+ +m[1]+ +m[2])<300})(),gl=dark?'255,255,255':'20,28,60';
+  const c0=SC.p0||[0,0,0],Lb=Math.max(3,...c0.map(v=>Math.abs(v)*0.6)),HZ=1;const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),F=4.2,sc=Math.min(w,H)*0.3*cam.zoom,ox=w/2,oy=H*0.52;
+  const P=p=>{const x1=p[0]*cy-p[1]*sy,y1=p[0]*sy+p[1]*cy,Y2=y1*sp+p[2]*cp,D=y1*cp-p[2]*sp,s=F/(F+D);return[ox+sc*s*x1,oy-sc*s*Y2,D]};
+  const N=p=>[(p[0]-c0[0])/Lb,(p[1]-c0[1])/Lb,(p[2]-c0[2])/Lb];
+  // caja
+  const B=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(P),E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  ctx.strokeStyle=`rgba(${gl},0.16)`;ctx.lineWidth=1;ctx.beginPath();for(const[a,b]of E){ctx.moveTo(B[a][0],B[a][1]);ctx.lineTo(B[b][0],B[b][1])}ctx.stroke();
+  // planos en mosaicos
+  const items=[],G=14;
+  SC.rows.forEach((r,pi)=>{const co=r.slice(0,3),d=r[3];let k=0;for(let i=1;i<3;i++)if(Math.abs(co[i])>Math.abs(co[k]))k=i;if(Math.abs(co[k])<1e-12)return;const u=(k+1)%3,v=(k+2)%3;
+    const pt=(a,b)=>{const p=[0,0,0];p[u]=c0[u]+a*Lb;p[v]=c0[v]+b*Lb;p[k]=(d-co[u]*p[u]-co[v]*p[v])/co[k];return N(p)};
+    const clip=poly=>{let out=poly;for(const sg of[1,-1]){const inp=out;out=[];for(let i=0;i<inp.length;i++){const A=inp[i],Bp=inp[(i+1)%inp.length],fa=sg*A[k]<=1,fb=sg*Bp[k]<=1;if(fa)out.push(A);if(fa!==fb){const t=(sg-A[k])/(Bp[k]-A[k]);out.push(A.map((x,j)=>x+(Bp[j]-x)*t))}}if(!out.length)break}return out};
+    const nn=(()=>{const n=co.map(x=>x/Math.hypot(...co));return n})();
+    for(let i=0;i<G;i++)for(let j=0;j<G;j++){const a0=-1+2*i/G,a1=-1+2*(i+1)/G,b0=-1+2*j/G,b1=-1+2*(j+1)/G;const q=clip([pt(a0,b0),pt(a1,b0),pt(a1,b1),pt(a0,b1)]);if(q.length<3)continue;const pr=q.map(P);items.push({D:pr.reduce((s,p)=>s+p[2],0)/pr.length,pr,col:PAL[pi%8],n:nn})}});
+  items.sort((a,b)=>b.D-a.D);
+  for(const it of items){ctx.beginPath();it.pr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();const h=it.col,rgb=[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+    ctx.fillStyle=`rgba(${rgb.join(',')},${dark?0.30:0.24})`;ctx.fill();ctx.strokeStyle=`rgba(${rgb.join(',')},${dark?0.35:0.3})`;ctx.lineWidth=0.6;ctx.stroke()}
+  if(SC.kind==='inf'&&SC.dir){const d=SC.dir,nd=Math.hypot(...d)||1,pts=[];for(let s=-1;s<=1.0001;s+=0.02){const p=N(c0.map((x,i)=>x+d[i]/nd*s*Lb*3));if(p.every(x=>Math.abs(x)<=1))pts.push(P(p))}if(pts.length>1){ctx.strokeStyle=dark?'#fff':'#1c1f2e';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()}}
+  if(SC.kind==='one'){const q=P([0,0,0]),col=dark?'#ffffff':'#1c1f2e',g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],20);g.addColorStop(0,col+'99');g.addColorStop(1,col+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],20,0,7);ctx.fill();ctx.fillStyle=col;ctx.beginPath();ctx.arc(q[0],q[1],6,0,7);ctx.fill();ctx.strokeStyle=dark?'#000':'#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.font='600 12px "JetBrains Mono",monospace';ctx.fillStyle=Cc.ink;ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(`(${SC.p0.map(v=>+v.toPrecision(5)).join(', ')})`,q[0]+12,q[1]-10)}
+  ctx.font='600 12px Inter,sans-serif';ctx.fillStyle=Cc.mut;ctx.textAlign='center';ctx.textBaseline='middle';const fm=v=>String(+v.toPrecision(4));
+  for(const[k,nm]of[[0,'x'],[1,'y'],[2,'z']]){const a=[-1,-1,-1];a[k]=1.18;const q=P(a);ctx.fillText(`${nm} → ${fm(c0[k]+Lb)}`,q[0],q[1])}}
+/* interacción */
+const pp=new Map();let raf=0;const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+cv.addEventListener('pointerdown',e=>{pp.set(e.pointerId,loc(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.classList.add('dg')});
+cv.addEventListener('pointermove',e=>{if(!pp.has(e.pointerId)||!SC)return;const b=loc(e),a=pp.get(e.pointerId);
+  if(pp.size===1){if(SC.type==='sys3'){cam.yaw-=(b.x-a.x)*0.01;cam.pitch=Math.max(-1.2,Math.min(1.5,cam.pitch+(b.y-a.y)*0.01))}else if(view){view.cx-=(b.x-a.x)/view.s;view.cy+=(b.y-a.y)/view.s}}
+  else if(pp.size===2){const o=[...pp.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(b.x-o.x,b.y-o.y);if(d0>10&&d1>10)zoom(d1/d0)}
+  pp.set(e.pointerId,b);req()});
+const up=e=>{pp.delete(e.pointerId);if(!pp.size)cv.classList.remove('dg')};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function zoom(k){if(!SC)return;if(SC.type==='sys3')cam.zoom=Math.max(0.3,Math.min(5,cam.zoom*k));else if(view)view.s=Math.max(1e-6,Math.min(1e7,view.s*k));req()}
+cv.addEventListener('wheel',e=>{if(!SC)return;e.preventDefault();zoom(Math.exp(-Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?0.05:0.0018)))))},{passive:false});
+$('mx-zi').addEventListener('click',()=>zoom(1.25));$('mx-zo').addEventListener('click',()=>zoom(0.8));$('mx-zh').addEventListener('click',()=>{home();draw()});
+cv.addEventListener('dblclick',e=>{e.preventDefault();home();draw()});
+$('mx-t').addEventListener('input',e=>{tA=e.target.value/1000;cancelAnimationFrame(anim);anim=0;$('mx-play').textContent='▶ Animar';req()});
+$('mx-play').addEventListener('click',()=>{if(anim){cancelAnimationFrame(anim);anim=0;$('mx-play').textContent='▶ Animar';return}let t0=0;$('mx-play').textContent='❚❚ Pausa';const go=t=>{if(!t0)t0=t;const u=Math.min(1,(t-t0)/2200);tA=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;$('mx-t').value=Math.round(tA*1000);draw();if(u<1)anim=requestAnimationFrame(go);else{anim=0;$('mx-play').textContent='▶ Animar'}};tA=0;anim=requestAnimationFrame(go)});
+const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
+new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+setMode(mode);let started=false;const go=()=>{if(started||$('v-mx').hidden)return;started=true;run()};
+addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new MutationObserver(()=>setTimeout(go,0)).observe($('v-mx'),{attributes:true,attributeFilter:['hidden']});
+}
+}
+</script>
+<script>
+{
+const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["matrices", "Matrices", "[ ]", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
 const $=id=>document.getElementById(id),sb=$('sb'),sc=$('scrim'),bo=$('sbo');
 const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o);bo.setAttribute('aria-expanded',o)};
 bo.addEventListener('click',()=>open(true));$('sbx').addEventListener('click',()=>open(false));sc.addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function route(){const h=location.hash.slice(1),k=S.some(s=>s[0]===h)?h:'edo',s=S.find(x=>x[0]===k);
   document.querySelectorAll('.sb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===k)&&a.setAttribute('aria-current','page'));
-  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
+  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d',matrices:'v-mx','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
   if(!(k in V)){$('so-ic').textContent=s[2];$('so-t').textContent=s[1]+': muy pronto';$('so-d').textContent=s[3]}
   document.title=(k==='edo'?'Ecuaciones diferenciales':s[1])+' · Cálculo a la mano';open(false);if(h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
