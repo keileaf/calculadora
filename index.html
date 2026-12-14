@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cálculo a la mano</title>
-<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) y matrices (operaciones, determinante, inversa, rango, sistemas y eigenvalores) con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
+<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) y matrices (operaciones, determinante, inversa, rango, sistemas y eigenvalores) y métodos numéricos (raíces, sistemas iterativos, interpolación, integración y EDO) con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@ return{der,prim,numF,draw}})();
   <button class="x" id="sbx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="nm"><span class="dot"></span>Cálculo a la mano</div>
   <small>Secciones</small>
-  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a><a href="#matrices" data-s="matrices"><span class="si">[ ]</span>Matrices</a></nav>
+  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a><a href="#matrices" data-s="matrices"><span class="si">[ ]</span>Matrices</a><a href="#numericos" data-s="numericos"><span class="si">≈</span>Métodos numéricos</a></nav>
   <small style="margin-top:18px">Formularios</small>
   <nav><a href="#form-derivadas" data-s="form-derivadas"><span class="si">f′</span>Derivadas</a><a href="#form-integrales" data-s="form-integrales"><span class="si">∫dx</span>Integrales</a><a href="#form-trig" data-s="form-trig"><span class="si">sen</span>Identidades trig.</a></nav>
   <div class="ft">Herramientas para practicar cálculo.</div>
@@ -759,6 +759,67 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
 </main>
 <section class="wrap data" aria-label="Paso a paso"><div id="mx-data"></div></section>
 <footer class="wrap">Todo se calcula con fracciones exactas (enteros de cualquier tamaño). Los eigenvalores se dan exactos cuando son racionales o raíces cuadradas; si el polinomio no se factoriza así, se calculan numéricamente.</footer>
+</div>
+<div class="view" id="v-nm" hidden>
+<style>
+#v-nm .smode{margin-top:18px}
+#nm-sub{margin-top:10px}
+#nm-mode,#nm-sub{flex-wrap:wrap}#nm-mode button,#nm-sub button{flex:1 1 auto;white-space:nowrap}
+#nm-in{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.nmr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.nmr .l{font-family:var(--mono);font-size:15px;min-width:4.4em;color:var(--mut)}
+.nmr input{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-family:var(--mono);font-size:16px;background:var(--bg);color:var(--ink);min-width:0}
+.nmr input:focus{border-color:var(--g);outline:none;background:var(--gs)}
+.nmr .e{flex:1 1 260px}
+.nmr .n{width:6.5em}
+.nmr .t{font-size:13px;color:var(--mut)}
+.nmr label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.nmg{display:grid;gap:6px;width:fit-content;max-width:100%;overflow-x:auto;padding:2px}
+.nmg input{width:100%;min-width:50px;height:42px;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-family:var(--mono);font-size:15px;background:var(--bg);color:var(--ink)}
+.nmg input:focus{border-color:var(--g);outline:none;background:var(--gs)}
+.nmg .sep{justify-self:center;width:0;border-left:2px dashed var(--mut);opacity:.55}
+.nmg .hd{font-family:var(--mono);font-size:12px;color:var(--mut);text-align:center}
+.nmsz{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mut)}
+.nmsz button{height:32px;min-width:32px;padding:0 9px;border-radius:9px;font-size:15px;line-height:1;background:var(--bg)}
+.nmsz b{font-family:var(--mono);color:var(--ink);font-weight:500;min-width:1.2em;text-align:center}
+#nm-cv{touch-action:none;cursor:grab}#nm-cv.dg{cursor:grabbing}
+#nm-ecv{width:100%;height:150px;display:block;margin-top:6px}
+.nmres{font-size:22px;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.nmtbw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.nmtb{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+.nmtb th{position:sticky;top:0;background:var(--soft);font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;color:var(--ink);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.nmtb td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.nmtb tr:last-child td{border-bottom:0}
+.nmtb tr.fin td{color:var(--g);font-weight:600}
+.nmtb td:first-child,.nmtb th:first-child{text-align:center;color:var(--mut)}
+.nmtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nmtop button{height:34px;padding:0 12px;border-radius:9px;font-size:13px}
+#nm-data h3{font-size:17px;margin:24px 0 8px}
+#nm-data h3:first-of-type{margin-top:4px}
+@media (max-width:560px){.nmr .l{min-width:auto}.nmr .e{flex-basis:100%}}
+</style>
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>Métodos numéricos</div>
+  <h1>Métodos numéricos</h1>
+  <div class="seg smode" role="group" aria-label="Tema" id="nm-mode"><button type="button" data-m="R" class="on">Raíces</button><button type="button" data-m="S">Sistemas iterativos</button><button type="button" data-m="P">Interpolación</button><button type="button" data-m="I">Integración</button><button type="button" data-m="E">EDO</button></div>
+  <div class="seg" role="group" aria-label="Método" id="nm-sub"></div>
+  <form id="nm-fm" autocomplete="off"><div id="nm-in"></div><div class="foact"><button type="submit">Calcular</button></div></form>
+  <div class="pv" aria-live="polite"><small>Así se lee</small><span id="nm-pv"></span></div>
+  <div class="kp" id="nm-kp" aria-label="Teclado de símbolos"></div>
+  <div id="nm-err" class="derr" role="alert"></div>
+  <div class="help" id="nm-help"></div>
+  <div class="ex" id="nm-ex" aria-label="Ejemplos"></div>
+</header>
+<main class="wrap main">
+  <section aria-label="Gráfica">
+    <div class="cv"><canvas id="nm-cv" role="img" aria-label="Gráfica"></canvas><div class="zb"><button id="nm-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="nm-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="nm-zh" type="button" aria-label="Vista inicial" title="Vista inicial"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
+    <div class="lg" id="nm-lg"></div>
+    <div class="bar"><span id="nm-rd">Arrastra para moverte · rueda o pellizco para acercar</span></div>
+  </section>
+  <section class="side" aria-label="Resultado"><h2>Resultado</h2><div class="cl" id="nm-side"></div></section>
+</main>
+<section class="wrap data" aria-label="Tabla"><div id="nm-data"></div></section>
+<footer class="wrap">Los métodos se ejecutan aquí mismo con aritmética de punto flotante (doble precisión). El error aproximado es Eₐ = |xₙ − xₙ₋₁| / |xₙ| · 100 %; el valor de referencia para comparar se calcula con un método de mucha mayor precisión.</footer>
 </div>
 <div class="view wrap" id="v-soon" hidden><div class="soon"><div class="si" id="so-ic"></div><h1 id="so-t"></h1><p id="so-d"></p><a href="#edo">Ir a ecuaciones diferenciales</a></div></div>
 </div>
@@ -3839,14 +3900,284 @@ addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new Mutatio
 </script>
 <script>
 {
-const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["matrices", "Matrices", "[ ]", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
+const C=window.CK,M=window.math,LP=window.LP,$=id=>document.getElementById(id);
+if(C&&M&&LP){
+const{prep,esc,texH}=C;
+const kat=(el,t)=>{if(window.katex)katex.render(t,el,{throwOnError:false});else el.textContent=t},Ktx=t=>{const s=document.createElement('span');kat(s,t);return s.outerHTML};
+const card=(cls,title,body)=>`<div class="it${cls?' '+cls:''}"><b>${title}</b>${body}</div>`;
+const texN=n=>n.toTex({parenthesis:'auto',implicit:'hide',handler:(x,o)=>x.type==='SymbolNode'&&['x','y'].includes(x.name)?' '+x.name:texH(x,o)});
+const fixv=(s,vars)=>prep(String(s).replace(new RegExp(`(?<![A-Za-z_])(${vars.join('|')})\\s*\\(`,'g'),'$1*('));
+function comp(src,vars,name){if(!String(src).trim())throw new Error(`Escribe ${name}.`);const n=M.parse(fixv(src,vars));for(const s of LP.syms(n))if(!vars.includes(s)&&!['pi','e','E','PI'].includes(s))throw new Error(`No reconozco «${s}» en ${name}. Usa ${vars.join(', ')}.`);const c=n.compile();
+  return{n,f:(...a)=>{const sc={};vars.forEach((v,i)=>sc[v]=a[i]);try{const r=c.evaluate(sc);return typeof r==='number'?r:NaN}catch(e){return NaN}}}}
+const num=(s,name)=>{const t=String(s).trim();if(!t)throw new Error(`Falta ${name}.`);let v;try{v=M.evaluate(prep(t))}catch(e){v=NaN}if(typeof v!=='number'||!isFinite(v))throw new Error(`No entiendo ${name}: «${s}».`);return v};
+const F=v=>{if(v==null)return'';if(!isFinite(v))return'—';if(v===0||Math.abs(v)<1e-300)return'0';const a=Math.abs(v);if(a>=1e9||a<1e-6)return v.toExponential(6).replace(/\.?0+e/,'e');return String(+v.toPrecision(10))};
+const FE=v=>v==null?'':!isFinite(v)?'—':v===0?'0':Math.abs(v)<1e-4||Math.abs(v)>=1e6?v.toExponential(3):String(+v.toPrecision(6));
+const nT=LP.nT;
+/* ---------- estado ---------- */
+const SUB={R:[['bis','Bisección'],['fp','Falsa posición'],['nr','Newton-Raphson'],['sec','Secante'],['pf','Punto fijo']],S:[['jac','Jacobi'],['gs','Gauss-Seidel']],P:[['lag','Lagrange'],['new','Newton (dif. divididas)'],['spl','Spline cúbico natural']],I:[['tr','Trapecio'],['s13','Simpson 1/3'],['s38','Simpson 3/8'],['rom','Romberg']],E:[['eu','Euler'],['heun','Heun'],['pm','Punto medio'],['rk4','Runge-Kutta 4'],['all','Comparar todos']]};
+let mode='R',sub={R:'bis',S:'gs',P:'new',I:'s13',E:'rk4'};
+let V={R:{f:'x^3-x-2',g:'(x+2)^(1/3)',a:'1',b:'2',x0:'1.5',x1:'2',tol:'0.0001',N:'50'},S:{n:3,A:[['4','-1','1'],['-1','4','-2'],['1','-2','4']],b:['12','-1','5'],x0:'0, 0, 0',tol:'0.0001',N:'50'},
+  P:{xs:'0, 1, 2, 4',ys:'1, 3, 2, 5',xe:'3'},I:{f:'e^(-x^2)',a:'0',b:'1',n:'6',k:'5'},E:{f:'x+y',x0:'0',y0:'1',xf:'1',h:'0.1',ex:'2e^x-x-1'}};
+try{const s=JSON.parse(localStorage.getItem('nm-v1')||'null');if(s&&s.V&&s.V.R&&s.V.S&&s.V.P&&s.V.I&&s.V.E){V=s.V;mode=['R','S','P','I','E'].includes(s.mode)?s.mode:'R';Object.assign(sub,s.sub||{})}}catch(e){}
+const HELP={R:'Encuentra una raíz de f(x) = 0. La tolerancia es el error relativo aproximado en % (se detiene cuando Eₐ < tolerancia).',S:'Resuelve Ax = b iterando desde x⁽⁰⁾. Converge seguro si A es diagonalmente dominante.',
+  P:'Escribe los puntos separados por comas. El polinomio pasa exactamente por todos ellos.',I:'Aproxima ∫ f(x) dx en [a, b] con n subintervalos y compara con un valor de referencia muy preciso.',E:'Resuelve y′ = f(x, y) con y(x₀) = y₀ usando paso h. Si conoces la solución exacta, escríbela para comparar el error.'};
+const EX={R:[['x³ − x − 2',{f:'x^3-x-2',g:'(x+2)^(1/3)',a:'1',b:'2',x0:'1.5',x1:'2'}],['cos x − x',{f:'cos(x)-x',g:'cos(x)',a:'0',b:'1',x0:'0.5',x1:'1'}],['e^(−x) − x',{f:'e^(-x)-x',g:'e^(-x)',a:'0',b:'1',x0:'0',x1:'1'}],['x² − 2 (√2)',{f:'x^2-2',g:'(x+2/x)/2',a:'1',b:'2',x0:'1',x1:'2'}],['ln x + x − 2',{f:'ln(x)+x-2',g:'2-ln(x)',a:'1',b:'2',x0:'1.5',x1:'2'}],['Chapra: x^10 − 1',{f:'x^10-1',g:'x^(-9)',a:'0',b:'1.3',x0:'0.5',x1:'1.3'}]],
+  S:[['3×3 dominante',{n:3,A:[['4','-1','1'],['-1','4','-2'],['1','-2','4']],b:['12','-1','5']}],['Chapra 11.3',{n:3,A:[['3','-0.1','-0.2'],['0.1','7','-0.3'],['0.3','-0.2','10']],b:['7.85','-19.3','71.4']}],['2×2',{n:2,A:[['5','2'],['1','4']],b:['12','10']}],['4×4',{n:4,A:[['10','-1','2','0'],['-1','11','-1','3'],['2','-1','10','-1'],['0','3','-1','8']],b:['6','25','-11','15']}],['No dominante (diverge)',{n:2,A:[['1','3'],['2','1']],b:['5','5']}]],
+  P:[['4 puntos',{xs:'0, 1, 2, 4',ys:'1, 3, 2, 5',xe:'3'}],['ln x (Chapra)',{xs:'1, 4, 6, 5',ys:'0, 1.386294, 1.791759, 1.609438',xe:'2'}],['Runge 1/(1+25x²)',{xs:'-1, -0.6, -0.2, 0.2, 0.6, 1',ys:'0.0384615, 0.1, 0.5, 0.5, 0.1, 0.0384615',xe:'0.9'}],['Lineal',{xs:'1, 3',ys:'2, 8',xe:'2'}],['Temperaturas',{xs:'0, 6, 12, 18, 24',ys:'12, 10, 24, 19, 13',xe:'15'}]],
+  I:[['e^(−x²)',{f:'e^(-x^2)',a:'0',b:'1',n:'6'}],['sen x en [0, π]',{f:'sin(x)',a:'0',b:'pi',n:'6'}],['Chapra 21.1',{f:'0.2+25x-200x^2+675x^3-900x^4+400x^5',a:'0',b:'0.8',n:'6'}],['1/x en [1, 2] (ln 2)',{f:'1/x',a:'1',b:'2',n:'6'}],['√(1−x²) (π/4)',{f:'sqrt(1-x^2)',a:'0',b:'1',n:'6'}]],
+  E:[['y′ = x + y',{f:'x+y',x0:'0',y0:'1',xf:'1',h:'0.1',ex:'2e^x-x-1'}],['Chapra 25.1',{f:'-2x^3+12x^2-20x+8.5',x0:'0',y0:'1',xf:'4',h:'0.5',ex:'-0.5x^4+4x^3-10x^2+8.5x+1'}],['Logística',{f:'y(1-y)',x0:'0',y0:'0.1',xf:'8',h:'0.5',ex:'1/(1+9e^(-x))'}],['y′ = −2xy',{f:'-2x*y',x0:'0',y0:'1',xf:'2',h:'0.2',ex:'e^(-x^2)'}],['y′ = y − x² + 1',{f:'y-x^2+1',x0:'0',y0:'0.5',xf:'2',h:'0.2',ex:'(x+1)^2-0.5e^x'}]]};
+/* ---------- entradas ---------- */
+const fld=(k,lb,cls='n',ph='')=>`<input class="${cls}" data-k="${k}" value="${esc(V[mode][k]??'')}" aria-label="${esc(lb)}" placeholder="${esc(ph)}" spellcheck="false" autocapitalize="off">`;
+const row=(l,inner)=>`<div class="nmr"><span class="l">${l}</span>${inner}</div>`;
+function renderIn(){const s=sub[mode];let h='';
+  if(mode==='R'){h=s==='pf'?row('g(x) =',fld('g','g(x)','e'))+`<div class="nmr"><span class="t">Punto fijo: escribe f(x) = 0 como x = g(x).</span></div>`:row('f(x) =',fld('f','f(x)','e'));
+    h+=row('',(s==='bis'||s==='fp'?`<span class="t">a</span>${fld('a','a')}<span class="t">b</span>${fld('b','b')}`:s==='sec'?`<span class="t">x₀</span>${fld('x0','x0')}<span class="t">x₁</span>${fld('x1','x1')}`:`<span class="t">x₀</span>${fld('x0','x0')}`)+`<span class="t">tolerancia %</span>${fld('tol','tolerancia')}<span class="t">máx. iter.</span>${fld('N','iteraciones')}`)}
+  else if(mode==='S'){const v=V.S,n=v.n;let g=`<div class="nmg" style="grid-template-columns:repeat(${n},minmax(50px,70px)) 8px minmax(50px,70px)">`;for(let j=0;j<n;j++)g+=`<span class="hd">x${'₁₂₃₄₅₆'[j]}</span>`;g+='<span></span><span class="hd">b</span>';
+    for(let i=0;i<n;i++){for(let j=0;j<n;j++)g+=`<input data-a="${i},${j}" value="${esc(v.A[i][j])}" aria-label="a${i+1}${j+1}" spellcheck="false">`;g+=`<span class="sep"></span><input data-b="${i}" value="${esc(v.b[i])}" aria-label="b${i+1}" spellcheck="false">`}g+='</div>';
+    h=`<div class="nmr"><span class="nmsz">ecuaciones <button type="button" data-sz="-">−</button><b>${n}</b><button type="button" data-sz="+">+</button></span></div>${g}`+row('x⁽⁰⁾ =',fld('x0','x0','e','0, 0, 0'))+row('',`<span class="t">tolerancia %</span>${fld('tol','tolerancia')}<span class="t">máx. iter.</span>${fld('N','iteraciones')}`)}
+  else if(mode==='P')h=row('x =',fld('xs','valores de x','e'))+row('y =',fld('ys','valores de y','e'))+row('evaluar en',fld('xe','x a evaluar'));
+  else if(mode==='I')h=row('f(x) =',fld('f','f(x)','e'))+row('',`<span class="t">a</span>${fld('a','a')}<span class="t">b</span>${fld('b','b')}`+(s==='rom'?`<span class="t">niveles</span>${fld('k','niveles')}`:`<span class="t">n</span>${fld('n','n subintervalos')}`));
+  else h=row('y′ =',fld('f','f(x,y)','e'))+row('',`<span class="t">x₀</span>${fld('x0','x0')}<span class="t">y₀</span>${fld('y0','y0')}<span class="t">hasta x =</span>${fld('xf','xf')}<span class="t">h</span>${fld('h','h')}`)+row('exacta',fld('ex','solución exacta (opcional)','e','opcional, p. ej. 2e^x-x-1'));
+  $('nm-in').innerHTML=h;cur=$('nm-in').querySelector('input.e');$('nm-kp').hidden=mode==='S'||mode==='P';preview()}
+function renderSub(){$('nm-sub').innerHTML=SUB[mode].map(([k,t])=>`<button type="button" data-s="${k}"${sub[mode]===k?' class="on"':''}>${t}</button>`).join('')}
+function setEx(){$('nm-ex').innerHTML=EX[mode].map((e,i)=>`<button type="button" data-i="${i}">${esc(e[0])}</button>`).join('');$('nm-help').textContent=HELP[mode]}
+function setMode(m){mode=m;$('nm-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));renderSub();renderIn();setEx()}
+let cur=null,tm;
+$('nm-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;setMode(b.dataset.m);home();run()});
+$('nm-sub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub[mode]=b.dataset.s;renderSub();renderIn();home();run()});
+$('nm-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=EX[mode][+b.dataset.i][1];Object.assign(V[mode],JSON.parse(JSON.stringify(x)));renderIn();home();run()});
+$('nm-in').addEventListener('input',e=>{const t=e.target;if(t.dataset.k)V[mode][t.dataset.k]=t.value;else if(t.dataset.a){const[i,j]=t.dataset.a.split(',').map(Number);V.S.A[i][j]=t.value}else if(t.dataset.b!=null)V.S.b[+t.dataset.b]=t.value;preview();clearTimeout(tm);tm=setTimeout(run,700)});
+$('nm-in').addEventListener('focusin',e=>{if(e.target.classList.contains('e'))cur=e.target});
+$('nm-in').addEventListener('click',e=>{const b=e.target.closest('button[data-sz]');if(!b)return;const v=V.S,n=Math.max(2,Math.min(6,v.n+(b.dataset.sz==='+'?1:-1)));
+  v.A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>v.A[i]&&v.A[i][j]!=null?v.A[i][j]:(i===j?'1':'0')));v.b=Array.from({length:n},(_,i)=>v.b[i]!=null?v.b[i]:'0');v.n=n;v.x0=Array(n).fill('0').join(', ');renderIn();home();run()});
+$('nm-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run()});
+/* teclado */
+let cp=[0,0];const sv=()=>{if(cur&&cur.selectionStart!=null)cp=[cur.selectionStart,cur.selectionEnd]};['keyup','click','select'].forEach(ev=>$('nm-in').addEventListener(ev,e=>{if(e.target===cur)sv()}));
+const coarse=matchMedia('(pointer:coarse)').matches;function place(p){cp=[p,p];if(!cur)return;if(coarse)cur.inputMode='none';cur.focus({preventScroll:true});try{cur.setSelectionRange(p,p)}catch(e){}}
+function put(t,off){if(!cur)return;const[s,e]=cp,v=cur.value;cur.value=v.slice(0,s)+t+v.slice(e);place(s+t.length+(off||0));cur.dispatchEvent(new Event('input',{bubbles:true}))}
+const KEYS=[['x','x'],['y','y'],['x²','x^2'],['aᵇ','^()',-1],['√','sqrt()',-1],['(','('],[')',')'],['+','+'],['−','-'],['×','*'],['÷','/'],['eˣ','e^()',-1],['ln','ln()',-1],['sen','sin()',-1],['cos','cos()',-1],['π','pi'],['←'],['→'],['⌫']];
+$('nm-kp').innerHTML=KEYS.map((k,i)=>`<button type="button" data-i="${i}"${['+','−','×','÷'].includes(k[0])?' class="o"':k[0]==='⌫'?' class="a"':''}>${k[0]==='x²'?'x<sup>2</sup>':k[0]==='aᵇ'?'a<sup>b</sup>':k[0]==='eˣ'?'e<sup>x</sup>':esc(k[0])}</button>`).join('');
+$('nm-kp').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('nm-kp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=KEYS[+b.dataset.i];
+  if(k[0]==='←')place(Math.max(0,cp[0]-1));else if(k[0]==='→')place(Math.min(cur.value.length,cp[1]+1));else if(k[0]==='⌫'){let[s,en]=cp;if(s===en){if(!s)return;s--}cur.value=cur.value.slice(0,s)+cur.value.slice(en);place(s);cur.dispatchEvent(new Event('input',{bubbles:true}))}else put(k[1],k[2])});
+function preview(){const el=$('nm-pv'),v=V[mode],s=sub[mode];try{let t;const T=(x,vars)=>texN(M.parse(fixv(x,vars)));
+    if(mode==='R')t=s==='pf'?`x=g(x)=${T(v.g,['x'])}`:`f(x)=${T(v.f,['x'])}=0`;else if(mode==='I')t=`\\int_{${T(v.a,['x'])}}^{${T(v.b,['x'])}}${T(v.f,['x'])}\\,dx`;else if(mode==='E')t=`y'=${T(v.f,['x','y'])},\\quad y(${T(v.x0,[])})=${T(v.y0,[])}`;
+    else if(mode==='S'){t=`\\left\\{\\begin{aligned}${V.S.A.map((r,i)=>r.map((a,j)=>`${j?'+':''}(${a})x_{${j+1}}`).join('')+`&=${V.S.b[i]}`).join('\\\\')}\\end{aligned}\\right.`.replace(/\+\(-/g,'-(').replace(/\(([\d.]+)\)/g,'$1')}
+    else t=`(x_i,y_i):\\ ${String(v.xs).split(',').map((x,i)=>`(${x.trim()},${(String(v.ys).split(',')[i]||'?').trim()})`).join(',\\ ')}`;kat(el,t)}catch(e){el.innerHTML='<span style="color:var(--mut);font-size:14px">Sigue escribiendo…</span>'}}
+/* ---------- tabla ---------- */
+let TB=null;
+function table(head,rows,o={}){TB={head,rows};const lim=o.lim||400,show=rows.length>lim?rows.slice(0,lim):rows;
+  return`<div class="nmtop"><h3 style="margin:0">${o.title||'Tabla de iteraciones'}</h3><button type="button" id="nm-copy">Copiar tabla</button></div><div class="nmtbw"><table class="nmtb"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${show.map((r,i)=>`<tr${o.fin&&i===show.length-1?' class="fin"':''}>${r.map(c=>`<td>${typeof c==='number'?F(c):esc(c==null?'':String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${rows.length>lim?`<p class="nt">Se muestran ${lim} de ${rows.length} renglones.</p>`:''}`}
+$('nm-data').addEventListener('click',e=>{if(e.target.id!=='nm-copy'||!TB)return;const strip=h=>h.replace(/<[^>]+>/g,'');const tsv=[TB.head.map(strip).join('\t'),...TB.rows.map(r=>r.map(c=>typeof c==='number'?String(c):String(c??'')).join('\t'))].join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(tsv):Promise.reject()).then(()=>{e.target.textContent='✓ Copiada';setTimeout(()=>e.target.textContent='Copiar tabla',1600)}).catch(()=>{e.target.textContent='No se pudo copiar'})});
+/* ---------- gráfica ---------- */
+const cv=$('nm-cv'),ctx=cv.getContext('2d');let view=null,SC=null,ERR=null;
+function colors(){const p=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};return{ink:p('--ink'),mut:p('--mut'),line:p('--line'),g:p('--g'),b:p('--b'),bg:p('--bg')}}
+const PAL=['#6741d9','#1098ad','#d6336c','#f08c00','#2b8a3e','#5c7cfa'];
+function home(){view=null}
+function fitY(fs,xa,xb,extra=[]){const v=[...extra];for(const f of fs)for(let i=0;i<=200;i++){const y=f(xa+(xb-xa)*i/200);if(isFinite(y))v.push(y)}v.sort((p,q)=>p-q);if(!v.length)return[-1,1];let lo=v[Math.floor(v.length*0.02)],hi=v[Math.ceil(v.length*0.98)-1];lo=Math.min(lo,0);hi=Math.max(hi,0);for(const e of extra){lo=Math.min(lo,e);hi=Math.max(hi,e)}const p=(hi-lo||2)*0.12;return[lo-p,hi+p]}
+function draw(){const w=cv.parentElement.clientWidth;if(w<80||!SC)return;const H=Math.round(Math.min(Math.max(w*0.62,300),540)),dpr=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,H);
+  if(!view)view={...SC.box};const{xa,xb,ya,yb}=view,Cc=colors(),L=48,R=12,T=12,B=30,W=w-L-R,Hh=H-T-B,sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;view.geo={L,T,W,Hh};
+  const step=r=>{const p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return(m<2?1:m<5?2:5)*p};const tx=step((xb-xa)/(w<520?5:9)),ty=step((yb-ya)/(H<420?6:8));
+  ctx.font='11px Inter,sans-serif';ctx.lineWidth=1;ctx.strokeStyle=Cc.line;ctx.fillStyle=Cc.mut;ctx.textAlign='center';ctx.textBaseline='top';
+  const lab=v=>String(+v.toPrecision(10));for(let k=Math.ceil(xa/tx);k*tx<=xb+1e-9*tx;k++){const x=k*tx,X=Math.round(sx(x))+.5;ctx.beginPath();ctx.moveTo(X,T);ctx.lineTo(X,T+Hh);ctx.stroke();ctx.fillText(lab(x),X,T+Hh+8)}
+  ctx.textAlign='right';ctx.textBaseline='middle';for(let k=Math.ceil(ya/ty);k*ty<=yb+1e-9*ty;k++){const y=k*ty,Y=Math.round(sy(y))+.5;ctx.beginPath();ctx.moveTo(L,Y);ctx.lineTo(L+W,Y);ctx.stroke();ctx.fillText(lab(y),L-8,Y)}
+  ctx.strokeStyle=Cc.mut;ctx.lineWidth=1.2;if(ya<0&&yb>0){ctx.beginPath();ctx.moveTo(L,sy(0));ctx.lineTo(L+W,sy(0));ctx.stroke()}if(xa<0&&xb>0){ctx.beginPath();ctx.moveTo(sx(0),T);ctx.lineTo(sx(0),T+Hh);ctx.stroke()}
+  ctx.save();ctx.beginPath();ctx.rect(L,T,W,Hh);ctx.clip();ctx.lineCap='round';ctx.lineJoin='round';
+  const G={ctx,sx,sy,xa,xb,ya,yb,W,Hh,L,T,Cc,
+    curve:(f,col,lw=2.6,dash)=>{ctx.save();ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();let on=false,pY=0;const N=Math.max(300,Math.round(W*2));for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,y=f(x);if(!isFinite(y)){on=false;continue}const Y=sy(y);if(Math.abs(Y)>1e5){on=false;continue}if(on&&Math.abs(Y-pY)>Hh*1.5)on=false;on?ctx.lineTo(sx(x),Y):ctx.moveTo(sx(x),Y);on=true;pY=Y}ctx.stroke();ctx.restore()},
+    seg:(x1,y1,x2,y2,col,lw=1.6,dash)=>{ctx.save();ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(sx(x1),sy(y1));ctx.lineTo(sx(x2),sy(y2));ctx.stroke();ctx.restore()},
+    poly:(P,col,lw=2,dash)=>{ctx.save();ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();P.forEach(([x,y],i)=>i?ctx.lineTo(sx(x),sy(y)):ctx.moveTo(sx(x),sy(y)));ctx.stroke();ctx.restore()},
+    dot:(x,y,col,r=4.5,glow)=>{if(!isFinite(x)||!isFinite(y))return;const X=sx(x),Y=sy(y);if(glow){const g=ctx.createRadialGradient(X,Y,0,X,Y,r*3.4);g.addColorStop(0,col+'88');g.addColorStop(1,col+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,r*3.4,0,7);ctx.fill()}ctx.fillStyle=col;ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.stroke()},
+    text:(x,y,t,col,al='left',dy=-8)=>{ctx.font='600 11.5px Inter,sans-serif';ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline='bottom';ctx.fillText(t,sx(x)+(al==='left'?5:0),sy(y)+dy)}};
+  SC.draw(G);ctx.restore();drawErr()}
+function drawErr(){const c=$('nm-ecv');if(!c)return;const E=(ERR||[]).map((v,i)=>[i+1,v]).filter(([_,v])=>v!=null&&isFinite(v)&&v>0);const w=c.clientWidth||300,H=150,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=H*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,H);if(E.length<2)return;
+  const Cc=colors(),L=40,R=8,T=8,B=20,W=w-L-R,Hh=H-T-B,lv=E.map(e=>Math.log10(e[1])),lo=Math.floor(Math.min(...lv)),hi=Math.ceil(Math.max(...lv))||lo+1,n=E[E.length-1][0];const sx=i=>L+(i-1)/Math.max(1,n-1)*W,sy=v=>T+(hi-Math.log10(v))/((hi-lo)||1)*Hh;
+  x.font='10px Inter,sans-serif';x.fillStyle=Cc.mut;x.strokeStyle=Cc.line;x.textAlign='right';x.textBaseline='middle';const st=Math.max(1,Math.ceil((hi-lo)/4));for(let k=lo;k<=hi;k+=st){const Y=sy(Math.pow(10,k));x.beginPath();x.moveTo(L,Y);x.lineTo(L+W,Y);x.stroke();x.fillText('1e'+k,L-4,Y)}
+  x.textAlign='center';x.textBaseline='top';x.fillText('iteración',L+W/2,T+Hh+5);x.strokeStyle='#d6336c';x.lineWidth=2;x.beginPath();E.forEach(([i,v],k)=>k?x.lineTo(sx(i),sy(v)):x.moveTo(sx(i),sy(v)));x.stroke();x.fillStyle='#d6336c';for(const[i,v]of E){x.beginPath();x.arc(sx(i),sy(v),2.6,0,7);x.fill()}}
+const errCard=()=>card('','Error aproximado Eₐ (%) por iteración','<canvas id="nm-ecv" aria-label="Gráfica del error"></canvas><p>Escala logarítmica: si baja en línea recta converge linealmente; si cae cada vez más rápido, la convergencia es cuadrática.</p>');
+/* interacción */
+const pp=new Map();let raf=0;const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+cv.addEventListener('pointerdown',e=>{pp.set(e.pointerId,loc(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.classList.add('dg')});
+cv.addEventListener('pointermove',e=>{if(!pp.has(e.pointerId)||!view||!view.geo)return;const b=loc(e),a=pp.get(e.pointerId),g=view.geo;
+  if(pp.size===1){const dx=(b.x-a.x)/g.W*(view.xb-view.xa),dy=(b.y-a.y)/g.Hh*(view.yb-view.ya);view.xa-=dx;view.xb-=dx;view.ya+=dy;view.yb+=dy}
+  else if(pp.size===2){const o=[...pp.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(b.x-o.x,b.y-o.y);if(d0>10&&d1>10)zoomAt(d0/d1)}pp.set(e.pointerId,b);req()});
+const up=e=>{pp.delete(e.pointerId);if(!pp.size)cv.classList.remove('dg')};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function zoomAt(k,px,py){if(!view)return;const g=view.geo,cx=px==null?(view.xa+view.xb)/2:view.xa+(px-g.L)/g.W*(view.xb-view.xa),cy=py==null?(view.ya+view.yb)/2:view.yb-(py-g.T)/g.Hh*(view.yb-view.ya);view.xa=cx+(view.xa-cx)*k;view.xb=cx+(view.xb-cx)*k;view.ya=cy+(view.ya-cy)*k;view.yb=cy+(view.yb-cy)*k;req()}
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);zoomAt(Math.exp(Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?0.05:0.0018)))),p.x,p.y)},{passive:false});
+$('nm-zi').addEventListener('click',()=>zoomAt(0.8));$('nm-zo').addEventListener('click',()=>zoomAt(1.25));$('nm-zh').addEventListener('click',()=>{home();draw()});cv.addEventListener('dblclick',e=>{e.preventDefault();home();draw()});
+/* ---------- métodos ---------- */
+const Ea=(n,o)=>n===0?(o===0?0:null):Math.abs((n-o)/n)*100;
+function doR(){const v=V.R,s=sub.R,tol=num(v.tol,'la tolerancia'),N=Math.min(500,Math.max(1,Math.round(num(v.N,'el máximo de iteraciones'))));if(!(tol>0))throw new Error('La tolerancia debe ser positiva.');
+  let fn,f,rows=[],head,root=null,conv=false,why='',errs=[],draw2;const C1='#6741d9',C2='#d6336c',C3='#1098ad';
+  if(s==='pf'){fn=comp(v.g,['x'],'g(x)');f=fn.f}else{fn=comp(v.f,['x'],'f(x)');f=fn.f}
+  if(s==='bis'||s==='fp'){let a=num(v.a,'a'),b=num(v.b,'b');if(a>b)[a,b]=[b,a];const fa0=f(a),fb0=f(b);if(!isFinite(fa0)||!isFinite(fb0))throw new Error('f no está definida en a o en b.');
+    if(fa0*fb0>0)throw new Error(`No hay cambio de signo: f(${F(a)}) = ${F(fa0)} y f(${F(b)}) = ${F(fb0)} tienen el mismo signo. Elige un intervalo donde f cambie de signo.`);
+    head=['i','a','b','f(a)','f(b)','x<sub>r</sub>','f(x<sub>r</sub>)','E<sub>a</sub> %'];let old=null;const segs=[];
+    for(let i=1;i<=N;i++){const fa=f(a),fb=f(b),xr=s==='bis'?(a+b)/2:b-fb*(a-b)/(fa-fb),fr=f(xr),e=old==null?null:Ea(xr,old);rows.push([i,a,b,fa,fb,xr,fr,e]);errs.push(e);segs.push([a,b,fa,fb,xr]);root=xr;
+      if(fr===0||(e!=null&&e<tol)){conv=true;why=fr===0?'f(xᵣ) = 0 exactamente.':`Eₐ = ${FE(e)} % < ${FE(tol)} %.`;break}if(fa*fr<0)b=xr;else a=xr;old=xr}
+    const x0=Math.min(...segs.map(q=>q[0])),x1=Math.max(...segs.map(q=>q[1])),pad=(x1-x0)*0.35;
+    draw2={box:(()=>{const xa=x0-pad,xb=x1+pad,[ya,yb]=fitY([f],xa,xb);return{xa,xb,ya,yb}})(),draw:G=>{G.curve(f,C1,3);
+      segs.slice(0,10).forEach(([a,b,fa,fb,xr],k)=>{const yy=G.ya+(G.yb-G.ya)*(0.05+k*0.035);G.seg(a,yy,b,yy,C2,2.4);G.seg(a,yy-(G.yb-G.ya)*0.008,a,yy+(G.yb-G.ya)*0.008,C2,2);G.seg(b,yy-(G.yb-G.ya)*0.008,b,yy+(G.yb-G.ya)*0.008,C2,2);if(s==='fp'&&k<6)G.seg(a,fa,b,fb,C3,1.3,[5,4]);G.dot(xr,yy,C2,2.6)});
+      G.dot(root,0,'#2b8a3e',6,true);G.text(root,0,`x ≈ ${F(+root.toPrecision(8))}`,'#2b8a3e')}};
+    $('nm-lg').innerHTML=`<span><i style="background:${C1}"></i>f(x)</span><span><i style="background:${C2}"></i>intervalos [a, b] en cada iteración (abajo hacia arriba)</span>${s==='fp'?`<span><i style="background:${C3}"></i>rectas secantes (falsa posición)</span>`:''}<span><i style="background:#2b8a3e"></i>raíz</span>`}
+  else if(s==='nr'){let x=num(v.x0,'x₀');let d=null;try{const dn=M.derivative(fn.n,'x'),dc=dn.compile();d={t:texN(M.simplify(dn)),f:x=>{try{const r=dc.evaluate({x});return typeof r==='number'?r:NaN}catch(e){return NaN}}}}catch(e){}
+    const df=d?d.f:(x=>(f(x+1e-6)-f(x-1e-6))/2e-6);head=['i','x<sub>i</sub>','f(x<sub>i</sub>)','f′(x<sub>i</sub>)','x<sub>i+1</sub>','E<sub>a</sub> %'];const pts=[];
+    for(let i=0;i<N;i++){const fx=f(x),dx=df(x);if(!isFinite(fx)||!isFinite(dx))throw new Error(`f o f′ no están definidas en x = ${F(x)}.`);if(dx===0){why=`f′(${F(x)}) = 0: la tangente es horizontal y el método no puede seguir.`;break}
+      const xn=x-fx/dx,e=Ea(xn,x);rows.push([i,x,fx,dx,xn,e]);errs.push(e);pts.push([x,fx,xn]);root=xn;if(!isFinite(xn)||Math.abs(xn)>1e15){why='El método diverge.';root=null;break}x=xn;if(fx===0||e<tol){conv=true;why=fx===0?'f(xᵢ) = 0 exactamente.':`Eₐ = ${FE(e)} % < ${FE(tol)} %.`;break}}
+    const xs=pts.flatMap(p=>[p[0],p[2]]).filter(isFinite).slice(0,12),x0=Math.min(...xs),x1=Math.max(...xs),pad=Math.max((x1-x0)*0.3,0.5);
+    draw2={box:(()=>{const xa=x0-pad,xb=x1+pad,[ya,yb]=fitY([f],xa,xb,pts.slice(0,6).map(p=>p[1]));return{xa,xb,ya,yb}})(),draw:G=>{G.curve(f,C1,3);pts.slice(0,8).forEach(([x,fx,xn],k)=>{G.seg(x,fx,xn,0,C2,1.8);G.seg(xn,0,xn,f(xn),C2,1.1,[4,4]);G.dot(x,fx,C2,3.6);if(k<4)G.text(xn,0,`x${'₁₂₃₄'[k]}`,C2,'center',14)});if(root!=null)G.dot(root,0,'#2b8a3e',6,true)}};
+    $('nm-lg').innerHTML=`<span><i style="background:${C1}"></i>f(x)</span><span><i style="background:${C2}"></i>tangentes: cada una corta el eje en el siguiente xᵢ</span><span><i style="background:#2b8a3e"></i>raíz</span>`;R_.d=d}
+  else if(s==='sec'){let xp=num(v.x0,'x₀'),x=num(v.x1,'x₁');head=['i','x<sub>i−1</sub>','x<sub>i</sub>','f(x<sub>i−1</sub>)','f(x<sub>i</sub>)','x<sub>i+1</sub>','E<sub>a</sub> %'];const pts=[];
+    for(let i=1;i<=N;i++){const fp=f(xp),fx=f(x);if(!isFinite(fp)||!isFinite(fx))throw new Error(`f no está definida en ${F(xp)} o ${F(x)}.`);if(fx===fp){why='f(xᵢ₋₁) = f(xᵢ): la secante es horizontal.';break}
+      const xn=x-fx*(xp-x)/(fp-fx),e=Ea(xn,x);rows.push([i,xp,x,fp,fx,xn,e]);errs.push(e);pts.push([xp,fp,x,fx,xn]);root=xn;if(!isFinite(xn)||Math.abs(xn)>1e15){why='El método diverge.';root=null;break}xp=x;x=xn;if(e<tol||f(xn)===0){conv=true;why=`Eₐ = ${FE(e)} % < ${FE(tol)} %.`;break}}
+    const xs=pts.flatMap(p=>[p[0],p[2],p[4]]).slice(0,14),x0=Math.min(...xs),x1=Math.max(...xs),pad=Math.max((x1-x0)*0.3,0.5);
+    draw2={box:(()=>{const xa=x0-pad,xb=x1+pad,[ya,yb]=fitY([f],xa,xb);return{xa,xb,ya,yb}})(),draw:G=>{G.curve(f,C1,3);pts.slice(0,6).forEach(([a,fa,b,fb,xn])=>{const L=Math.min(a,b,xn),Rr=Math.max(a,b,xn),m=(fb-fa)/(b-a);G.seg(L,fa+m*(L-a),Rr,fa+m*(Rr-a),C2,1.6);G.dot(a,fa,C2,3.4);G.dot(b,fb,C2,3.4)});if(root!=null)G.dot(root,0,'#2b8a3e',6,true)}};
+    $('nm-lg').innerHTML=`<span><i style="background:${C1}"></i>f(x)</span><span><i style="background:${C2}"></i>secantes por los dos últimos puntos</span><span><i style="background:#2b8a3e"></i>raíz</span>`}
+  else{let x=num(v.x0,'x₀');head=['i','x<sub>i</sub>','g(x<sub>i</sub>)','E<sub>a</sub> %'];const pts=[];
+    for(let i=0;i<N;i++){const gx=f(x);if(!isFinite(gx)){why=`g no está definida en x = ${F(x)}.`;break}const e=Ea(gx,x);rows.push([i,x,gx,e]);errs.push(e);pts.push([x,gx]);root=gx;if(Math.abs(gx)>1e12){why='Las iteraciones divergen (|g′| > 1 cerca de la raíz).';root=null;break}x=gx;if(e!=null&&e<tol){conv=true;why=`Eₐ = ${FE(e)} % < ${FE(tol)} %.`;break}}
+    if(!conv&&!why)why='No convergió en el máximo de iteraciones.';
+    const xs=pts.flatMap(p=>p).filter(isFinite).slice(0,30),x0=Math.min(...xs),x1=Math.max(...xs),pad=Math.max((x1-x0)*0.3,0.5),xa=x0-pad,xb=x1+pad;
+    draw2={box:{xa,xb,ya:xa,yb:xb},draw:G=>{G.curve(x=>x,G.Cc.mut,1.6,[6,5]);G.curve(f,C1,3);const P=[];pts.slice(0,25).forEach(([x,gx],k)=>{P.push([x,k?x:0]);P.push([x,gx])});if(pts.length){P.push([pts[Math.min(24,pts.length-1)][1],pts[Math.min(24,pts.length-1)][1]])}G.poly(P,C2,1.6);if(root!=null&&conv)G.dot(root,root,'#2b8a3e',6,true)}};
+    $('nm-lg').innerHTML=`<span><i style="background:${C1}"></i>y = g(x)</span><span><i style="background:var(--mut)"></i>y = x</span><span><i style="background:${C2}"></i>telaraña de iteraciones</span><span><i style="background:#2b8a3e"></i>punto fijo</span>`}
+  if(!conv&&!why)why=`Se alcanzó el máximo de ${N} iteraciones sin llegar a la tolerancia.`;
+  if(conv&&s!=='pf'&&root!=null){const sc=Math.max(1,...rows.slice(0,3).map(r=>Math.abs(r[s==='bis'||s==='fp'?3:s==='sec'?3:2])).filter(isFinite));if(Math.abs(f(root))>1e-3*sc){conv=false;why=`Eₐ ya es pequeño, pero f(x) = ${F(f(root))} no está cerca de 0: el método se estancó. Prueba con otros valores iniciales.`}}
+  SC=draw2;ERR=errs;const it=rows.length;
+  const FORM={bis:'x_r=\\frac{a+b}{2}',fp:'x_r=b-\\frac{f(b)\\,(a-b)}{f(a)-f(b)}',nr:'x_{i+1}=x_i-\\frac{f(x_i)}{f\'(x_i)}',sec:'x_{i+1}=x_i-\\frac{f(x_i)\\,(x_{i-1}-x_i)}{f(x_{i-1})-f(x_i)}',pf:'x_{i+1}=g(x_i)'};
+  let side=card(conv?'y':'warn',conv?'Raíz aproximada':'Sin convergencia',`<div class="nmres">${Ktx(root!=null?`x\\approx ${F(+root.toPrecision(12))}`:'\\text{—}')}</div><p>${esc(`${it} iteraciones. ${why}`)}${root!=null&&s!=='pf'?' '+esc(`f(x) = ${F(f(root))}.`):''}</p>`)+card('','Fórmula del método',`<div class="kt">${Ktx(FORM[s])}</div>${s==='nr'&&R_.d?`<div class="kt">${Ktx(`f'(x)=${R_.d.t}`)}</div>`:''}<p>${esc({bis:'Parte el intervalo a la mitad y se queda con la mitad donde f cambia de signo. Siempre converge, pero despacio (lineal).',fp:'Une (a, f(a)) y (b, f(b)) con una recta y usa su cruce con el eje. Siempre converge; suele ser más rápido que bisección.',nr:'Usa la recta tangente. Converge muy rápido (cuadrático) si x₀ está cerca, pero puede fallar si f′ ≈ 0.',sec:'Como Newton, pero aproxima f′ con los dos últimos puntos. No necesita derivada; converge superlinealmente.',pf:'Converge si |g′(x)| < 1 cerca del punto fijo; entre más chico |g′|, más rápido.'}[s])}</p>`);
+  if(s==='pf'&&root!=null){const gp=(f(root+1e-6)-f(root-1e-6))/2e-6;side+=card(Math.abs(gp)<1?'':'warn','Criterio de convergencia',`<div class="kt">${Ktx(`|g'(x^*)|\\approx ${F(+Math.abs(gp).toPrecision(5))}${Math.abs(gp)<1?'<1':'\\ge 1'}`)}</div><p>${esc(Math.abs(gp)<1?'Se cumple: el punto fijo atrae a las iteraciones.':'No se cumple: el punto fijo repele las iteraciones.')}</p>`)}
+  $('nm-side').innerHTML=side+errCard();$('nm-data').innerHTML=table(head,rows,{fin:conv})}
+const R_={};
+function readS(){const v=V.S,n=v.n,A=v.A.map((r,i)=>r.map((x,j)=>num(x,`a${i+1}${j+1}`))),b=v.b.map((x,i)=>num(x,`b${i+1}`));let x0=String(v.x0||'').trim()?String(v.x0).split(/[,;\s]+/).filter(Boolean).map((x,i)=>num(x,`x⁽⁰⁾${i+1}`)):Array(n).fill(0);while(x0.length<n)x0.push(0);x0=x0.slice(0,n);return{n,A,b,x0}}
+function doS(){const{n,A,b,x0}=readS(),s=sub.S,v=V.S,tol=num(v.tol,'la tolerancia'),N=Math.min(1000,Math.max(1,Math.round(num(v.N,'el máximo de iteraciones'))));
+  for(let i=0;i<n;i++)if(A[i][i]===0)throw new Error(`a${i+1}${i+1} = 0: el método divide entre la diagonal. Reordena las ecuaciones para que la diagonal no tenga ceros.`);
+  const dom=A.map((r,i)=>Math.abs(r[i])>r.reduce((s,x,j)=>j===i?s:s+Math.abs(x),0)),strict=dom.every(Boolean);
+  let x=x0.slice();const rows=[[0,...x,null]],errs=[],path=[x.slice()];let conv=false,why='';
+  for(let k=1;k<=N;k++){const xn=x.slice();for(let i=0;i<n;i++){let sm=b[i];for(let j=0;j<n;j++)if(j!==i)sm-=A[i][j]*(s==='gs'?xn[j]:x[j]);xn[i]=sm/A[i][i]}
+    const mx=Math.max(...xn.map(Math.abs)),e=mx===0?0:Math.max(...xn.map((q,i)=>Math.abs(q-x[i])))/mx*100;rows.push([k,...xn,e]);errs.push(e);path.push(xn.slice());x=xn;
+    if(!xn.every(isFinite)||mx>1e14){why='Las iteraciones divergen.';break}if(e<tol){conv=true;why=`Eₐ = ${FE(e)} % < ${FE(tol)} %.`;break}}
+  if(!conv&&!why)why=`Se alcanzó el máximo de ${N} iteraciones.`;ERR=errs;
+  const vn=Array.from({length:n},(_,i)=>`x_{${i+1}}`),res=A.map((r,i)=>r.reduce((s,a,j)=>s+a*x[j],0)-b[i]),rn=Math.max(...res.map(Math.abs));
+  const fr=A.map((r,i)=>`x_{${i+1}}^{(k+1)}=\\frac{${nT(b[i])}${r.map((a,j)=>j===i||a===0?'':`${a>0?'-':'+'}${Math.abs(a)===1?'':nT(Math.abs(a))}x_{${j+1}}^{(${s==='gs'&&j<i?'k+1':'k'})}`).join('')}}{${nT(A[i][i])}}`);
+  $('nm-side').innerHTML=card(conv?'y':'warn',conv?'Solución aproximada':'Sin convergencia',`<div class="nmres">${Ktx(`\\begin{aligned}${x.map((q,i)=>`${vn[i]}&\\approx ${F(+q.toPrecision(10))}`).join('\\\\')}\\end{aligned}`)}</div><p>${esc(`${rows.length-1} iteraciones. ${why} Residuo máx |Ax − b| = ${F(+rn.toPrecision(3))}.`)}</p>`)+
+    card(strict?'':'warn','Dominancia diagonal',`<p>${esc(strict?'A es estrictamente diagonalmente dominante (|aᵢᵢ| > suma del resto del renglón): la convergencia está garantizada.':`No es estrictamente dominante en ${dom.map((d,i)=>d?null:`el renglón ${i+1}`).filter(Boolean).join(', ')}: puede no converger (prueba reordenar las ecuaciones).`)}</p>`)+
+    card('','Fórmulas de iteración',`<div class="kt" style="font-size:15px">${Ktx(`\\begin{aligned}${fr.map(t=>t.replace('=','&=')).join('\\\\')}\\end{aligned}`)}</div><p>${esc(s==='gs'?'Gauss-Seidel usa en cuanto puede los valores nuevos (k+1) ya calculados; por eso suele converger más rápido que Jacobi.':'Jacobi calcula todos los valores nuevos usando solo los de la iteración anterior.')}</p>`)+errCard();
+  $('nm-data').innerHTML=table(['k',...vn.map((_,i)=>`x<sub>${i+1}</sub>`),'E<sub>a</sub> %'],rows,{fin:conv});
+  if(n===2){const P=path.filter(p=>p.every(isFinite)&&Math.abs(p[0])<1e6&&Math.abs(p[1])<1e6),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);let xa=Math.min(...xs),xb=Math.max(...xs),ya=Math.min(...ys),yb=Math.max(...ys);const px=Math.max((xb-xa)*0.25,1),py=Math.max((yb-ya)*0.25,1);
+    SC={box:{xa:xa-px,xb:xb+px,ya:ya-py,yb:yb+py},draw:G=>{A.forEach((r,i)=>{if(r[1]!==0)G.curve(t=>(b[i]-r[0]*t)/r[1],PAL[i],2.4);else G.seg(b[i]/r[0],G.ya,b[i]/r[0],G.yb,PAL[i],2.4)});
+      const Q=[];P.slice(0,40).forEach((p,k)=>{if(s==='gs'&&k){Q.push([p[0],P[k-1][1]])}Q.push(p)});G.poly(Q,'#d6336c',1.6);P.slice(0,40).forEach(p=>G.dot(p[0],p[1],'#d6336c',3));G.dot(x[0],x[1],'#2b8a3e',6,true)}};
+    $('nm-lg').innerHTML=`<span><i style="background:${PAL[0]}"></i>ecuación 1</span><span><i style="background:${PAL[1]}"></i>ecuación 2</span><span><i style="background:#d6336c"></i>camino de las iteraciones desde x⁽⁰⁾</span>`}
+  else{const kk=path.length;SC={box:{xa:0,xb:Math.max(1,kk-1),...(()=>{const all=path.flat().filter(isFinite).filter(v=>Math.abs(v)<1e8);const lo=Math.min(0,...all),hi=Math.max(0,...all),p=(hi-lo||1)*0.12;return{ya:lo-p,yb:hi+p}})()},draw:G=>{for(let i=0;i<n;i++){G.poly(path.map((p,k)=>[k,p[i]]),PAL[i%6],2.4);path.forEach((p,k)=>G.dot(k,p[i],PAL[i%6],2.6))}}};
+    $('nm-lg').innerHTML=Array.from({length:n},(_,i)=>`<span><i style="background:${PAL[i%6]}"></i>x${'₁₂₃₄₅₆'[i]} en cada iteración</span>`).join('')}}
+/* ---------- interpolación ---------- */
+const parr=(s,name)=>String(s).split(/[,;]+|\s+(?=[-+\d.])/).map(t=>t.trim()).filter(Boolean).map((t,i)=>num(t,`${name}${i+1}`));
+const pmul=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>{r[i+j]+=x*y}));return r};
+const padd=(a,b)=>{const r=Array(Math.max(a.length,b.length)).fill(0);a.forEach((x,i)=>r[i]+=x);b.forEach((x,i)=>r[i]+=x);return r};
+const peval=(c,x)=>c.reduceRight((s,a)=>s*x+a,0);
+function ptex(c,v='x'){const sc=Math.max(...c.map(Math.abs))||1;let s='';for(let k=c.length-1;k>=0;k--){let a=c[k];if(Math.abs(a)<1e-12*sc)continue;const neg=a<0;a=Math.abs(a);const t=nT(a),one=Math.abs(a-1)<1e-12&&k>0;s+=(s?(neg?'-':'+'):(neg?'-':''))+(one?'':t)+(k>0?(k===1?v:`${v}^{${k}}`):'')}return s||'0'}
+function doP(){const v=V.P,s=sub.P,xs=parr(v.xs,'x'),ys=parr(v.ys,'y'),n=xs.length;if(n<2)throw new Error('Necesitas al menos 2 puntos.');if(ys.length!==n)throw new Error(`Hay ${n} valores de x y ${ys.length} de y: deben ser la misma cantidad.`);
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(xs[i]===xs[j])throw new Error(`El valor x = ${F(xs[i])} está repetido: los x deben ser distintos.`);
+  const xe=String(v.xe).trim()?num(v.xe,'el punto a evaluar'):null;let P=null,coef=null,side='',data='',lg='';
+  if(s==='spl'){if(n<3)throw new Error('El spline cúbico necesita al menos 3 puntos.');const o=xs.map((x,i)=>i).sort((a,b)=>xs[a]-xs[b]),X=o.map(i=>xs[i]),Y=o.map(i=>ys[i]),h=X.slice(1).map((x,i)=>x-X[i]);
+    const m=n-2,a=[],bb=[],c=[],d=[];for(let i=1;i<=m;i++){a.push(h[i-1]);bb.push(2*(h[i-1]+h[i]));c.push(h[i]);d.push(6*((Y[i+1]-Y[i])/h[i]-(Y[i]-Y[i-1])/h[i-1]))}
+    for(let i=1;i<m;i++){const w=a[i]/bb[i-1];bb[i]-=w*c[i-1];d[i]-=w*d[i-1]}const Mi=Array(m).fill(0);for(let i=m-1;i>=0;i--)Mi[i]=(d[i]-(i<m-1?c[i]*Mi[i+1]:0))/bb[i];const MM=[0,...Mi,0];
+    const pieces=h.map((hi,i)=>{const A3=(MM[i+1]-MM[i])/(6*hi),B2=MM[i]/2,C1=(Y[i+1]-Y[i])/hi-hi*(2*MM[i]+MM[i+1])/6;return{x0:X[i],x1:X[i+1],c:[Y[i],C1,B2,A3]}});
+    P=x=>{let k=pieces.findIndex(p=>x<=p.x1);if(k<0)k=pieces.length-1;if(x<X[0])k=0;const p=pieces[k],t=x-p.x0;return p.c[0]+t*(p.c[1]+t*(p.c[2]+t*p.c[3]))};
+    side=card('y','Spline cúbico natural',`<p>${esc(`${n-1} polinomios cúbicos, uno por tramo, unidos con primera y segunda derivada continuas; en los extremos S″ = 0 (natural).`)}</p>${xe!=null?`<div class="nmres">${Ktx(`S(${nT(xe)})\\approx ${F(+P(xe).toPrecision(10))}`)}</div>`:''}`);
+    data=table(['tramo','intervalo','a<sub>i</sub>','b<sub>i</sub>','c<sub>i</sub>','d<sub>i</sub>'],pieces.map((p,i)=>[i+1,`[${F(p.x0)}, ${F(p.x1)}]`,p.c[0],p.c[1],p.c[2],p.c[3]]),{title:'Coeficientes: Sᵢ(x) = aᵢ + bᵢ(x − xᵢ) + cᵢ(x − xᵢ)² + dᵢ(x − xᵢ)³'});lg='spline'}
+  else{// polinomio interpolante (único), con la forma pedida
+    if(s==='lag'){coef=[0];const terms=[];for(let i=0;i<n;i++){let L=[1],den=1;for(let j=0;j<n;j++)if(j!==i){L=pmul(L,[-xs[j],1]);den*=xs[i]-xs[j]}coef=padd(coef,L.map(c=>c*ys[i]/den));
+        terms.push(`L_{${i}}(x)=\\frac{${xs.map((x,j)=>j===i?'':`(x${x<0?'+':'-'}${nT(Math.abs(x))})`).join('').replace(/\(x-0\)/g,'x')}}{${xs.map((x,j)=>j===i?'':`(${nT(xs[i])}${x<0?'+':'-'}${nT(Math.abs(x))})`).join('')}}`)}
+      side=card('','Forma de Lagrange',`<div class="kt" style="font-size:15px">${Ktx(`P(x)=\\sum_{i=0}^{${n-1}} y_i\\,L_i(x)`)}</div>${n<=5?`<div class="kt" style="font-size:14px">${terms.map(t=>Ktx(t)).join('<br>')}</div>`:''}`);
+      data=table(['i','x<sub>i</sub>','y<sub>i</sub>','denominador ∏(xᵢ − xⱼ)'],xs.map((x,i)=>[i,x,ys[i],xs.reduce((p,xj,j)=>j===i?p:p*(x-xj),1)]),{title:'Puntos'})}
+    else{const D=[ys.slice()];for(let k=1;k<n;k++){D.push([]);for(let i=0;i<n-k;i++)D[k].push((D[k-1][i+1]-D[k-1][i])/(xs[i+k]-xs[i]))}const bk=D.map(r=>r[0]);
+      coef=[0];let basis=[1];for(let k=0;k<n;k++){coef=padd(coef,basis.map(c=>c*bk[k]));basis=pmul(basis,[-xs[k],1])}
+      const nf=bk.map((b,k)=>{if(Math.abs(b)<1e-14)return'';const pr=xs.slice(0,k).map(x=>x===0?'x':`(x${x<0?'+':'-'}${nT(Math.abs(x))})`).join('');return`${b<0?'-':'+'}${nT(Math.abs(b))}${pr}`}).join('').replace(/^\+/,'')||'0';
+      side=card('','Forma de Newton',`<div class="kt" style="font-size:15px">${Ktx(`P(x)=${nf}`)}</div><p>Los coeficientes bₖ son la primera fila (diagonal superior) de la tabla de diferencias divididas.</p>`);
+      const head=['i','x<sub>i</sub>','f[x<sub>i</sub>]',...Array.from({length:n-1},(_,k)=>`${k+1}.ª dif.`)];
+      data=table(head,xs.map((x,i)=>[i,x,...D.map(r=>r[i]!=null?r[i]:'')]),{title:'Diferencias divididas'})}
+    P=x=>peval(coef,x);
+    side=card('y','Polinomio interpolante',`<div class="kt" style="font-size:16px">${Ktx(`P_{${n-1}}(x)=${ptex(coef)}`)}</div>${xe!=null?`<div class="nmres">${Ktx(`P(${nT(xe)})\\approx ${F(+P(xe).toPrecision(10))}`)}</div>`:''}<p>${esc(`Grado ≤ ${n-1}: pasa exactamente por los ${n} puntos. Lagrange y Newton dan el mismo polinomio, escrito de otra forma.`)}</p>`)+side;lg='poly'}
+  const x0=Math.min(...xs),x1=Math.max(...xs),pad=(x1-x0)*0.15||1,xa=x0-pad,xb=x1+pad,[ya,yb]=fitY([P],xa,xb,ys);
+  SC={box:{xa,xb,ya,yb},draw:G=>{G.curve(P,'#6741d9',3);xs.forEach((x,i)=>G.dot(x,ys[i],'#d6336c',5));if(xe!=null){const y=P(xe);G.seg(xe,0,xe,y,'#2b8a3e',1.4,[5,4]);G.dot(xe,y,'#2b8a3e',6,true);G.text(xe,y,`(${F(+xe.toPrecision(6))}, ${F(+y.toPrecision(6))})`,'#2b8a3e')}}};
+  $('nm-lg').innerHTML=`<span><i style="background:#6741d9"></i>${lg==='spline'?'spline cúbico S(x)':'polinomio P(x)'}</span><span><i style="background:#d6336c"></i>datos</span>${xe!=null?'<span><i style="background:#2b8a3e"></i>valor interpolado</span>':''}`;ERR=null;
+  $('nm-side').innerHTML=side;$('nm-data').innerHTML=data}
+/* ---------- integración ---------- */
+function refInt(f,a,b){// Gauss-Kronrod adaptativo sencillo (Simpson adaptativo con extrapolación)
+  const S=(a,b,fa,fm,fb)=>(b-a)/6*(fa+4*fm+fb);let calls=0;const rec=(a,b,fa,fm,fb,whole,eps,d)=>{const m=(a+b)/2,lm=(a+m)/2,rm=(m+b)/2,flm=f(lm),frm=f(rm);calls+=2;const l=S(a,m,fa,flm,fm),r=S(m,b,fm,frm,fb);if(d>40||calls>2e6||Math.abs(l+r-whole)<=15*eps)return l+r+(l+r-whole)/15;return rec(a,m,fa,flm,fm,l,eps/2,d+1)+rec(m,b,fm,frm,fb,r,eps/2,d+1)};
+  const fa=f(a),fb=f(b),fm=f((a+b)/2);if(![fa,fb,fm].every(isFinite))return NaN;return rec(a,b,fa,fm,fb,S(a,b,fa,fm,fb),1e-13*Math.max(1,Math.abs(b-a)),0)}
+function rule(f,a,b,n,s){const h=(b-a)/n,X=Array.from({length:n+1},(_,i)=>a+i*h),Y=X.map(f);let w;
+  if(s==='tr')w=X.map((_,i)=>i===0||i===n?1:2);else if(s==='s13')w=X.map((_,i)=>i===0||i===n?1:i%2?4:2);else w=X.map((_,i)=>i===0||i===n?1:i%3?3:2);
+  const k=s==='tr'?h/2:s==='s13'?h/3:3*h/8;return{h,X,Y,w,k,I:k*Y.reduce((t,y,i)=>t+w[i]*y,0)}}
+function doI(){const v=V.I,s=sub.I,{n:fn,f}=comp(v.f,['x'],'f(x)'),a=num(v.a,'a'),b=num(v.b,'b');if(!(b>a))throw new Error('Necesitas a < b.');const ref=refInt(f,a,b);
+  let I,side='',data='',shade;
+  if(s==='rom'){const K=Math.min(12,Math.max(1,Math.round(num(v.k,'los niveles'))));const R=[];for(let k=0;k<K;k++){R.push([rule(f,a,b,2**k,'tr').I]);for(let j=1;j<=k;j++)R[k].push(R[k][j-1]+(R[k][j-1]-R[k-1][j-1])/(4**j-1))}I=R[K-1][K-1];
+    data=table(['k','n = 2ᵏ','R(k,0) trapecio',...Array.from({length:K-1},(_,j)=>`R(k,${j+1})`)],R.map((r,k)=>[k,2**k,...r,...Array(K-1-k).fill('')]),{title:'Tabla de Romberg (extrapolación de Richardson)'});
+    side=card('','Fórmula',`<div class="kt">${Ktx('R(k,j)=R(k,j-1)+\\frac{R(k,j-1)-R(k-1,j-1)}{4^{j}-1}')}</div><p>Cada columna elimina el siguiente término del error del trapecio; la esquina inferior derecha es la mejor estimación.</p>`);shade=rule(f,a,b,2**(K-1),'tr')}
+  else{let n=Math.max(1,Math.round(num(v.n,'n')));if(n>100000)throw new Error('n es demasiado grande (máx. 100 000).');if(s==='s13'&&n%2)throw new Error('Simpson 1/3 necesita un número par de subintervalos (n par).');if(s==='s38'&&n%3)throw new Error('Simpson 3/8 necesita que n sea múltiplo de 3.');
+    const r=rule(f,a,b,n,s);I=r.I;shade=r;if(!isFinite(I))throw new Error('f no está definida en algún xᵢ del intervalo.');
+    data=table(['i','x<sub>i</sub>','f(x<sub>i</sub>)','coeficiente','coef · f(x<sub>i</sub>)'],r.X.map((x,i)=>[i,x,r.Y[i],r.w[i],r.w[i]*r.Y[i]]),{title:'Tabla de cálculo'})+`<p class="nt">${esc(`Suma = ${F(r.Y.reduce((t,y,i)=>t+r.w[i]*y,0))}; multiplicada por ${s==='tr'?'h/2':s==='s13'?'h/3':'3h/8'} = ${F(r.k)} da I ≈ ${F(I)}.`)}</p>`;
+    const conv=[];const step=s==='s13'?2:s==='s38'?3:1;for(let m=step,k=0;k<10&&m<=3e5;k++,m*=2){const q=rule(f,a,b,m,s).I;conv.push([m,q,isFinite(ref)&&ref!==0?Math.abs((ref-q)/ref)*100:Math.abs(ref-q)])}
+    data+=table(['n','I<sub>n</sub>',isFinite(ref)&&ref!==0?'error verdadero %':'error absoluto'],conv,{title:'Cómo baja el error al duplicar n'});
+    side=card('','Fórmula compuesta',`<div class="kt" style="font-size:15px">${Ktx({tr:'I\\approx\\frac{h}{2}\\Big[f(x_0)+2f(x_1)+2f(x_2)+\\cdots+2f(x_{n-1})+f(x_n)\\Big]',s13:'I\\approx\\frac{h}{3}\\Big[f(x_0)+4f(x_1)+2f(x_2)+4f(x_3)+\\cdots+4f(x_{n-1})+f(x_n)\\Big]',s38:'I\\approx\\frac{3h}{8}\\Big[f(x_0)+3f(x_1)+3f(x_2)+2f(x_3)+\\cdots+f(x_n)\\Big]'}[s])}</div><div class="kt">${Ktx(`h=\\frac{b-a}{n}=${nT(r.h)}`)}</div><p>${esc({tr:'Error O(h²): al duplicar n el error baja ~4 veces.',s13:'Error O(h⁴): al duplicar n el error baja ~16 veces. Es exacto para cúbicas.',s38:'Error O(h⁴), como Simpson 1/3; útil cuando n es múltiplo de 3.'}[s])}</p>`)}
+  const et=isFinite(ref)?Math.abs(ref-I):NaN,ep=isFinite(ref)&&ref!==0?et/Math.abs(ref)*100:NaN;
+  side=card('y','Aproximación',`<div class="nmres">${Ktx(`\\int_{${nT(a)}}^{${nT(b)}}${texN(fn)}\\,dx\\approx ${F(+I.toPrecision(12))}`)}</div><p>${esc(isFinite(ref)?`Referencia: ${F(+ref.toPrecision(13))}. Error verdadero ${F(+et.toPrecision(3))}${isFinite(ep)?` (${FE(ep)} %)`:''}.`:'No se pudo calcular un valor de referencia (¿f no está definida en todo el intervalo?).')}</p>`)+side;
+  const pad=(b-a)*0.1,xa=a-pad,xb=b+pad,[ya,yb]=fitY([f],xa,xb);const sh=shade,N=sh.X.length-1;
+  SC={box:{xa,xb,ya,yb},draw:G=>{const{ctx}=G;ctx.save();const fill='rgba(103,65,217,0.16)',edge='rgba(103,65,217,0.75)';
+      const panel=(pts)=>{ctx.beginPath();ctx.moveTo(G.sx(pts[0][0]),G.sy(0));pts.forEach(([x,y])=>ctx.lineTo(G.sx(x),G.sy(y)));ctx.lineTo(G.sx(pts[pts.length-1][0]),G.sy(0));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=1.1;ctx.stroke()};
+      if(N<=400){if(s==='s13'){for(let i=0;i<N;i+=2){const[x0,x1,x2]=[sh.X[i],sh.X[i+1],sh.X[i+2]],[y0,y1,y2]=[sh.Y[i],sh.Y[i+1],sh.Y[i+2]],pts=[];for(let k=0;k<=24;k++){const t=k/12;pts.push([x0+t*sh.h,y0*(t-1)*(t-2)/2-y1*t*(t-2)+y2*t*(t-1)/2])}panel(pts)}}
+        else if(s==='s38'){for(let i=0;i<N;i+=3){const Y4=sh.Y.slice(i,i+4),pts=[];for(let k=0;k<=30;k++){const t=k/10,L=[-(t-1)*(t-2)*(t-3)/6,t*(t-2)*(t-3)/2,-t*(t-1)*(t-3)/2,t*(t-1)*(t-2)/6];pts.push([sh.X[i]+t*sh.h,L.reduce((s,l,j)=>s+l*Y4[j],0)])}panel(pts)}}
+        else for(let i=0;i<N;i++)panel([[sh.X[i],sh.Y[i]],[sh.X[i+1],sh.Y[i+1]]])}
+      ctx.restore();G.curve(f,'#2b8a3e',3);if(N<=60)sh.X.forEach((x,i)=>G.dot(x,sh.Y[i],'#6741d9',3))}};
+  $('nm-lg').innerHTML=`<span><i style="background:#2b8a3e"></i>f(x)</span><span><i style="background:rgba(103,65,217,.4);height:8px"></i>${s==='tr'||s==='rom'?'trapecios':s==='s13'?'parábolas por cada 3 puntos':'cúbicas por cada 4 puntos'} (área aproximada)</span>`;ERR=null;
+  $('nm-side').innerHTML=side;$('nm-data').innerHTML=data}
+/* ---------- EDO ---------- */
+const STEP={eu:(f,x,y,h)=>{const k1=f(x,y);return{y:y+h*k1,k:[k1]}},heun:(f,x,y,h)=>{const k1=f(x,y),k2=f(x+h,y+h*k1);return{y:y+h*(k1+k2)/2,k:[k1,k2]}},pm:(f,x,y,h)=>{const k1=f(x,y),k2=f(x+h/2,y+h/2*k1);return{y:y+h*k2,k:[k1,k2]}},
+  rk4:(f,x,y,h)=>{const k1=f(x,y),k2=f(x+h/2,y+h/2*k1),k3=f(x+h/2,y+h/2*k2),k4=f(x+h,y+h*k3);return{y:y+h*(k1+2*k2+2*k3+k4)/6,k:[k1,k2,k3,k4]}}};
+const MN={eu:'Euler',heun:'Heun',pm:'Punto medio',rk4:'RK4'},MC={eu:'#f08c00',heun:'#1098ad',pm:'#d6336c',rk4:'#6741d9'};
+function doE(){const v=V.E,s=sub.E,{n:fn,f}=comp(v.f,['x','y'],'f(x, y)'),x0=num(v.x0,'x₀'),y0=num(v.y0,'y₀'),xf=num(v.xf,'x final'),h0=num(v.h,'h');if(!(h0>0))throw new Error('h debe ser positivo.');if(xf===x0)throw new Error('x final debe ser distinto de x₀.');
+  const dir=Math.sign(xf-x0),N=Math.round(Math.abs(xf-x0)/h0);if(N<1)throw new Error('h es más grande que el intervalo.');if(N>20000)throw new Error('Demasiados pasos (máx. 20 000): usa un h más grande.');const h=dir*Math.abs(xf-x0)/N;
+  let ex=null;if(String(v.ex||'').trim()){ex=comp(v.ex,['x'],'la solución exacta');if(Math.abs(ex.f(x0)-y0)>1e-6*(1+Math.abs(y0)))ex.warn=`Ojo: la solución exacta da y(${F(x0)}) = ${F(ex.f(x0))}, no ${F(y0)}.`}
+  const refF=ex?ex.f:(()=>{const M2=Math.min(200000,N*64),hh=(xf-x0)/M2;const Y=[y0];let y=y0;for(let i=0;i<M2;i++){y=STEP.rk4(f,x0+i*hh,y,hh).y;Y.push(y)}return x=>{const t=(x-x0)/hh,i=Math.max(0,Math.min(M2,Math.round(t)));return Math.abs(t-i)<1e-6?Y[i]:NaN}})();
+  const run1=m=>{const P=[[x0,y0]],K=[];let y=y0;for(let i=0;i<N;i++){const x=x0+i*h,r=STEP[m](f,x,y,h);K.push(r.k);y=r.y;P.push([x0+(i+1)*h,y]);if(!isFinite(y))break}return{P,K}};
+  const ms=s==='all'?['eu','heun','pm','rk4']:[s],R={};ms.forEach(m=>R[m]=run1(m));const lab=ex?'exacta':'referencia';
+  let data='';if(s==='all'){data=table(['i','x<sub>i</sub>',...ms.map(m=>MN[m]),`y ${lab}`,...ms.map(m=>`error % ${MN[m]}`)],R.eu.P.map(([x],i)=>{const yr=refF(x);return[i,x,...ms.map(m=>R[m].P[i]?R[m].P[i][1]:NaN),yr,...ms.map(m=>R[m].P[i]&&yr?Math.abs((yr-R[m].P[i][1])/yr)*100:null)]}),{title:'Comparación de métodos',lim:300})}
+  else{const kn=R[s].K[0]?R[s].K[0].length:0;data=table(['i','x<sub>i</sub>','y<sub>i</sub>',...Array.from({length:kn},(_,j)=>`k<sub>${j+1}</sub>`),`y ${lab}`,'error verdadero %'],R[s].P.map(([x,y],i)=>{const yr=refF(x),K=R[s].K[i]||[];return[i,x,y,...Array.from({length:kn},(_,j)=>K[j]!=null?K[j]:''),yr,yr?Math.abs((yr-y)/yr)*100:null]}),{title:'Tabla paso a paso (las k se usan para avanzar al siguiente renglón)',lim:300})}
+  const FORM={eu:'y_{i+1}=y_i+h\\,f(x_i,y_i)',heun:'\\begin{aligned}k_1&=f(x_i,y_i),\\quad k_2=f(x_i+h,\\,y_i+hk_1)\\\\y_{i+1}&=y_i+\\tfrac{h}{2}(k_1+k_2)\\end{aligned}',pm:'\\begin{aligned}k_1&=f(x_i,y_i),\\quad k_2=f(x_i+\\tfrac h2,\\,y_i+\\tfrac h2k_1)\\\\y_{i+1}&=y_i+h\\,k_2\\end{aligned}',
+    rk4:'\\begin{aligned}k_1&=f(x_i,y_i)\\\\k_2&=f(x_i+\\tfrac h2,\\,y_i+\\tfrac h2k_1)\\\\k_3&=f(x_i+\\tfrac h2,\\,y_i+\\tfrac h2k_2)\\\\k_4&=f(x_i+h,\\,y_i+hk_3)\\\\y_{i+1}&=y_i+\\tfrac h6(k_1+2k_2+2k_3+k_4)\\end{aligned}'};
+  const last=m=>R[m].P[R[m].P.length-1],yr=refF(xf);
+  let side=card('y',`y(${F(xf)}) aproximado`,`<div class="nmres">${Ktx(ms.map(m=>`${s==='all'?`\\text{${MN[m]}}:\\ `:''}y(${nT(xf)})\\approx ${F(+last(m)[1].toPrecision(10))}`).join('\\\\'))}</div><p>${esc(`${N} pasos con h = ${F(+h.toPrecision(8))}. Valor ${lab}: ${F(+yr.toPrecision(12))}.`)}${ex&&ex.warn?' '+esc(ex.warn):''}</p>`);
+  side+=s==='all'?card('','Error final de cada método',`<div class="kt" style="font-size:15px">${Ktx(`\\begin{aligned}${ms.map(m=>`\\text{${MN[m]}}&:\\ ${FE(Math.abs((yr-last(m)[1])/yr)*100)}\\,\\%`).join('\\\\')}\\end{aligned}`)}</div><p>Euler es de orden 1, Heun y punto medio de orden 2 y RK4 de orden 4: al reducir h a la mitad, el error baja ~2, ~4 y ~16 veces.</p>`)
+    :card('','Fórmula',`<div class="kt" style="font-size:15px">${Ktx(FORM[s])}</div><p>${esc({eu:'Orden 1: sigue la pendiente del inicio de cada paso.',heun:'Orden 2: promedia la pendiente al inicio y una predicción al final del paso (predictor-corrector).',pm:'Orden 2: usa la pendiente a la mitad del paso.',rk4:'Orden 4: combina cuatro pendientes; es el más usado por su precisión.'}[s])}</p>`);
+  if(!ex)side+=card('','Sin solución exacta','<p>Como no escribiste la solución exacta, se compara contra una solución de referencia calculada con RK4 y un paso 64 veces más pequeño.</p>');
+  const allP=ms.flatMap(m=>R[m].P),xa=Math.min(x0,xf),xb=Math.max(x0,xf),pad=(xb-xa)*0.06,ys=allP.map(p=>p[1]).filter(isFinite);let ya=Math.min(...ys),yb=Math.max(...ys);const py=(yb-ya||1)*0.15;
+  SC={box:{xa:xa-pad,xb:xb+pad,ya:ya-py,yb:yb+py},draw:G=>{G.curve(x=>x<xa-1e-9||x>xb+1e-9?NaN:ex?ex.f(x):refF(x0+Math.round((x-x0)/((xf-x0)/Math.min(200000,N*64)))*((xf-x0)/Math.min(200000,N*64))),G.Cc.ink,2,[6,5]);for(const m of ms){G.poly(R[m].P,MC[m],2.4);if(R[m].P.length<=80)R[m].P.forEach(p=>G.dot(p[0],p[1],MC[m],3))}}};
+  $('nm-lg').innerHTML=`${ms.map(m=>`<span><i style="background:${MC[m]}"></i>${MN[m]}</span>`).join('')}<span><i style="background:var(--ink)"></i>solución ${lab}</span>`;ERR=null;
+  $('nm-side').innerHTML=side;$('nm-data').innerHTML=data}
+/* ---------- ejecutar ---------- */
+function run(){const er=$('nm-err');er.style.display='none';
+  try{if(mode==='R')doR();else if(mode==='S')doS();else if(mode==='P')doP();else if(mode==='I')doI();else doE()}
+  catch(e){const m=String(e&&e.message||e);er.textContent=/Unexpected|Parenthesis|Value expected|Undefined function|Char/.test(m)?'No pude leer la expresión: '+m:m;er.style.display='block';return}
+  draw();try{localStorage.setItem('nm-v1',JSON.stringify({mode,sub,V}))}catch(e){}}
+const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
+new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+setMode(mode);let started=false;const go=()=>{if(started||$('v-nm').hidden)return;started=true;run()};
+addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new MutationObserver(()=>setTimeout(go,0)).observe($('v-nm'),{attributes:true,attributeFilter:['hidden']});
+}
+}
+</script>
+<script>
+{
+const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["matrices", "Matrices", "[ ]", null], ["numericos", "Métodos numéricos", "≈", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
 const $=id=>document.getElementById(id),sb=$('sb'),sc=$('scrim'),bo=$('sbo');
 const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o);bo.setAttribute('aria-expanded',o)};
 bo.addEventListener('click',()=>open(true));$('sbx').addEventListener('click',()=>open(false));sc.addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function route(){const h=location.hash.slice(1),k=S.some(s=>s[0]===h)?h:'edo',s=S.find(x=>x[0]===k);
   document.querySelectorAll('.sb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===k)&&a.setAttribute('aria-current','page'));
-  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d',matrices:'v-mx','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
+  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d',matrices:'v-mx',numericos:'v-nm','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
   if(!(k in V)){$('so-ic').textContent=s[2];$('so-t').textContent=s[1]+': muy pronto';$('so-d').textContent=s[3]}
   document.title=(k==='edo'?'Ecuaciones diferenciales':s[1])+' · Cálculo a la mano';open(false);if(h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
