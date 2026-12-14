@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cálculo a la mano</title>
-<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series y transformada de Laplace (directa, inversa y solución de EDO) con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
+<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) y Fourier (series por tramos y transformada) con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ button:hover{border-color:var(--mut)}
   <button class="x" id="sbx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="nm"><span class="dot"></span>Cálculo a la mano</div>
   <small>Secciones</small>
-  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a></nav>
+  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a></nav>
   <small style="margin-top:18px">Formularios</small>
   <nav><a href="#form-derivadas" data-s="form-derivadas"><span class="si">f′</span>Derivadas</a><a href="#form-integrales" data-s="form-integrales"><span class="si">∫dx</span>Integrales</a><a href="#form-trig" data-s="form-trig"><span class="si">sen</span>Identidades trig.</a></nav>
   <div class="ft">Herramientas para practicar cálculo.</div>
@@ -543,6 +543,56 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
 </main>
 <section class="wrap data" aria-label="Detalles"><div id="lp-data"></div><div id="lp-ref"></div></section>
 <footer class="wrap" id="lp-foot">Todo se calcula aquí mismo: la transformada con la tabla y sus propiedades (traslaciones, multiplicación por tⁿ, linealidad), la inversa con fracciones parciales exactas, y cada resultado se comprueba con integración numérica o con RK4.</footer>
+</div>
+<div class="view" id="v-fou" hidden>
+<style>
+#v-fou .smode{margin-top:18px}
+.fohalf{margin-top:10px}
+#fo-pc{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.forow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.forow .fol{font-family:var(--mono);font-size:16px;min-width:3.6em;color:var(--mut)}
+.forow input{height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-family:var(--mono);font-size:17px;background:var(--bg);color:var(--ink)}
+.forow input:focus{border-color:var(--g);outline:none;background:var(--gs)}
+.forow .fo-f{flex:1 1 220px;min-width:0}
+.forow .fo-x{width:6.2em}
+.forow .fot{font-size:14px;color:var(--mut);font-family:var(--mono)}
+.forow .fodel{min-height:40px;width:40px;padding:0;font-size:18px}
+.foact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.foact button[type=submit]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.fonct{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:12px}
+.fonct label{font-size:12px;color:var(--mut)}
+@media (max-width:560px){.forow .fol{width:100%}.forow .fo-f{flex-basis:100%}}
+</style>
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>Fourier</div>
+  <h1>Series y transformada de Fourier</h1>
+  <div class="seg smode" role="group" aria-label="Qué calcular" id="fo-mode"><button type="button" data-m="S" class="on">Serie de Fourier</button><button type="button" data-m="T">Transformada de Fourier</button></div>
+  <div class="seg fohalf" role="group" aria-label="Tipo de desarrollo" id="fo-half"><button type="button" data-h="F" class="on">Completa</button><button type="button" data-h="C">Solo cosenos (medio rango)</button><button type="button" data-h="S">Solo senos (medio rango)</button></div>
+  <form id="fo-fm" autocomplete="off">
+    <div id="fo-pc"></div>
+    <div class="foact"><button type="button" id="fo-add">+ Agregar tramo</button><button type="submit">Calcular</button></div>
+  </form>
+  <div class="pv" aria-live="polite"><small>Así se lee</small><span id="fo-pv"></span></div>
+  <div class="kp" id="fo-kp" aria-label="Teclado de símbolos"></div>
+  <button type="button" class="mf" id="fo-mf" aria-expanded="false">Más funciones ▾</button>
+  <div class="kp kp2" id="fo-kp2" aria-label="Más funciones"></div>
+  <div id="fo-err" class="derr" role="alert"></div>
+  <div class="help" id="fo-help"></div>
+  <div class="ex" id="fo-ex" aria-label="Ejemplos"></div>
+</header>
+<main class="wrap main">
+  <section aria-label="Gráfica">
+    <div class="fonct" id="fo-nct"><div class="hs" style="min-width:240px"><label for="fo-n">Armónicos en la suma parcial N = <b id="fo-nv">5</b></label><input type="range" id="fo-n" min="1" max="100" step="1" value="5"></div></div>
+    <div class="seg lptab" role="group" aria-label="Qué graficar" id="fo-tab"><button type="button" data-v="f" class="on">f y Sₙ</button><button type="button" data-v="s">Espectro</button></div>
+    <div class="cv"><canvas id="fo-cv" role="img" aria-label="Gráfica"></canvas><div class="zb"><button id="fo-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="fo-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="fo-zh" type="button" aria-label="Vista inicial" title="Inicio: ver todo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
+    <div class="lg" id="fo-lg"></div>
+    <div class="sl" id="fo-sl"></div>
+    <div class="bar"><span id="fo-rd">Arrastra para moverte · rueda o pellizco para zoom</span></div>
+  </section>
+  <section class="side" aria-label="Resultado"><h2>Resultado</h2><div class="cl" id="fo-side"></div></section>
+</main>
+<section class="wrap data" aria-label="Detalles"><div id="fo-data"></div><div id="fo-ref"></div></section>
+<footer class="wrap">Los coeficientes y la transformada se integran de forma exacta tramo por tramo (polinomios, exponenciales, senos y cosenos), y la fórmula general en n u ω se arma con esas mismas integrales. Si la función no es de ese tipo, se integra numéricamente.</footer>
 </div>
 <div class="view wrap" id="v-soon" hidden><div class="soon"><div class="si" id="so-ic"></div><h1 id="so-t"></h1><p id="so-d"></p><a href="#edo">Ir a ecuaciones diferenciales</a></div></div>
 </div>
@@ -2142,6 +2192,7 @@ function talbot(Fc,t,M=24){if(!(t>0))return NaN;const r=2*M/(5*t);const F0=Fc([r
 return{ca,cs,cm,cd,ck,ce,cab,fact,gamma,rat,rec,sn,nT,isRat,ptrim,padd,pmul,psc,pdivmod,cpev,factorRoots,pfRoots,pf,clean,pfEval,grpEval,ndOf,timeEval,
   hasSym,syms,toES,pfFromES,toRat,lapNum,talbot,linearIn}
 })();
+window.LP=LP;
 /*END*/
 
 const C=window.CK,M=window.math,$=id=>document.getElementById(id);
@@ -2525,14 +2576,385 @@ addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);
 </script>
 <script>
 {
-const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
+const C=window.CK,M=window.math,LP=window.LP,$=id=>document.getElementById(id);
+if(C&&M&&LP){
+const{prep,esc,fmt,texH,lab,KX,step}=C;
+const{nT,cab,fact,rat}=LP;
+const ca=(a,b)=>[a[0]+b[0],a[1]+b[1]],cs=(a,b)=>[a[0]-b[0],a[1]-b[1]],cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+  cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},ck=(a,k)=>[a[0]*k,a[1]*k],
+  ce=a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]};
+const cpw=(a,k)=>{let r=[1,0];for(let i=0;i<k;i++)r=cm(r,a);return r};
+const cpmul=(a,b)=>{const r=Array(a.length+b.length-1).fill(0).map(()=>[0,0]);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]=ca(r[i+j],cm(a[i],b[j]));return r};
+const cpadd=(a,b)=>{const r=[];for(let i=0;i<Math.max(a.length,b.length);i++)r.push(ca(a[i]||[0,0],b[i]||[0,0]));return r};
+const cpev=(p,z)=>{let v=[0,0];for(let k=p.length-1;k>=0;k--)v=ca(cm(v,z),p[k]);return v};
+const cpdiv1=(p,r)=>{const n=p.length-1,q=Array(n).fill(0).map(()=>[0,0]);let v=p[n];for(let k=n-1;k>=0;k--){q[k]=v;v=ca(cm(v,r),p[k])}return q};
+
+/* ---------- integración exacta de x^m e^{wx} ---------- */
+function anti(m,w,x){if(cab(w)<1e-12)return[Math.pow(x,m+1)/(m+1),0];let s=[0,0];
+  for(let j=0;j<=m;j++)s=ca(s,cd([(j%2?-1:1)*fact(m)/fact(m-j)*Math.pow(x,m-j),0],cpw(w,j+1)));return cm(ce(ck(w,x)),s)}
+function intW(terms,a,b,shift){let v=[0,0];for(const t of terms){const w=ca(t.z,shift);
+    if(b===Infinity&&!(w[0]<-1e-12))throw new Error('DIV');if(a===-Infinity&&!(w[0]>1e-12))throw new Error('DIV');
+    const F=x=>isFinite(x)?anti(t.n,w,x):[0,0];v=ca(v,cm(t.c,cs(F(b),F(a))))}return v}
+/* Gauss-Legendre 20 */
+const GL=(()=>{const n=20,x=[],w=[];for(let i=1;i<=n;i++){let z=Math.cos(Math.PI*(i-0.25)/(n+0.5)),pp;for(let it=0;it<100;it++){let p1=1,p2=0;for(let j=1;j<=n;j++){const p3=p2;p2=p1;p1=((2*j-1)*z*p2-(j-1)*p3)/j}pp=n*(z*p1-p2)/(z*z-1);const z1=z;z=z1-p1/pp;if(Math.abs(z-z1)<1e-16)break}x.push(z);w.push(2/((1-z*z)*pp*pp))}return{x,w}})();
+function glInt(g,a,b,k){let s=0;const h=(b-a)/k;for(let i=0;i<k;i++){const c=a+(i+0.5)*h;for(let j=0;j<20;j++){const v=g(c+GL.x[j]*h/2);if(isFinite(v))s+=GL.w[j]*v}}return s*h/2}
+function deQuad(g,a,b){ // a finito, b=Infinity  o  a=-Infinity, b finito
+  if(b===Infinity){let s=0;const h=1/32;for(let k=-150;k<=150;k++){const u=k*h,e=Math.exp(Math.PI/2*Math.sinh(u)),t=a+e,wt=e*Math.PI/2*Math.cosh(u);if(!isFinite(wt))continue;const v=g(t)*wt;if(isFinite(v))s+=v}return s*h}
+  return deQuad(t=>g(-t),-b,Infinity)}
+
+function wynn(S){let T=S.slice(-24);for(let k=0;k<20&&T.length>1;k++){const U=[];for(let i=0;i<T.length-1;i++)U.push((T[i]+T[i+1])/2);T=U}return T[T.length-1]}
+function oscInt(g,a,w,kind){// ∫_a^∞ g(t)·(kind==='c'?cos:sin)(wt) dt
+  const sg=kind==='s'&&w<0?-1:1,W=Math.abs(w),tr=kind==='c'?Math.cos:Math.sin;
+  if(W<1e-9)return kind==='c'?deQuad(g,a,Infinity):0;const h=Math.PI/W,k=Math.min(200,Math.max(2,Math.ceil(h/0.4))),G=t=>g(t)*tr(W*t);
+  const ph=kind==='c'?0.5:0;let z=(Math.ceil(W*a/Math.PI-ph)+ph)*h;if(z<=a+1e-12)z+=h;let s=glInt(G,a,z,Math.max(2,Math.ceil((z-a)/0.4)));const S=[s];
+  let q=0;for(let i=0;i<40;i++){const d=glInt(G,z+i*h,z+(i+1)*h,k);s+=d;S.push(s);if(Math.abs(d)<=1e-16*(1+Math.abs(s))){if(++q>=2)return sg*s}else q=0}return sg*wynn(S)}
+/* ---------- tramos ---------- */
+const STEP=['abs','sign','u','heaviside','escalon'];
+function pieces(rows,V){const out=[];
+  for(const r of rows){let node=M.parse(r.e);while(node.isParenthesisNode)node=node.content;
+    for(const x of LP.syms(node))if(x!==V&&!['pi','e','E','PI'].includes(x))throw new Error(`No reconozco «${x}». Usa ${V} como variable.`);
+    const a=r.a,b=r.b,fc=node.compile(),fv=x=>{try{const v=fc.evaluate({[V]:x});return typeof v==='number'?v:NaN}catch(e){return NaN}};
+    const sp=new Set(),A=Math.max(a,-60),B=Math.min(b,60);
+    node.filter(n=>n.isFunctionNode&&STEP.includes(n.fn.name)).forEach(n=>{const g=n.args[0].compile(),gv=x=>{try{return g.evaluate({[V]:x})}catch(e){return NaN}};const N=600;let x0=A,v0=gv(A+1e-12*(1+Math.abs(A)));
+      for(let i=1;i<=N;i++){const x1=A+(B-A)*i/N,v1=gv(i===N?B-1e-12*(1+Math.abs(B)):x1);if(v0*v1<0||v1===0&&i<N){let lo=x0,hi=x1,fl=v0;if(v1===0){sp.add(LP.sn(x1))}else{for(let k=0;k<80;k++){const m=(lo+hi)/2,fm=gv(m);if(fm*fl<=0)hi=m;else{lo=m;fl=fm}}sp.add(LP.sn((lo+hi)/2))}}x0=x1;v0=v1}});
+    const cuts=[a,...[...sp].filter(x=>x>a+1e-12&&x<b-1e-12).sort((p,q)=>p-q),b];
+    for(let i=0;i<cuts.length-1;i++){const p=cuts[i],q=cuts[i+1],mid=isFinite(p)&&isFinite(q)?(p+q)/2:isFinite(p)?p+1:isFinite(q)?q-1:0;
+      const nd=node.transform(n=>{if(n.isFunctionNode&&STEP.includes(n.fn.name)){const g=n.args[0].compile().evaluate({[V]:mid}),s=g>0?1:g<0?-1:0,f=n.fn.name;
+        if(f==='abs')return s>=0?n.args[0]:new M.OperatorNode('-','unaryMinus',[new M.ParenthesisNode(n.args[0])]);if(f==='sign')return new M.ConstantNode(s);return new M.ConstantNode(s>=0?1:0)}return n});
+      let es=null;try{es=LP.toES(nd,V);if(es.some(t=>t.dir||t.d>0||!Number.isInteger(t.n)||t.n<0))es=null}catch(e){es=null}
+      out.push({a:p,b:q,node,es,f:fv})}}
+  return out}
+const fAt=(P,x)=>{for(const p of P)if(x>=p.a&&x<p.b)return p.f(x);const l=P[P.length-1];return x===l.b?l.f(x):NaN};
+
+/* ---------- fórmula exacta en ν (n o ω) ---------- */
+// contribuciones: W·e^{zx}·x^{m-j}... sobre ℓ(ν)=z+κν, factor e^{iθν}
+function formula(contrib,isN){const Q=[],terms=[];
+  for(const c of contrib){const t=c.p.es;for(const tm of t)for(const[x,sg]of[[c.p.b,1],[c.p.a,-1]]){if(!isFinite(x))continue;
+      const W=ck(cm(c.W,cm(tm.c,ce(ck(tm.z,x)))),sg);let th=c.th*x;
+      for(let j=0;j<=tm.n;j++){const co=ck(W,(j%2?-1:1)*fact(tm.n)/fact(tm.n-j)*Math.pow(x,tm.n-j));
+        const z0=cab(tm.z)<1e-12,r=z0?[0,0]:cd(ck(tm.z,-1),c.k);let q=Q.find(o=>cab(cs(o.r,r))<1e-10);if(!q){q={r,e:0,z:tm.z,k:c.k,zero:z0};Q.push(q)}q.e=Math.max(q.e,j+1);
+        terms.push({co:cd(co,cpw(c.k,j+1)),q,j,th})}}}
+  // base
+  const key=th=>{if(isN){let t=((th%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI;if(Math.abs(Math.abs(t)-Math.PI)<1e-9)return[['m1',[1,0]]];if(Math.abs(t)<1e-9)return[['1',[1,0]]];return[['c'+Math.abs(t).toPrecision(12),[1,0]],['s'+Math.abs(t).toPrecision(12),[0,Math.sign(t)]]]}
+    if(Math.abs(th)<1e-12)return[['1',[1,0]]];return[['c'+Math.abs(th).toPrecision(12),[1,0]],['s'+Math.abs(th).toPrecision(12),[0,Math.sign(th)]]]};
+  const acc=new Map(),Qpoly=()=>{let p=[[1,0]];for(const q of Q)for(let i=0;i<q.e;i++)p=cpmul(p,[ck(q.r,-1),[1,0]]);return p};
+  for(const t of terms){let p=[t.co];for(const q of Q){const e=q===t.q?q.e-(t.j+1):q.e;for(let i=0;i<e;i++)p=cpmul(p,[ck(q.r,-1),[1,0]])}
+    for(const[k,w]of key(t.th)){acc.set(k,cpadd(acc.get(k)||[[0,0]],p.map(c=>cm(c,w))))}}
+  const sing0=Q.map(q=>q.r);
+  let mx=0;for(const p of acc.values())for(const c of p)mx=Math.max(mx,cab(c));const tol=1e-9*(1+mx);
+  for(const q of Q)while(q.e>0&&[...acc.values()].every(p=>cab(cpev(p,q.r))<=tol*(1+Math.pow(cab(q.r),p.length)))){for(const[k,p]of acc)acc.set(k,cpdiv1(p,q.r));q.e--}
+  for(const[k,p]of acc){const t=p.map(c=>cab(c)<tol?[0,0]:c);while(t.length>1&&cab(t[t.length-1])===0)t.pop();if(t.every(c=>cab(c)===0))acc.delete(k);else acc.set(k,t)}
+  const ev=nu=>{let num=[0,0];for(const[k,p]of acc){const v=cpev(p,[nu,0]);let b;if(k==='1')b=1;else if(k==='m1')b=nu%2?-1:1;else{const th=+k.slice(1);b=k[0]==='c'?Math.cos(th*nu):Math.sin(th*nu)}num=ca(num,ck(v,b))}return cd(num,cpev(Qpoly(),[nu,0]))};
+  return{acc,Q:Q.filter(q=>q.e>0),ev,sing0}}
+
+/* ---------- TeX ---------- */
+const sgnJoin=P=>{let o='';P.filter(Boolean).forEach((p,i)=>{o+=i===0?p:p.startsWith('-')?p:'+'+p});return o||'0'};
+function term(c,mon){if(mon==='')return nT(c);const a=Math.abs(c),co=Math.abs(a-1)<1e-12?'':nT(a);return(c<0?'-':'')+co+(co&&/^[0-9]/.test(mon)?'\\cdot ':'')+mon}
+function texPolyV(p,v){const P=[];for(let k=p.length-1;k>=0;k--){const c=p[k];if(Math.abs(c)<1e-14)continue;P.push(term(c,k===0?'':k===1?v:`${v}^{${k}}`))}return sgnJoin(P)}
+const cTex=z=>{const re=Math.abs(z[0])>1e-13?nT(z[0]):'',im=Math.abs(z[1])>1e-13?term(z[1],'i'):'';return sgnJoin([re,im])||'0'};
+function scaled(p,q,kt,m){// (p/q)·κ·π^m
+  const P=Math.abs(p),num=(P===1&&(kt||m>0)?'':String(P))+(kt?kt:'')+(m>0?(m===1?'\\pi':`\\pi^{${m}}`):''),den=(q>1?String(q):'')+(m<0?(m===-1?'\\pi':`\\pi^{${-m}}`):'');
+  return(p<0?'-':'')+(den?`\\frac{${num||1}}{${den}}`:num||'1')}
+function recK(v,K){if(Math.abs(v)<1e-12)return{t:'0',p:0,q:1,m:0,k:-1};for(let ki=0;ki<K.length;ki++)for(const m of[0,-1,1,-2,2,-3,3]){const r=rat(v/(K[ki].v*Math.pow(Math.PI,m)),400);if(r&&Math.abs(r[0])<=5000&&Math.abs(r[0]/r[1]*K[ki].v*Math.pow(Math.PI,m)-v)<=1e-9*(1+Math.abs(v)))return{t:scaled(r[0],r[1],K[ki].t,m),p:r[0],q:r[1],m,k:ki}}return null}
+const valTex=(v,K)=>{const r=recK(v,K);return r?r.t:nT(v)};
+function kappas(P){const K=[{v:1,t:''},{v:Math.sqrt(Math.PI),t:'\\sqrt{\\pi}'}],seen=new Set([1,Math.sqrt(Math.PI)].map(x=>x.toPrecision(12)));const add=(v,t)=>{if(!isFinite(v)||v<=0||v>1e12)return;const k=v.toPrecision(12);if(seen.has(k))return;seen.add(k);K.push({v,t})};
+  for(const p of P)if(p.es)for(const t of p.es){const a=t.z[0];if(Math.abs(a)<1e-12)continue;for(const x of[p.a,p.b]){if(!isFinite(x)||x===0)continue;const ax=a*x;add(Math.exp(ax),`e^{${nT(ax)}}`);add(Math.sinh(Math.abs(ax)),`\\sinh ${nT(Math.abs(ax))}`);add(Math.cosh(ax),`\\cosh ${nT(Math.abs(ax))}`)}}
+  return K}
+function rootsTex(Q,v){// Q real
+  const R=[];for(const q of Q)R.push({r:q.r,e:q.e,used:false});const parts=[];let K=0;
+  for(const x of R){if(x.used)continue;x.used=true;const[a,b]=x.r;
+    if(cab(x.r)<1e-12){K+=x.e;continue}
+    const cj=R.find(y=>!y.used&&Math.abs(y.r[0]-a)<1e-9&&Math.abs(y.r[1]+b)<1e-9&&Math.abs(b)>1e-12),ng=R.find(y=>!y.used&&Math.abs(y.r[0]+a)<1e-9&&Math.abs(y.r[1])<1e-12&&Math.abs(b)<1e-12&&y.e===x.e);
+    let base;if(cj){cj.used=true;base=Math.abs(a)<1e-12?`${v}^{2}+${nT(b*b)}`:`\\left(${v}${a>0?'-':'+'}${nT(Math.abs(a))}\\right)^{2}+${nT(b*b)}`}
+    else if(ng){ng.used=true;base=`${v}^{2}-${nT(a*a)}`}else base=`${v}${a>0?'-':'+'}${nT(Math.abs(a))}`;
+    parts.push({base,e:x.e})}
+  const all=[];if(K)all.push(K===1?v:`${v}^{${K}}`);const multi=parts.length+(K?1:0)>1;
+  for(const p of parts)all.push(p.e>1?`\\left(${p.base}\\right)^{${p.e}}`:multi?`\\left(${p.base}\\right)`:p.base);return{t:all.join(''),n:all.length}}
+function linTex(q,v){// z+κν normalizado
+  let z=q.z,k=q.k;if(z[0]<-1e-12||(Math.abs(z[0])<1e-12&&z[1]<0)){z=ck(z,-1);k=ck(k,-1)}const kv=sgnJoin([Math.abs(k[0])>1e-12?term(k[0],v):'',Math.abs(k[1])>1e-12?term(k[1],'i'+v):'']);return{t:sgnJoin([cTex(z),kv]),flip:z!==q.z}}
+function basisTex(k,isN,v){if(k==='1')return'';if(k==='m1')return'(-1)^{n}';const th=+k.slice(1),f=k[0]==='c'?'\\cos':'\\operatorname{sen}';
+  if(isN){const r=rat(th/Math.PI,24);if(r){const[p,q]=r;return`${f}\\frac{${p===1?'':p}n\\pi}{${q}}`.replace('\\frac{n\\pi}{1}','n\\pi')}return`${f}(${nT(th)}n)`}
+  return`${f} ${Math.abs(th-1)<1e-12?'':nT(th)}${v}`}
+function texFormula(F,isN,v,K){const{acc,Q}=F;if(!acc.size)return{t:'0',zero:true};
+  const realQ=(()=>{let p=[[1,0]];for(const q of Q)for(let i=0;i<q.e;i++)p=cpmul(p,[ck(q.r,-1),[1,0]]);return p.every(c=>Math.abs(c[1])<=1e-9*(1+cab(c)))})();
+  let scale=[1,0],den='';
+  if(realQ)den=rootsTex(Q,v).t;else{const P=[],used=new Set();
+    for(const q of Q){if(used.has(q))continue;used.add(q);const l=linTex(q,v),kk=l.flip?ck(q.k,-1):q.k;
+      const zz=l.flip?ck(q.z,-1):q.z,pr=Math.abs(zz[1])>1e-12?Q.find(o=>!used.has(o)&&o.e===q.e&&cab(cs(o.k,q.k))<1e-12&&cab(cs(ck(l.flip?ck(o.z,-1):o.z,1),[zz[0],-zz[1]]))<1e-9):null;
+      if(pr){used.add(pr);for(let i=0;i<q.e;i++){scale=cm(scale,kk);scale=cm(scale,kk)}const inner=linTex({z:[zz[0],0],k:kk},v).t;const base=`\\left(${inner}\\right)^{2}+${nT(zz[1]*zz[1])}`;P.push(q.e>1?`\\left(${base}\\right)^{${q.e}}`:`\\left(${base}\\right)`);continue}
+      for(let i=0;i<q.e;i++)scale=cm(scale,kk);P.push(q.e>1?`\\left(${l.t}\\right)^{${q.e}}`:Q.length>1||q.e>1?`\\left(${l.t}\\right)`:l.t)}
+    den=P.length===1?P[0].replace(/^\\left\((.*)\\right\)$/,'$1'):P.join('')}
+  // coeficientes del numerador
+  const items=[];for(const[k,p]of acc)p.forEach((c,i)=>{const cc=cm(c,scale);if(cab(cc)>0)items.push({k,i,c:cc})});
+  const allR=items.every(x=>Math.abs(x.c[1])<=1e-9*cab(x.c)),allI=items.every(x=>Math.abs(x.c[0])<=1e-9*cab(x.c));
+  let pre='',iPre=false;if(!allR&&allI){iPre=true;items.forEach(x=>x.c=[x.c[1],0])}
+  let ints=null,mm=0,kk=-1,L=1;
+  let pe=items.map(()=>0);
+  if(allR||allI){const R=items.map(x=>recK(x.c[0],K));if(R.every(Boolean)&&R.every(r=>r.k===R[0].k)){mm=Math.min(...R.map(r=>r.m));kk=R[0].k;pe=R.map(r=>r.m-mm);for(const r of R){L=L/gcdN(L,r.q)*r.q}if(L<=1e6){ints=R.map(r=>r.p*L/r.q);let g=0;ints.forEach(x=>g=gcdN(g,Math.abs(x)));if(g>1){ints=ints.map(x=>x/g)}pre=(g>1?String(g):'');}else pe=items.map(()=>0)}}
+  items.forEach((x,i)=>x.pe=pe[i]);const piT=e=>e===0?'':e===1?'\\pi':`\\pi^{${e}}`;
+  const vals=items.map((x,i)=>ints?ints[i]:x.c[0]);
+  let neg=vals.every(x=>x<0)&&!(acc.size===1&&acc.has('m1')&&items.length===1);
+  const order=k=>k==='m1'?0:k[0]==='c'?1:k[0]==='s'?2:3,keys=[...acc.keys()].sort((a,b)=>order(a)-order(b));const P=[];
+  for(const k of keys){const its=items.map((x,i)=>({...x,v:neg?-vals[i]:vals[i]})).filter(x=>x.k===k);if(!its.length)continue;const B=basisTex(k,isN,v);
+    if(its.length===1){const x=its[0];let mon=[x.i===0?'':x.i===1?v:`${v}^{${x.i}}`,B].filter(Boolean).join(' ');
+      if(x.pe)mon=[piT(x.pe),mon].filter(Boolean).join(' ');
+      if(!allR&&!allI){const ct=cTex(x.c),both=Math.abs(x.c[0])>1e-13&&Math.abs(x.c[1])>1e-13;P.push(mon?(ct==='1'?mon:ct==='-1'?'-'+mon:(both?`\\left(${ct}\\right)`:ct)+mon):ct)}
+      else if(k==='m1'&&x.v<0&&keys.length===1)P.push(term(-x.v,[x.i===0?'':x.i===1?v:`${v}^{${x.i}}`,'(-1)^{n+1}'].filter(Boolean).join(' ')));else P.push(ints?term(x.v,mon):(mon?(x.v<0?'-':'')+nT(Math.abs(x.v))+mon:nT(x.v)))}
+    else if(!allR&&!allI){const T=its.sort((p,q)=>q.i-p.i).map(x=>{const ct=cTex(x.c),both=Math.abs(x.c[0])>1e-13&&Math.abs(x.c[1])>1e-13,m=x.i===0?'':x.i===1?v:`${v}^{${x.i}}`;return m?(ct==='1'?m:ct==='-1'?'-'+m:(both?`\\left(${ct}\\right)`:ct)+m):ct});P.push(B?`\\left(${sgnJoin(T)}\\right)${B}`:sgnJoin(T))}
+    else{const T=its.sort((p,q)=>q.i-p.i).map(x=>{const m=[piT(x.pe),x.i===0?'':x.i===1?v:`${v}^{${x.i}}`].filter(Boolean).join(' ');return ints?term(x.v,m):(m?(x.v<0?'-':'')+nT(Math.abs(x.v))+m:nT(x.v))});P.push(B?`\\left(${sgnJoin(T)}\\right)${B}`:sgnJoin(T))}}
+  {const i=P.findIndex(x=>!x.startsWith('-'));if(i>0)P.unshift(...P.splice(i,1))}
+  let num=sgnJoin(P);const kt=kk>0?K[kk].t:'';const piN=mm>0?(mm===1?'\\pi':`\\pi^{${mm}}`):'',piD=mm<0?(mm===-1?'\\pi':`\\pi^{${-mm}}`):'';
+  const front=[pre,kt,piN,iPre?'i':''].filter(Boolean).join(' ');const multi=P.length>1;
+  if(front){num=num==='1'?front:num==='-1'?'-'+front:multi?`${front}\\left(${num}\\right)`:(num.startsWith('-')?'-'+front+' '+num.slice(1):front+' '+num)}
+  const dp=(L>1||piD)&&realQ&&rootsTex(Q,v).n===1&&/[+-]/.test(den)?`\\left(${den}\\right)`:den;
+  const D=[L>1?String(L):'',piD,dp].filter(Boolean).join(' ');const s=neg?'-':'';
+  return{t:(D?s+(num.startsWith('-')&&!multi?'-'+`\\frac{${num.slice(1)}}{${D}}`:`\\frac{${num}}{${D}}`):s+num).replace(/^--/,''),paren:!D&&multi&&!front}}
+const gcdN=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+
+/* ---------- interfaz ---------- */
+const kat=(el,t,d)=>{if(window.katex)katex.render(t,el,{throwOnError:false,displayMode:!!d});else el.textContent=t};
+const Ktx=t=>{const s=document.createElement('span');kat(s,t);return s.outerHTML};
+const texN=n=>n.toTex({parenthesis:'auto',implicit:'hide',handler:(x,o)=>x.type==='SymbolNode'&&(x.name==='t'||x.name==='x')?' '+x.name:texH(x,o)});
+let mode='S',half='F',R={},view='f',geo=null,home=null,tm,cur=null;
+const st={xa:-4,xb:4,ya:-2,yb:2};
+const DEF={S:[{e:'x',a:'-pi',b:'pi'}],T:[{e:'e^(-abs(t))',a:'-inf',b:'inf'}]};let rows={S:DEF.S.map(r=>({...r})),T:DEF.T.map(r=>({...r}))};
+const V=()=>mode==='S'?'x':'t';
+function renderRows(){const box=$('fo-pc');box.innerHTML=rows[mode].map((r,i)=>`<div class="forow" data-i="${i}"><span class="fol">${i===0?`f(${V()}) =`:''}</span><input class="fo-f" data-k="e" value="${esc(r.e)}" spellcheck="false" autocapitalize="off" aria-label="Expresión del tramo ${i+1}"><span class="fot">si</span><input class="fo-x" data-k="a" value="${esc(r.a)}" aria-label="Desde"><span class="fot">≤ ${V()} &lt;</span><input class="fo-x" data-k="b" value="${esc(r.b)}" aria-label="Hasta">${rows[mode].length>1?`<button type="button" class="fodel" data-d="${i}" aria-label="Quitar tramo">×</button>`:''}</div>`).join('');
+  cur=box.querySelector('.fo-f')}
+$('fo-pc').addEventListener('focusin',e=>{if(e.target.classList.contains('fo-f'))cur=e.target});
+$('fo-pc').addEventListener('input',e=>{const row=e.target.closest('.forow');if(!row)return;rows[mode][+row.dataset.i][e.target.dataset.k]=e.target.value;if(e.target===cur)sv();preview();clearTimeout(tm);tm=setTimeout(()=>run(true),650)});
+$('fo-pc').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;rows[mode].splice(+b.dataset.d,1);renderRows();preview();run(true)});
+$('fo-add').addEventListener('click',()=>{const L=rows[mode],l=L[L.length-1];L.push({e:'0',a:l.b,b:mode==='S'?l.b:'inf'});renderRows();preview();cur=$('fo-pc').querySelectorAll('.fo-f')[L.length-1];cur.focus();cur.select()});
+/* teclado */
+let cp=[0,0];const sv=()=>{if(cur&&cur.selectionStart!=null)cp=[cur.selectionStart,cur.selectionEnd]};
+['keyup','click','select'].forEach(e=>$('fo-pc').addEventListener(e,ev=>{if(ev.target===cur)sv()}));
+const coarse=matchMedia('(pointer:coarse)').matches;
+function place(p){cp=[p,p];if(!cur)return;if(coarse)cur.inputMode='none';cur.focus({preventScroll:true});try{cur.setSelectionRange(p,p)}catch(e){}}
+function changed(){cur.dispatchEvent(new Event('input',{bubbles:true}))}
+function put(t,off,wrap){if(!cur)return;const[s,e]=cp,v=cur.value,sel=v.slice(s,e);let ins=t,pos;
+  if(wrap&&sel){const i=t.indexOf('()');ins=t.slice(0,i+1)+sel+t.slice(i+1);pos=s+ins.length-(t.indexOf('()')!==t.lastIndexOf('()')?1:0)}else pos=s+ins.length+(off||0);
+  cur.value=v.slice(0,s)+ins+v.slice(e);place(pos);changed()}
+const ACT={'←':()=>place(Math.max(0,cp[0]-1)),'→':()=>place(Math.min(cur.value.length,cp[1]+1)),'⌫':()=>{let[s,e]=cp;const v=cur.value;if(s===e){if(!s)return;s--}cur.value=v.slice(0,s)+v.slice(e);place(s);changed()},'C':()=>{cur.value='';place(0);changed()}};
+let K=[];
+function keys(){const v=V();K=[[v,v],[v+'²',v+'^2'],['aᵇ','^()',-1],['a/b','()/()',-4,1],['√','sqrt()',-1,1],['(','('],[')',')'],['+','+',0,0,'o'],['−','-',0,0,'o'],['×','*',0,0,'o'],['÷','/',0,0,'o'],['.','.'],['|a|','abs()',-1,1],['eˣ','e^()',-1],['sen','sen()',-1,1],['cos','cos()',-1,1],['π','pi'],['∞','inf'],['←'],['→'],['⌫',0,0,0,'a'],['C',0,0,0,'a']];
+  const n1=K.length;K.push(...KX);const L2={...lab,[v+'²']:v+'<sup>2</sup>','aᵇ':'a<sup>b</sup>','eˣ':'e<sup>x</sup>'};
+  const kb=(k,i)=>`<button type="button" data-i="${i}"${k[4]?` class="${k[4]}"`:''} aria-label="${esc(k[0])}">${L2[k[0]]||esc(k[0])}</button>`;
+  $('fo-kp').innerHTML=K.slice(0,n1).map(kb).join('');$('fo-kp2').innerHTML=K.slice(n1).map((k,i)=>kb(k,i+n1)).join('')}
+for(const id of['fo-kp','fo-kp2']){$(id).addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=K[+b.dataset.i];if(ACT[k[0]])ACT[k[0]]();else put(k[1],k[2],k[3])})}
+$('fo-mf').addEventListener('click',()=>{const on=$('fo-kp2').classList.toggle('on');$('fo-mf').setAttribute('aria-expanded',on);$('fo-mf').textContent=on?'Menos funciones ▴':'Más funciones ▾'});
+
+const pp2=(x,v)=>prep(String(x).replace(new RegExp(`(?<![A-Za-z_])${v}\\s*\\(`,'g'),v+'*('));
+const bnd=s=>{const t=String(s).trim().replace(/∞/g,'inf');if(/^[+]?inf$/i.test(t))return Infinity;if(/^-\s*inf$/i.test(t))return-Infinity;const v=M.evaluate(prep(t));if(typeof v!=='number'||isNaN(v))throw new Error(`No entiendo el límite «${s}».`);return v};
+const bTex=x=>x===Infinity?'\\infty':x===-Infinity?'-\\infty':LP.nT(x);
+function readRows(){return rows[mode].map(r=>{const a=bnd(r.a),b=bnd(r.b);if(!(b>a))throw new Error(`En cada tramo el límite izquierdo debe ser menor que el derecho (revisa ${r.a} … ${r.b}).`);return{e:pp2(r.e,V()),a,b}}).sort((p,q)=>p.a-q.a)}
+function preview(){const el=$('fo-pv');try{const L=rows[mode].map(r=>({t:texN(M.parse(pp2(r.e,V()))),a:bTex(bnd(r.a)),b:bTex(bnd(r.b))}));const v=V();
+    kat(el,L.length===1?`f(${v}) = ${L[0].t},\\quad ${L[0].a}\\le ${v}\\le ${L[0].b}`:`f(${v}) = \\begin{cases}${L.map(x=>`${x.t} & ${x.a}\\le ${v}<${x.b}`).join('\\\\')}\\end{cases}`)}
+  catch(e){el.innerHTML='<span style="color:var(--mut);font-size:14px">Sigue escribiendo…</span>'}}
+
+/* ---------- serie ---------- */
+const NMAX=200;
+function doS(){const rr=readRows();if(rr.some(r=>!isFinite(r.a)||!isFinite(r.b)))throw new Error('En una serie de Fourier el intervalo debe ser finito.');
+  for(let i=1;i<rr.length;i++){if(Math.abs(rr[i].a-rr[i-1].b)>1e-9)throw new Error('Los tramos deben ir pegados, sin huecos ni encimarse (el final de uno es el inicio del siguiente).')}
+  const x0=rr[0].a,x1=rr[rr.length-1].b;if(half!=='F'&&Math.abs(x0)>1e-12)throw new Error('Para el desarrollo de medio rango la función se da en [0, L]: el primer tramo debe empezar en 0.');
+  const P=pieces(rr,'x');const L=half==='F'?(x1-x0)/2:x1,Per=2*L,w0=Math.PI/L,fac=half==='F'?1/L:2/L;
+  const KA=kappas(P);
+  // coeficientes numéricos
+  const coef=(n,kind)=>{let v=0;for(const p of P){if(p.es){const I=s=>intW(p.es,p.a,p.b,[0,s*n*w0]);const ip=I(1),im=I(-1);v+=kind==='a'?(ip[0]+im[0])/2:(ip[1]-im[1])/2}
+      else{const k=Math.max(6,Math.ceil(n*w0*(p.b-p.a)/Math.PI)*2);v+=glInt(x=>p.f(x)*(kind==='a'?Math.cos(n*w0*x):Math.sin(n*w0*x)),p.a,p.b,k)}}return fac*v};
+  const a=[],b=[];for(let n=0;n<=NMAX;n++){a.push(half==='S'?0:coef(n,'a'));b.push(half==='C'||n===0?0:coef(n,'b'))}
+  const sc=Math.max(1e-300,...a.map(Math.abs),...b.map(Math.abs));a.forEach((v,i)=>{if(Math.abs(v)<1e-12*sc)a[i]=0});b.forEach((v,i)=>{if(Math.abs(v)<1e-12*sc)b[i]=0});
+  // fórmulas
+  const exact=P.every(p=>p.es),forms={};
+  if(exact){for(const kind of['a','b']){if((kind==='a'&&half==='S')||(kind==='b'&&half==='C'))continue;const contrib=[];
+      for(const p of P)for(const s of[1,-1])contrib.push({p,W:kind==='a'?[fac/2,0]:cd([s*fac,0],[0,2]),k:[0,s*w0],th:s*w0});
+      try{const F=formula(contrib,true);let okF=true;const sing=[];for(const r of F.sing0){if(Math.abs(r[1])<1e-9&&r[0]>0.5&&Math.abs(r[0]-Math.round(r[0]))<1e-9)sing.push(Math.round(r[0]))}
+        for(let n=1;n<=30;n++){if(sing.includes(n))continue;const v=F.ev(n),ref=kind==='a'?a[n]:b[n];if(Math.abs(v[0]-ref)>1e-8*(1+sc)||Math.abs(v[1])>1e-8*(1+sc)){okF=false;break}}
+        if(okF){const t=texFormula(F,true,'n',KA);forms[kind]={t:t.t,paren:t.paren,zero:t.zero,sing:sing.filter(n=>n<=NMAX)}}}catch(e){}}}
+  const isOdd=half==='S'||a.every(v=>v===0),isEven=half==='C'||b.every(v=>v===0),oddH=a.every((v,i)=>i%2===1||v===0)&&b.every((v,i)=>i%2===1||v===0)&&!(isOdd&&isEven);
+  // función periódica (extensión)
+  const fb=x=>fAt(P,x);const fext=x=>{if(half==='F'){const t=x0+(((x-x0)%Per)+Per)%Per;return fb(t)}const t=(((x+L)%Per)+Per)%Per-L;if(t>=0)return fb(t);return half==='C'?fb(-t):-fb(-t)};
+  // saltos
+  const J=[],chk=(x,l,r)=>{if(isFinite(l)&&isFinite(r)&&Math.abs(l-r)>1e-7*(1+Math.abs(l)+Math.abs(r)))J.push({x,l,r})},eps=x=>1e-9*(1+Math.abs(x));
+  if(half==='F'){for(let i=1;i<P.length;i++)chk(P[i].a,P[i-1].f(P[i].a-eps(P[i].a)),P[i].f(P[i].a+eps(P[i].a)));chk(x1,P[P.length-1].f(x1-eps(x1)),P[0].f(x0+eps(x0)))}
+  else{for(let i=1;i<P.length;i++)chk(P[i].a,P[i-1].f(P[i].a-eps(P[i].a)),P[i].f(P[i].a+eps(P[i].a)));const f0=P[0].f(1e-12),fL=P[P.length-1].f(L-eps(L));if(half==='S'){chk(0,-f0,f0);chk(L,fL,-fL)}}
+  const Js=[...new Map(J.map(j=>[LP.sn(j.x).toPrecision(10),j])).values()];
+  // energía
+  let E=0;for(const p of P)E+=glInt(x=>p.f(x)**2,p.a,p.b,40);E*=fac;
+  R={mode:'S',a,b,L,w0,fext,P,forms,J:Js,E,KA,half,isOdd,isEven,oddH,x0,x1};
+  return R}
+function argT(L){return Math.abs(L-Math.PI)<1e-12?'nx':`\\frac{n\\pi x}{${nT(L)}}`.replace('\\frac{n\\pi x}{1}','n\\pi x')}
+function renderS(){const{a,b,L,forms,KA,half,J,E}=R,N=+$('fo-n').value;$('fo-nv').textContent=N;
+  const A0=a[0]/2,ag=argT(L),cosT=`\\cos ${ag.startsWith('\\frac')?'\\left('+ag+'\\right)':ag}`,sinT=`\\operatorname{sen} ${ag.startsWith('\\frac')?'\\left('+ag+'\\right)':ag}`;
+  const piece=(f,base)=>!f||f.zero?'':(f.paren?`\\left(${f.t}\\right)`:f.t)+base;
+  let ser;const hasA=half!=='S'&&!R.isOdd,hasB=half!=='C'&&!R.isEven;
+  if((!hasA||forms.a)&&(!hasB||forms.b)){const parts=[hasA?piece(forms.a,cosT):'',hasB?piece(forms.b,sinT):''].filter(Boolean);
+    const sg=[...new Set([...(forms.a?.sing||[]),...(forms.b?.sing||[])])].sort((p,q)=>p-q),spc=[];
+    for(const n of sg){const c=n===1?'':n,ar=Math.abs(L-Math.PI)<1e-12?`${c}x`:`${c}\\pi x/${nT(L)}`.replace('1\\pi','\\pi');if(a[n])spc.push(term(1,`${valTex(a[n],KA)}\\cos ${ar}`).replace(/^1/,''));if(b[n])spc.push(`${valTex(b[n],KA)}\\operatorname{sen} ${ar}`)}
+    const from=sg.length===1&&sg[0]===1?'n=2':sg.length?`n\\ne ${sg.join(',')}`:'n=1',S0=`\\sum_{${from}}${sg.length&&from!=='n=2'?'':'^{\\infty}'}`;
+    let sum='';if(parts.length){if(parts.length===1&&parts[0].startsWith('-'))sum='-'+S0+parts[0].slice(1);else sum=S0+(parts.length>1?`\\left[${sgnJoin(parts)}\\right]`:parts[0])}
+    ser=sgnJoin([A0?valTex(A0,KA):'',...spc,sum])}
+  else{const dec=(c,m)=>(c<0?'-':'')+String(+Math.abs(c).toPrecision(4))+m,ax=n=>(Math.abs(n*R.w0-1)<1e-12?'':nT(n*R.w0))+'x';const P=[A0?dec(A0,''):''];for(let n=1;n<=4;n++){if(a[n])P.push(dec(a[n],`\\cos ${ax(n)}`));if(b[n])P.push(dec(b[n],`\\operatorname{sen} ${ax(n)}`))}ser=sgnJoin(P)+'+\\cdots'}
+  const sing=[...new Set([...(forms.a?.sing||[]),...(forms.b?.sing||[])])];
+  const coefCard=`<div class="kt">${Ktx(`a_0=${valTex(a[0],KA)}`)}</div>`+(half!=='S'?`<div class="kt">${Ktx(`a_n=${forms.a?forms.a.t:'\\text{(ver tabla)}'}`)}</div>`:'')+(half!=='C'?`<div class="kt">${Ktx(`b_n=${forms.b?forms.b.t:'\\text{(ver tabla)}'}`)}</div>`:'')+
+    (sing.length?`<p>${esc('La fórmula no vale para ')}${sing.map(n=>`n = ${n}`).join(', ')}${esc(': ahí ')}${Ktx(sing.map(n=>(half!=='S'?`a_{${n}}=${valTex(a[n],KA)}`:'')+(half!=='S'&&half!=='C'?',\\ ':'')+(half!=='C'?`b_{${n}}=${valTex(b[n],KA)}`:'')).join(';\\ '))}.</p>`:'')+
+    (!forms.a&&half!=='S'||!forms.b&&half!=='C'?'<p>No encontré una fórmula general cerrada; los coeficientes de la tabla son exactos numéricamente.</p>':'');
+  let sym=half==='C'?'Desarrollo en cosenos: se extiende f de forma par a [−L, L], así que solo hay cosenos.':half==='S'?'Desarrollo en senos: se extiende f de forma impar a [−L, L], así que solo hay senos.':R.isEven&&R.isOdd?'f es cero.':R.isEven?'f es par: todos los bₙ son 0 y solo quedan cosenos.':R.isOdd?'f es impar: a₀ y todos los aₙ son 0, solo quedan senos.':'f no es par ni impar: aparecen senos y cosenos.';
+  if(R.oddH)sym+=' Además solo aparecen armónicos impares (n = 1, 3, 5, …).';
+  let en=a[0]*a[0]/2;for(let n=1;n<=N;n++)en+=a[n]*a[n]+b[n]*b[n];const pct=E>0?Math.min(100,en/E*100):100;
+  const jt=J.length?`<p>${esc('En los saltos la serie converge al promedio de los límites laterales:')}</p><div class="kt" style="font-size:15px">${Ktx(J.slice(0,4).map(j=>`x=${LP.nT(j.x)}:\\ \\tfrac{${valTex(j.l,KA)}+${valTex(j.r,KA)}}{2}=${valTex((j.l+j.r)/2,KA)}`.replace(/\+-/g,'-')).join(',\\quad '))}</div><p>${esc('Cerca de cada salto las sumas parciales se pasan cerca de un 9 % del salto (fenómeno de Gibbs), sin importar cuántos términos uses.')}</p>`:'<p>La extensión periódica es continua: la serie converge a f en todos los puntos.</p>';
+  $('fo-side').innerHTML=card('y','Serie de Fourier',`<div class="kt" style="font-size:17px">${Ktx(`f(x)\\sim ${ser}`)}</div><p class="vt" style="color:var(--ink)">${esc(`Periodo ${fmt(2*L)} (L = ${fmt(L)}).`)} ${esc(sym)}</p>`)+
+    card('','Coeficientes',coefCard)+card('','Convergencia',jt)+
+    card('','Parseval',`<div class="kt" style="font-size:15px">${Ktx(`\\frac{${half==='F'?1:2}}{L}\\int f^{2}\\,dx=\\frac{a_0^{2}}{2}+\\sum_{n\\ge1}\\left(a_n^{2}+b_n^{2}\\right)`)}</div><p>${esc(`Con ${N} términos ya tienes el ${pct.toFixed(pct>99.9?3:1)} % de la energía de f.`)}</p>`);
+  const rowsT=[];for(let n=0;n<=Math.max(10,Math.min(N,30));n++)rowsT.push(`<tr${n<=N?' class="k"':''}><td>${n}</td><td>${half==='S'&&n>0?'—':Ktx(valTex(a[n],KA))}</td><td>${n===0||half==='C'?'—':Ktx(valTex(b[n],KA))}</td><td>${esc(fmt(Math.hypot(n?a[n]:a[0]/2,b[n])))}</td></tr>`);
+  const st=[['Periodo y frecuencia',`L=${nT(L)},\\qquad \\text{periodo }=2L=${nT(2*L)}`,''],
+    ['Fórmulas de los coeficientes',half==='F'?`a_n=\\frac{1}{L}\\int_{${nT(R.x0)}}^{${nT(R.x1)}}f(x)\\cos\\frac{n\\pi x}{L}\\,dx,\\quad b_n=\\frac{1}{L}\\int_{${nT(R.x0)}}^{${nT(R.x1)}}f(x)\\operatorname{sen}\\frac{n\\pi x}{L}\\,dx`:half==='C'?`a_n=\\frac{2}{L}\\int_{0}^{L}f(x)\\cos\\frac{n\\pi x}{L}\\,dx`:`b_n=\\frac{2}{L}\\int_{0}^{L}f(x)\\operatorname{sen}\\frac{n\\pi x}{L}\\,dx`,
+      `<p>${esc(R.P.length>1?'La integral se parte en un pedazo por cada tramo (y en los puntos donde cambia el signo de un valor absoluto).':'Las integrales de polinomios por senos o cosenos salen por partes; las de exponenciales, con la fórmula de eᵃˣ·cos bx.')}</p>`],
+    ['Resultado',`a_0=${valTex(a[0],KA)}${half!=='S'?`,\\qquad a_n=${forms.a?forms.a.t:'\\cdots'}`:''}${half!=='C'?`,\\qquad b_n=${forms.b?forms.b.t:'\\cdots'}`:''}`,'']];
+  $('fo-data').innerHTML=`<h2>Paso a paso</h2>${steps(st)}<div class="tb"><h2>Coeficientes</h2><div class="scroll"><table><thead><tr><th>n</th><th>aₙ</th><th>bₙ</th><th>Amplitud</th></tr></thead><tbody>${rowsT.join('')}</tbody></table></div><p class="cc">${esc(`Las filas en verde son las que usa la suma parcial con N = ${N}.`)}</p></div>`;
+  $('fo-sl').innerHTML=`<span>${esc(`S${N}(x) con ${N} armónicos`)}</span>`}
+
+/* ---------- transformada ---------- */
+function doT(){const rr=readRows();for(let i=1;i<rr.length;i++)if(rr[i].a<rr[i-1].b-1e-9)throw new Error('Los tramos no deben encimarse.');
+  const P=pieces(rr,'t'),KA=kappas(P);
+  for(const p of P){if(!p.es){const big=[p.a,p.b].some(x=>!isFinite(x));if(big){const t=isFinite(p.b)?p.b-40:p.a+40;const v=Math.abs(p.f(t)),v2=Math.abs(p.f(isFinite(p.b)?p.b-80:p.a+80));if(!(v2<1e-6||v2<v*1e-3))throw new Error('f(t) no decae en el infinito: la integral de Fourier no converge (la transformada clásica no existe).')}}}
+  let Fs,form=null,gauss=null,exact=P.every(p=>p.es);
+  const num=w=>{let re=0,im=0;for(const p of P){const g=k=>t=>p.f(t)*(k?-Math.sin(w*t):Math.cos(w*t));
+      if(isFinite(p.a)&&isFinite(p.b)){const k=Math.max(8,Math.ceil(Math.abs(w)*(p.b-p.a)/Math.PI)*2);re+=glInt(g(0),p.a,p.b,k);im+=glInt(g(1),p.a,p.b,k)}
+      else{const a=p.a,b=p.b,f=p.f,fm=t=>f(-t);
+        if(isFinite(a)){re+=oscInt(f,a,w,'c');im-=oscInt(f,a,w,'s')}else if(isFinite(b)){re+=oscInt(fm,-b,w,'c');im+=oscInt(fm,-b,w,'s')}
+        else{re+=oscInt(f,0,w,'c')+oscInt(fm,0,w,'c');im+=-oscInt(f,0,w,'s')+oscInt(fm,0,w,'s')}}}return[re,im]};
+  if(exact){try{Fs=w=>{let v=[0,0];for(const p of P)v=ca(v,intW(p.es,p.a,p.b,[0,-w]));return v};Fs(0.37);
+      const contrib=P.map(p=>({p,W:[1,0],k:[0,-1],th:-1}));const F=formula(contrib,false);let ok=true;for(const w of[0.7,1.9,3.3]){const u=F.ev(w),v=Fs(w);if(cab(cs(u,v))>1e-8*(1+cab(v)))ok=false}if(ok)form=texFormula(F,false,'\\omega',KA).t}
+    catch(e){if(e.message==='DIV')throw new Error('Alguna parte de f(t) no decae en el infinito (por ejemplo cos t o una constante en [0, ∞)): la transformada clásica no existe.');Fs=null}}
+  let verN=null;if(!Fs||!form){const cache=new Map();Fs=w=>{const k=w.toFixed(4);if(!cache.has(k))cache.set(k,num(w));return cache.get(k)};
+    const F0=Fs(0)[0],F1=Fs(1)[0];if(F0>0&&F1>0&&F1<F0&&cab(Fs(1))-Math.abs(F1)<1e-9){const aa=-1/(4*Math.log(F1/F0));if(aa>0&&[2,3].every(w=>Math.abs(Fs(w)[0]-F0*Math.exp(-w*w/(4*aa)))<1e-7*F0)){const Cc=F0/Math.sqrt(Math.PI/aa);gauss=`${Math.abs(Cc-1)<1e-9?'':valTex(Cc,KA)}\\sqrt{${Math.abs(aa-1)<1e-9?'\\pi':`\\frac{\\pi}{${nT(aa)}}`}}\\,e^{-\\frac{\\omega^{2}}{${nT(4*aa)}}}`.replace('{4}}','{4}}')}}}
+  if(!form&&!gauss){const F0=Fs(0)[0],F1=Fs(1)[0];if(F0>0&&F1>0&&F1<F0&&Math.abs(Fs(1)[1])<1e-9*F0){const aa=-Math.log(F1/F0);if([2,3].every(w=>Math.abs(Fs(w)[0]-F0*Math.exp(-aa*w))<1e-6*F0)&&Math.abs(Fs(-2)[0]-F0*Math.exp(-2*aa))<1e-6*F0)gauss=`${valTex(F0,KA)}\\,e^{-${Math.abs(aa-1)<1e-9?'':nT(aa)}|\\omega|}`.replace(/^1\\,/,'')}}
+  else{const u=num(1.3),v=Fs(1.3);verN=cab(cs(u,v))<1e-6*(1+cab(v))}
+  // simetrías y energía
+  const f=t=>fAt(P,t);let ev=true,od=true;for(const t of[0.3,0.77,1.4,2.2]){const p=f(t),q=f(-t);if(!(Math.abs(p-q)<1e-9*(1+Math.abs(p))))ev=false;if(!(Math.abs(p+q)<1e-9*(1+Math.abs(p))))od=false}
+  if(!form){const F0=Fs;let Wn=4;{const m0=cab(F0(0))||1;for(const w of[4,6,8,12,16,24,32]){Wn=w;if(cab(F0(w))<0.02*m0&&cab(F0(w*0.75))<0.04*m0)break}}
+    const N=200,tab=[];for(let i=0;i<=N;i++)tab.push(F0(Wn*i/N));const Fi=w=>{const aw=Math.abs(w);if(aw>Wn)return F0(w);const x=aw/Wn*N,i=Math.min(N-1,Math.floor(x)),t=x-i,cr=c=>{const p0=i>0?tab[i-1][c]:tab[1][c]*(c?-1:1),p1=tab[i][c],p2=tab[i+1][c],p3=i+2<=N?tab[i+2][c]:2*p2-p1;return p1+0.5*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0)))},v=[cr(0),cr(1)];return w<0?[v[0],-v[1]]:v};Fs=Fi;Fs.W=Wn}
+  let Ef=0;for(const p of P)Ef+=isFinite(p.a)&&isFinite(p.b)?glInt(t=>p.f(t)**2,p.a,p.b,40):(isFinite(p.a)?deQuad(t=>p.f(t)**2,p.a,Infinity):isFinite(p.b)?deQuad(t=>p.f(t)**2,-Infinity,p.b):deQuad(t=>p.f(t)**2,0,Infinity)+deQuad(t=>p.f(t)**2,-Infinity,0));
+  let W=Fs.W||4;if(!Fs.W){const m0=cab(Fs(0))||Math.max(...[0.5,1,2].map(w=>cab(Fs(w))));for(const w of[4,6,8,12,16,24,32,48]){W=w;if(cab(Fs(w))<0.02*m0&&cab(Fs(w*0.75))<0.04*m0)break}}
+  let EF=0;{const WW=form?4*W:W,N=800;for(let i=0;i<N;i++){const w=-WW+2*WW*(i+0.5)/N;EF+=cab(Fs(w))**2}EF*=2*WW/N/(2*Math.PI);let Cm=0,nc=0;for(let i=0;i<200;i++){const w=WW*(0.5+0.5*(i+0.5)/200),v=cab(Fs(w))**2*w*w,v2=cab(Fs(-w))**2*w*w;Cm+=v+v2;nc+=2}EF+=2*(Cm/nc)/WW/(2*Math.PI)}
+  const Tr=(()=>{let lo=Infinity,hi=-Infinity;for(const p of P){lo=Math.min(lo,isFinite(p.a)?p.a:-6);hi=Math.max(hi,isFinite(p.b)?p.b:6)}const w=hi-lo;return[lo-0.25*w,hi+0.25*w]})();
+  R={mode:'T',P,f,Fs,form,gauss,ev,od,Ef,EF,W,Tr,KA,verN,exact};return R}
+function renderT(){const{form,gauss,ev,od,Ef,EF,P,KA}=R;
+  const res=form||gauss;const ft=P.length===1?`\\int_{${bTex(P[0].a)}}^{${bTex(P[0].b)}}`:'\\int_{-\\infty}^{\\infty}';
+  const sym=ev&&od?'':ev?'f es par: F(ω) es real y par (la parte imaginaria es 0).':od?'f es impar: F(ω) es imaginaria pura e impar.':'f no es par ni impar: F(ω) tiene parte real e imaginaria.';
+  const okP=Math.abs(Ef-EF)<=2e-3*(1+Ef);
+  $('fo-side').innerHTML=card('y','Transformada de Fourier',res?`<div class="kt" style="font-size:18px">${Ktx(`F(\\omega)=${res}`)}</div>`:`<p>No encontré una fórmula cerrada; F(ω) se calculó numéricamente (ve la gráfica y la tabla).</p>`)+
+    card('','Simetría',`<p>${esc(sym)}</p><div class="kt" style="font-size:15px">${Ktx(`F(0)=\\int f(t)\\,dt=${valTex(R.Fs(0)[0],KA)}`)}</div>`)+
+    card('','Comprobación (Parseval)',`<div class="kt" style="font-size:15px">${Ktx('\\int|f(t)|^{2}dt=\\frac{1}{2\\pi}\\int|F(\\omega)|^{2}d\\omega')}</div><p class="vt ${okP?'ok':''}">${okP?'✓ ':''}${esc(`Energía en el tiempo ${fmt(Ef)}, en frecuencia ${fmt(EF)}.`)}</p>`);
+  const tv=[0,0.5,1,2,3,5].map(w=>{const v=R.Fs(w);return`<tr><td>${w}</td><td>${esc(fmt(v[0]))}</td><td>${esc(fmt(v[1]))}</td><td>${esc(fmt(cab(v)))}</td></tr>`}).join('');
+  const st=[['Definición','F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)\\,e^{-i\\omega t}\\,dt',`<p>${esc('Usamos esta convención (sin 1/2π adelante); la inversa es f(t) = (1/2π)∫F(ω)e^(iωt)dω.')}</p>`],
+    ['Integramos en cada tramo',P.map(p=>`\\int_{${bTex(p.a)}}^{${bTex(p.b)}}${texN(M.parse(p.node.toString()))}\\,e^{-i\\omega t}\\,dt`).filter((x,i,A)=>A.indexOf(x)===i).join('+'),`<p>${esc('Fuera de los tramos f vale 0. Las integrales de tⁿ·e^(at)·e^(−iωt) salen por partes; en ±∞ los términos se anulan porque la exponencial decae.')}</p>`],
+    ['Resultado',res?`F(\\omega)=${res}`:'',res?'':'<p>Sin fórmula cerrada (no es combinación de polinomios, exponenciales, senos y cosenos por tramos).</p>']];
+  $('fo-data').innerHTML=`<h2>Paso a paso</h2>${steps(st)}<div class="tb"><h2>Valores</h2><div class="scroll"><table><thead><tr><th>ω</th><th>Re F</th><th>Im F</th><th>|F|</th></tr></thead><tbody>${tv}</tbody></table></div></div>`;
+  $('fo-sl').innerHTML=''}
+
+/* ---------- utilidades de interfaz ---------- */
+const card=(cls,title,body)=>`<div class="it${cls?' '+cls:''}"><b>${title}</b>${body}</div>`;
+const steps=L=>`<ol class="lpst">${L.map(([t,b,p])=>`<li><div><b>${t}</b>${b?`<div class="kt">${Ktx(b)}</div>`:''}${p||''}</div></li>`).join('')}</ol>`;
+const EXS=[['F',[['x','-pi','pi']],'Diente de sierra'],['F',[['x^2','-pi','pi']],'x²'],['F',[['abs(x)','-pi','pi']],'|x| (triangular)'],['F',[['-1','-pi','0'],['1','0','pi']],'Onda cuadrada'],['F',[['0','-pi','0'],['x','0','pi']],'0 y x'],
+  ['F',[['e^x','-pi','pi']],'eˣ'],['F',[['abs(sen(x))','-pi','pi']],'|sen x|'],['F',[['0','-pi','0'],['sen(x)','0','pi']],'Media onda'],['F',[['x','-1','1']],'x en [−1, 1]'],['F',[['1','0','1'],['0','1','2']],'Pulso, periodo 2'],
+  ['C',[['x','0','pi']],'x en cosenos'],['S',[['x*(pi-x)','0','pi']],'x(π − x) en senos'],['S',[['1','0','pi']],'1 en senos']];
+const EXT=[[[['e^(-abs(t))','-inf','inf']],'e^(−|t|)'],[[['e^(-t)','0','inf']],'e^(−t)u(t)'],[[['1','-1','1']],'Pulso'],[[['1-abs(t)','-1','1']],'Triángulo'],[[['t*e^(-t)','0','inf']],'t e^(−t)u(t)'],
+  [[['e^(-t^2)','-inf','inf']],'Gaussiana'],[[['e^(-abs(t))*cos(3t)','-inf','inf']],'e^(−|t|)cos 3t'],[[['cos(t)','-pi/2','pi/2']],'cos t en [−π/2, π/2]'],[[['1','0','1']],'Pulso en [0, 1]'],[[['-1','-1','0'],['1','0','1']],'Pulso impar']];
+function setMode(m){mode=m;$('fo-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('fo-half').hidden=m!=='S';$('fo-nct').hidden=m!=='S';
+  keys();renderRows();const ex=m==='S'?EXS.map(e=>e[2]):EXT.map(e=>e[1]);$('fo-ex').innerHTML=ex.map((e,i)=>`<button type="button" data-i="${i}">${esc(e)}</button>`).join('');
+  $('fo-help').textContent=m==='S'?'Escribe f(x) en un periodo; usa «Agregar tramo» para funciones por partes. En medio rango, da f en [0, L].':'Escribe f(t) (fuera de los tramos vale 0). Usa inf para ∞. Debe decaer para que la integral converja.';
+  const tb=$('fo-tab').querySelectorAll('button');tb[0].textContent=m==='S'?'f y Sₙ':'f(t)';tb[1].textContent=m==='S'?'Espectro':'F(ω)'}
+function setHalf(h){half=h;$('fo-half').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.h===h))}
+$('fo-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;setMode(b.dataset.m);home=null;preview();run(true)});
+$('fo-half').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.h===half)return;setHalf(b.dataset.h);
+  try{const L=rows.S;if(b.dataset.h!=='F'&&bnd(L[0].a)<0){rows.S=[{e:L[L.length-1].e,a:'0',b:L[L.length-1].b}];renderRows();preview()}}catch(e){}home=null;run(true)});
+$('fo-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  if(mode==='S'){const x=EXS[i];setHalf(x[0]);rows.S=x[1].map(([e,a,b])=>({e,a,b}))}else rows.T=EXT[i][0].map(([e,a,b])=>({e,a,b}));renderRows();home=null;preview();run(true)});
+$('fo-tab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===view)return;view=b.dataset.v;$('fo-tab').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fit()});
+$('fo-n').addEventListener('input',()=>{if(R.mode==='S'){renderS();if(view==='f')draw();else fit()}});
+
+/* ---------- referencia ---------- */
+const TBS=[['Serie completa','f(x)\\sim\\frac{a_0}{2}+\\sum_{n=1}^{\\infty}\\left(a_n\\cos\\frac{n\\pi x}{L}+b_n\\operatorname{sen}\\frac{n\\pi x}{L}\\right)'],['Coeficientes','a_n=\\frac{1}{L}\\int_{-L}^{L}f\\cos\\frac{n\\pi x}{L}dx,\\quad b_n=\\frac{1}{L}\\int_{-L}^{L}f\\operatorname{sen}\\frac{n\\pi x}{L}dx'],
+  ['Medio rango','a_n=\\frac{2}{L}\\int_{0}^{L}f\\cos\\frac{n\\pi x}{L}dx\\ \\text{(par)},\\quad b_n=\\frac{2}{L}\\int_{0}^{L}f\\operatorname{sen}\\frac{n\\pi x}{L}dx\\ \\text{(impar)}'],['Forma compleja','f(x)\\sim\\sum_{n=-\\infty}^{\\infty}c_n e^{in\\pi x/L},\\quad c_n=\\frac{a_n-ib_n}{2}'],
+  ['Parseval','\\frac{1}{L}\\int_{-L}^{L}f^{2}dx=\\frac{a_0^{2}}{2}+\\sum\\left(a_n^{2}+b_n^{2}\\right)'],['Dirichlet','\\text{En un salto la serie converge a }\\tfrac{f(x^-)+f(x^+)}{2}']];
+const TBT=[['e^{-a|t|}','\\frac{2a}{a^{2}+\\omega^{2}}',0],['e^{-at}u(t)','\\frac{1}{a+i\\omega}',1],['\\text{pulso } |t|<a','\\frac{2\\operatorname{sen} a\\omega}{\\omega}',2],['\\text{triángulo } 1-|t|','\\frac{2-2\\cos\\omega}{\\omega^{2}}',3],['te^{-at}u(t)','\\frac{1}{(a+i\\omega)^{2}}',4],['e^{-at^{2}}','\\sqrt{\\frac{\\pi}{a}}\\,e^{-\\omega^{2}/4a}',5]];
+const PRT=[['Linealidad','\\mathcal{F}\\{af+bg\\}=aF+bG'],['Desplazamiento en t','\\mathcal{F}\\{f(t-t_0)\\}=e^{-i\\omega t_0}F(\\omega)'],['Modulación','\\mathcal{F}\\{e^{i\\omega_0t}f\\}=F(\\omega-\\omega_0)'],['Escala','\\mathcal{F}\\{f(at)\\}=\\frac{1}{|a|}F\\!\\left(\\frac{\\omega}{a}\\right)'],['Derivada','\\mathcal{F}\\{f\'\\}=i\\omega F(\\omega)'],['Convolución','\\mathcal{F}\\{f*g\\}=F\\,G'],['Dualidad','\\mathcal{F}\\{F(t)\\}=2\\pi f(-\\omega)'],['Parseval','\\int|f|^{2}dt=\\frac{1}{2\\pi}\\int|F|^{2}d\\omega']];
+let refDone=false;function buildRef(){if(refDone||!window.katex)return;refDone=true;
+  $('fo-ref').innerHTML=`<div class="tb"><h2>Series de Fourier: fórmulas</h2><div class="lppr">${TBS.map(([n,t])=>`<div><b>${esc(n)}</b>${Ktx(t)}</div>`).join('')}</div></div>
+   <div class="tb"><h2>Pares de transformadas</h2><div class="scroll"><table class="lptb"><thead><tr><th>f(t)</th><th>F(ω)</th><th>Probar</th></tr></thead><tbody>${TBT.map(r=>`<tr><td>${Ktx(r[0])}</td><td>${Ktx(r[1])}</td><td><button type="button" data-x="${r[2]}">${esc(EXT[r[2]][1])}</button></td></tr>`).join('')}</tbody></table></div></div>
+   <div class="tb"><h2>Propiedades de la transformada</h2><div class="lppr">${PRT.map(([n,t])=>`<div><b>${esc(n)}</b>${Ktx(t)}</div>`).join('')}</div></div>`}
+$('fo-ref').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;if(mode!=='T')setMode('T');rows.T=EXT[+b.dataset.x][0].map(([e,a,b])=>({e,a,b}));renderRows();home=null;preview();run(true);$('v-fou').scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ---------- gráfica ---------- */
+function colors(){const p=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};return{ink:p('--ink'),mut:p('--mut'),line:p('--line'),g:p('--g'),b:p('--b'),bg:p('--bg')}}
+const SN=x=>{const N=+$('fo-n').value,{a,b,w0}=R;let s=a[0]/2;for(let n=1;n<=N;n++)s+=a[n]*Math.cos(n*w0*x)+b[n]*Math.sin(n*w0*x);return s};
+function draw(){if(!R.mode)return;const w=cv.parentElement.clientWidth;if(w<80)return;
+  const H=Math.round(Math.min(Math.max(w*0.62,300),560)),dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=H*dpr;cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const{xa,xb,ya,yb}=st,Cc=colors(),L=48,Rr=12,T=12,B=30,W=w-L-Rr,Hh=H-T-B,sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;geo={L,T,W,Hh};
+  ctx.clearRect(0,0,w,H);ctx.font='11px Inter,sans-serif';const tx=step((xb-xa)/(w<520?5:9)),ty=step((yb-ya)/(H<420?6:8));
+  ctx.lineWidth=1;ctx.strokeStyle=Cc.line;ctx.fillStyle=Cc.mut;ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=Math.ceil(xa/tx)*tx;x<=xb+1e-9;x+=tx){const X=Math.round(sx(x))+.5;ctx.beginPath();ctx.moveTo(X,T);ctx.lineTo(X,T+Hh);ctx.stroke();ctx.fillText(fmt(+x.toPrecision(10)),X,T+Hh+8)}
+  ctx.textAlign='right';ctx.textBaseline='middle';for(let y=Math.ceil(ya/ty)*ty;y<=yb+1e-9;y+=ty){const Y=Math.round(sy(y))+.5;ctx.beginPath();ctx.moveTo(L,Y);ctx.lineTo(L+W,Y);ctx.stroke();ctx.fillText(fmt(+y.toPrecision(10)),L-8,Y)}
+  ctx.strokeStyle=Cc.mut;ctx.lineWidth=1.2;if(ya<0&&yb>0){ctx.beginPath();ctx.moveTo(L,sy(0));ctx.lineTo(L+W,sy(0));ctx.stroke()}if(xa<0&&xb>0){ctx.beginPath();ctx.moveTo(sx(0),T);ctx.lineTo(sx(0),T+Hh);ctx.stroke()}
+  ctx.save();ctx.beginPath();ctx.rect(L,T,W,Hh);ctx.clip();ctx.lineCap='round';ctx.lineJoin='round';
+  const curve=(g,col,lw,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();let on=false,pY=0;const N=Math.max(400,Math.round(W*3));
+    for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,y=g(x);if(!isFinite(y)){on=false;continue}const Y=sy(y);if(Math.abs(Y)>1e5){on=false;continue}if(on&&Math.abs(Y-pY)>Hh*0.25)on=false;on?ctx.lineTo(sx(x),Y):ctx.moveTo(sx(x),Y);on=true;pY=Y}ctx.stroke();ctx.setLineDash([])};
+  if(R.mode==='S'){if(view==='f'){if(R.half!=='F'){ctx.fillStyle='rgba(0,168,98,.06)';ctx.fillRect(sx(0),T,sx(R.L)-sx(0),Hh)}curve(R.fext,Cc.g,3);curve(SN,Cc.b,2)}
+    else{const N=Math.min(+$('fo-n').value,60);const bw=Math.max(2,Math.min(16,W/(xb-xa)*0.55));ctx.fillStyle=Cc.b;for(let n=0;n<=N;n++){const A=n?Math.hypot(R.a[n],R.b[n]):Math.abs(R.a[0]/2);const y0=sy(0),y1=sy(A);ctx.fillRect(sx(n)-bw/2,Math.min(y0,y1),bw,Math.abs(y1-y0))}}}
+  else{if(view==='f')curve(R.f,Cc.g,3);else{curve(w=>R.Fs(w)[0],Cc.b,2.2);curve(w=>R.Fs(w)[1],'#e8590c',1.8,[6,5]);curve(w=>cab(R.Fs(w)),Cc.g,2.6)}}
+  ctx.restore()}
+function fit(){if(!R.mode)return;let xa,xb,ys=[0];
+  if(R.mode==='S'){if(view==='f'){const P2=2*R.L;if(R.half==='F'){xa=R.x0-P2*0.5;xb=R.x1+P2*0.5}else{xa=-2*R.L;xb=2*R.L}for(let i=0;i<=600;i++){const x=xa+(xb-xa)*i/600,y=R.fext(x);if(isFinite(y))ys.push(y)}}
+    else{const N=Math.min(+$('fo-n').value,60);xa=-1;xb=N+1;for(let n=0;n<=N;n++)ys.push(n?Math.hypot(R.a[n],R.b[n]):Math.abs(R.a[0]/2))}}
+  else if(view==='f'){[xa,xb]=R.Tr;for(let i=0;i<=600;i++){const y=R.f(xa+(xb-xa)*i/600);if(isFinite(y))ys.push(y)}}
+  else{xa=-R.W;xb=R.W;for(let i=0;i<=300;i++){const v=R.Fs(xa+(xb-xa)*i/300);ys.push(v[0],v[1],cab(v))}}
+  ys.sort((p,q)=>p-q);const q=p=>ys[Math.round(p*(ys.length-1))];let lo=Math.min(0,q(0)),hi=Math.max(0,q(1));if(hi-lo<1e-6){lo-=1;hi+=1}const pd=(hi-lo)*0.14;home=[xa,xb];setWin(xa,xb,lo-pd,hi+pd);
+  $('fo-lg').innerHTML=R.mode==='S'?(view==='f'?`<span><i style="background:var(--g)"></i>${R.half==='F'?'f (extensión periódica)':R.half==='C'?'Extensión par de f':'Extensión impar de f'}</span><span><i style="background:var(--b)"></i>Suma parcial S<sub>N</sub></span>`:'<span><i style="background:var(--b)"></i>Amplitud √(aₙ² + bₙ²) de cada armónico</span>'):
+    view==='f'?'<span><i style="background:var(--g)"></i>f(t)</span>':'<span><i style="background:var(--g)"></i>|F(ω)|</span><span><i style="background:var(--b)"></i>Re F(ω)</span><span><i style="background:#e8590c"></i>Im F(ω)</span>'}
+function setWin(xa,xb,ya,yb){if(!(xb-xa>1e-9&&yb-ya>1e-9)||![xa,xb,ya,yb].every(isFinite))return;Object.assign(st,{xa,xb,ya,yb});draw()}
+function zoomAt(px,py,k){const{L,T,W,Hh}=geo,fx=Math.min(1,Math.max(0,(px-L)/W)),fy=Math.min(1,Math.max(0,(py-T)/Hh));const wx=st.xa+fx*(st.xb-st.xa),wy=st.yb-fy*(st.yb-st.ya),rx=(st.xb-st.xa)*k,ry=(st.yb-st.ya)*k;if(rx<1e-6||rx>1e7||ry<1e-9||ry>1e9)return;setWin(wx-fx*rx,wx+(1-fx)*rx,wy-(1-fy)*ry,wy+fy*ry)}
+function pan(dx,dy){const kx=(st.xb-st.xa)/geo.W,ky=(st.yb-st.ya)/geo.Hh;setWin(st.xa-dx*kx,st.xb-dx*kx,st.ya+dy*ky,st.yb+dy*ky)}
+const cv=$('fo-cv'),ctx=cv.getContext('2d');const ctr=k=>{if(geo)zoomAt(geo.L+geo.W/2,geo.T+geo.Hh/2,k)};
+$('fo-zi').addEventListener('click',()=>ctr(0.7));$('fo-zo').addEventListener('click',()=>ctr(1/0.7));$('fo-zh').addEventListener('click',fit);
+cv.addEventListener('wheel',e=>{if(!geo)return;e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?0.05:0.0018)))))},{passive:false});
+const pp=new Map();let mv=0;const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{if(!pp.size)mv=0;pp.set(e.pointerId,loc(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{const b=loc(e);
+  if(geo&&!pp.size&&R.mode&&b.x>=geo.L&&b.x<=geo.L+geo.W){const x=st.xa+(b.x-geo.L)/geo.W*(st.xb-st.xa),X=fmt(+x.toPrecision(4));
+    $('fo-rd').textContent=R.mode==='S'?(view==='f'?`x = ${X}, f = ${fmt(+R.fext(x).toPrecision(5))}, S = ${fmt(+SN(x).toPrecision(5))}`:(()=>{const n=Math.round(x);return n>=0&&n<=NMAX?`n = ${n}: aₙ = ${fmt(R.a[n])}, bₙ = ${fmt(R.b[n])}`:''})()):
+      view==='f'?`t = ${X}, f(t) = ${fmt(+R.f(x).toPrecision(5))}`:(()=>{const v=R.Fs(x);return`ω = ${X}, F = ${fmt(+v[0].toPrecision(5))} ${v[1]<0?'−':'+'} ${fmt(Math.abs(+v[1].toPrecision(5)))}i, |F| = ${fmt(+cab(v).toPrecision(5))}`})()}
+  if(!pp.has(e.pointerId)||!geo)return;const a=pp.get(e.pointerId);
+  if(pp.size===1){mv+=Math.hypot(b.x-a.x,b.y-a.y);if(mv>6){cv.classList.add('dg');pan(b.x-a.x,b.y-a.y)}pp.set(e.pointerId,b)}
+  else if(pp.size===2){const o=[...pp.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(a.x-o.x,a.y-o.y),d1=Math.hypot(b.x-o.x,b.y-o.y);const m0={x:(a.x+o.x)/2,y:(a.y+o.y)/2},m1={x:(b.x+o.x)/2,y:(b.y+o.y)/2};pp.set(e.pointerId,b);if(d1>10&&d0>10)zoomAt(m1.x,m1.y,d0/d1);pan(m1.x-m0.x,m1.y-m0.y)}});
+const up=e=>{pp.delete(e.pointerId);if(!pp.size)cv.classList.remove('dg')};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('dblclick',e=>{e.preventDefault();const p=loc(e);zoomAt(p.x,p.y,0.5)});
+
+/* ---------- ejecutar ---------- */
+$('fo-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run(true)});
+function run(refit){preview();buildRef();const er=$('fo-err');er.style.display='none';
+  try{if(mode==='S'){doS();renderS()}else{doT();renderT()}}catch(e){const m=String(e&&e.message||e);er.textContent=/Unexpected|Parenthesis|Value expected|Undefined function|Too few|Too many|Wrong number|Char/.test(m)?'No pude leer la expresión: '+m.replace('Undefined function','función desconocida'):m;er.style.display='block';return}
+  if(refit||!home)fit();else draw();try{localStorage.setItem('fou-v1',JSON.stringify({m:mode,h:half,r:rows}))}catch(e){}}
+const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
+const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+let m0='S';try{const s=JSON.parse(localStorage.getItem('fou-v1')||'null');if(s&&s.r&&s.r.S&&s.r.T){rows=s.r;m0=s.m==='T'?'T':'S';half=['F','C','S'].includes(s.h)?s.h:'F'}}catch(e){}
+setHalf(half);setMode(m0);let started=false;const go=()=>{if(started||$('v-fou').hidden)return;started=true;run(true)};
+addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);
+}
+}
+</script>
+<script>
+{
+const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
 const $=id=>document.getElementById(id),sb=$('sb'),sc=$('scrim'),bo=$('sbo');
 const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o);bo.setAttribute('aria-expanded',o)};
 bo.addEventListener('click',()=>open(true));$('sbx').addEventListener('click',()=>open(false));sc.addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function route(){const h=location.hash.slice(1),k=S.some(s=>s[0]===h)?h:'edo',s=S.find(x=>x[0]===k);
   document.querySelectorAll('.sb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===k)&&a.setAttribute('aria-current','page'));
-  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
+  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
   if(!(k in V)){$('so-ic').textContent=s[2];$('so-t').textContent=s[1]+': muy pronto';$('so-d').textContent=s[3]}
   document.title=(k==='edo'?'Ecuaciones diferenciales':s[1])+' · Cálculo a la mano';open(false);if(h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
