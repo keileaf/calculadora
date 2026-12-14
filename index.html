@@ -3051,8 +3051,10 @@ function drawScene(){const w=cv.parentElement.clientWidth;if(w<80||!scene)return
   // ejes
   ctx.fillStyle=Cc.mut;ctx.font='11px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const ax=scene.ax;
   const lbl=(p,t)=>{const q=P(p);ctx.fillText(t,q[0],q[1])};
-  lbl([0,-1.22,-HZ],ax.xl+' '+ax.x0+' … '+ax.x1);lbl([-1.22,0,-HZ],ax.yl+' '+ax.y0+' … '+ax.y1);lbl([-1.12,-1.12,HZ+0.12],ax.zl+' '+ax.z1);lbl([-1.12,-1.12,-HZ-0.12],ax.z0);
-  ctx.font='600 13px Inter,sans-serif';ctx.fillStyle=Cc.ink;lbl([1.13,-1.13,-HZ],ax.xl);lbl([-1.13,1.13,-HZ],ax.yl);lbl([-1,-1,HZ+0.25],ax.zl)}
+  const front=(A,B)=>P(A)[2]<P(B)[2]?A:B,cx=front([0,-1.25,-HZ],[0,1.25,-HZ]),cyy=front([-1.25,0,-HZ],[1.25,0,-HZ]);
+  const cs=[[-1,-1],[1,-1],[1,1],[-1,1]].map(c=>({c,p:P([c[0],c[1],0])})).sort((p,q)=>p.p[0]-q.p[0])[0].c,zc=[cs[0]*1.1,cs[1]*1.1];
+  ctx.font='600 12px Inter,sans-serif';ctx.fillStyle=Cc.ink;lbl(cx,ax.xl+':  '+ax.x0+' … '+ax.x1);lbl(cyy,ax.yl+':  '+ax.y0+' … '+ax.y1);
+  ctx.font='11px Inter,sans-serif';ctx.fillStyle=Cc.mut;lbl([zc[0],zc[1],HZ],ax.z1);lbl([zc[0],zc[1],-HZ],ax.z0);ctx.font='600 12px Inter,sans-serif';ctx.fillStyle=Cc.ink;lbl([zc[0],zc[1],HZ+0.16],ax.zl)}
 const norm=v=>{const n=Math.hypot(...v)||1;return v.map(x=>x/n)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const face=(p,c,a,wire)=>({p,c,a,wire,n:norm(cross(sub3(p[1],p[0]),sub3(p[p.length-1],p[0])))});
 function zRange(vals,inc0){const v=vals.filter(isFinite).sort((p,q)=>p-q);if(!v.length)return[-1,1];let lo=v[Math.floor(v.length*0.01)],hi=v[Math.ceil(v.length*0.99)-1];if(inc0){lo=Math.min(lo,0);hi=Math.max(hi,0)}if(hi-lo<1e-9){lo-=1;hi+=1}return[lo,hi]}
@@ -3229,7 +3231,7 @@ function setEx(){const key=mode==='E'?'E'+sub.E:mode;$('g3-ex').innerHTML=EX[key
 $('g3-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,key=mode==='E'?'E'+sub.E:mode,x=EX[key][i];
   if(mode==='S'||mode==='C'||key==='EF')Object.assign(V[mode],{f:x[0],a:x[1],b:x[2],c:x[3],d:x[4]});else if(mode==='I'){sub.I=x[0];Object.assign(V.I,{f:x[1]},x[2])}else Object.assign(V.E,{fx:x[0],fy:x[1],fz:x[2],x0:x[3],y0:x[4],z0:x[5],T:x[6],cmp:x[7]});
   renderIn();preview();resetCam();run(true)});
-function setMode(m){mode=m;$('g3-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));renderIn();keys();setEx();cv.style.cursor=m==='C'?'crosshair':''}
+function setMode(m){mode=m;$('g3-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));renderIn();keys();setEx();cv.style.cursor=m==='C'?'crosshair':'';$('g3-rd').textContent=m==='C'?'Toca un punto para ver ∇f, el plano tangente y su curva de nivel':'Arrastra para girar · rueda o pellizco para acercar · doble toque para reiniciar'}
 $('g3-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;setMode(b.dataset.m);preview();resetCam();run(true)});
 
 /* ---------- interacción ---------- */
