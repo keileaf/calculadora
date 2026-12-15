@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cálculo a la mano</title>
-<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) y matrices (operaciones, determinante, inversa, rango, sistemas y eigenvalores) y métodos numéricos (raíces, sistemas iterativos, interpolación, integración y EDO), plano fase, cálculo vectorial, sistemas de control y diagramas de bloques con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
+<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) y matrices (operaciones, determinante, inversa, rango, sistemas y eigenvalores) y métodos numéricos (raíces, sistemas iterativos, interpolación, integración y EDO), plano fase, cálculo vectorial, sistemas de control, diagramas de bloques y bits con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@ return{der,prim,numF,draw}})();
   <button class="x" id="sbx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="nm"><span class="dot"></span>Cálculo a la mano</div>
   <small>Secciones</small>
-  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a><a href="#matrices" data-s="matrices"><span class="si">[ ]</span>Matrices</a><a href="#numericos" data-s="numericos"><span class="si">≈</span>Métodos numéricos</a><a href="#plano-fase" data-s="plano-fase"><span class="si">◎</span>Plano fase</a><a href="#vectorial" data-s="vectorial"><span class="si">∇</span>Cálculo vectorial</a><a href="#control" data-s="control"><span class="si">⟲</span>Sistemas de control</a><a href="#diagramas" data-s="diagramas"><span class="si">⧉</span>Diagramas de bloques</a></nav>
+  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a><a href="#matrices" data-s="matrices"><span class="si">[ ]</span>Matrices</a><a href="#numericos" data-s="numericos"><span class="si">≈</span>Métodos numéricos</a><a href="#plano-fase" data-s="plano-fase"><span class="si">◎</span>Plano fase</a><a href="#vectorial" data-s="vectorial"><span class="si">∇</span>Cálculo vectorial</a><a href="#control" data-s="control"><span class="si">⟲</span>Sistemas de control</a><a href="#diagramas" data-s="diagramas"><span class="si">⧉</span>Diagramas de bloques</a><a href="#bits" data-s="bits"><span class="si">⊕</span>Bits y bytes</a></nav>
   <small style="margin-top:18px">Formularios</small>
   <nav><a href="#form-derivadas" data-s="form-derivadas"><span class="si">f′</span>Derivadas</a><a href="#form-integrales" data-s="form-integrales"><span class="si">∫dx</span>Integrales</a><a href="#form-trig" data-s="form-trig"><span class="si">sen</span>Identidades trig.</a></nav>
   <div class="ft">Herramientas para practicar cálculo.</div>
@@ -1002,6 +1002,55 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
 </main>
 <section class="wrap data" aria-label="Cómo funciona"><div id="bd-data"></div></section>
 <footer class="wrap">Cada señal es escalar. Los lazos de realimentación necesitan al menos un bloque con memoria (integrador, G(s) estrictamente propia, retardo, z⁻¹ o relé); si no, se avisa que hay un lazo algebraico. El diagrama se guarda en este navegador.</footer>
+</div>
+<div class="view" id="v-bw" hidden>
+<style>
+.bwg{display:grid;gap:3px 0;margin:4px 0 14px;font-family:var(--mono)}
+.bwrow{display:grid;grid-template-columns:44px repeat(var(--n),minmax(0,1fr)) ;align-items:center;gap:0 2px}
+.bwrow .lb{font-size:13px;color:var(--mut);font-family:Inter,sans-serif;font-weight:600;padding-right:6px;text-align:right}
+.bwrow .hd{font-size:10px;color:var(--mut);text-align:center}
+.bwb{height:32px;min-width:0;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mut);font-family:var(--mono);font-size:14px;cursor:pointer;touch-action:manipulation}
+.bwb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bwb.r.on{background:var(--g);border-color:var(--g);color:#fff}
+.bwb.c{height:22px;font-size:11px;border-style:dashed;cursor:default}
+.bwb.c.on{background:#f08c00;border-color:#f08c00;color:#fff}
+.bwb.ch{outline:2px solid #e8590c;outline-offset:-2px}
+.bwb.fs.on{background:#e03131;border-color:#e03131;color:#fff}.bwb.fe.on{background:#1971c2;border-color:#1971c2;color:#fff}.bwb.fm.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.bwb.fs{box-shadow:inset 0 -3px 0 #e03131}.bwb.fe{box-shadow:inset 0 -3px 0 #1971c2}.bwb.fm{box-shadow:inset 0 -3px 0 #2f9e44}
+.bwrow .g4{margin-left:5px}.bwrow .g8{margin-left:11px}
+.bwops{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bwops button{min-height:38px;padding:0 12px;border-radius:10px;font-family:var(--mono);font-size:14px}
+.bwops button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bwT{border-collapse:collapse;width:100%;font-size:14px}
+.bwT td,.bwT th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.bwT th{font-weight:600;color:var(--mut);font-size:12.5px}
+.bwT td.n{font-family:var(--mono);word-break:break-all}
+.bwT tr.hl td{background:var(--gs)}
+.bwsc{overflow-x:auto}
+.bwfl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bwfl span{font-family:var(--mono);font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.bwfl span.on{background:#f08c00;border-color:#f08c00;color:#fff}
+#bw-in textarea{width:100%;min-height:92px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-family:var(--mono);font-size:15px;background:var(--bg);color:var(--ink);resize:vertical}
+#bw-in textarea:focus{border-color:var(--g);outline:none;background:var(--gs)}
+.bwhex{font-family:var(--mono);font-size:13px;white-space:pre;overflow-x:auto;line-height:1.6;background:color-mix(in srgb,var(--line) 30%,transparent);padding:10px 12px;border-radius:10px}
+.bwout{font-family:var(--mono);font-size:14px;word-break:break-all;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-top:4px}
+#v-bw .main>section:first-child{min-width:0}
+</style>
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>Bits y bytes</div>
+  <h1>Bits y bytes</h1>
+  <div class="seg vxm" role="group" aria-label="Tema" id="bw-mode"><button type="button" data-m="C" class="on">Calculadora bit a bit</button><button type="button" data-m="E">Expresiones</button><button type="button" data-m="R">Representación</button><button type="button" data-m="B">Bytes y texto</button></div>
+  <form id="bw-fm" autocomplete="off"><div class="vxin" id="bw-in"></div></form>
+  <div id="bw-err" class="derr" role="alert"></div>
+  <div class="help" id="bw-help"></div>
+  <div class="ex" id="bw-ex" aria-label="Ejemplos"></div>
+</header>
+<main class="wrap main">
+  <section aria-label="Bits"><div id="bw-main"></div></section>
+  <section class="side" aria-label="Resultado"><h2>Resultado</h2><div class="cl" id="bw-side"></div></section>
+</main>
+<section class="wrap data" aria-label="Detalles"><div id="bw-data"></div></section>
+<footer class="wrap">Los enteros se calculan con BigInt a 8, 16, 32 o 64 bits exactos; los negativos se guardan en complemento a 2. Toca cualquier bit para cambiarlo.</footer>
 </div>
 <div class="view wrap" id="v-soon" hidden><div class="soon"><div class="si" id="so-ic"></div><h1 id="so-t"></h1><p id="so-d"></p><a href="#edo">Ir a ecuaciones diferenciales</a></div></div>
 </div>
@@ -5628,14 +5677,316 @@ addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new Mutatio
 </script>
 <script>
 {
-const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["matrices", "Matrices", "[ ]", null], ["numericos", "Métodos numéricos", "≈", null], ["plano-fase", "Plano fase", "◎", null], ["vectorial", "Cálculo vectorial", "∇", null], ["control", "Sistemas de control", "⟲", null], ["diagramas", "Diagramas de bloques", "⧉", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
+const C=window.CK,M=window.math,LP=window.LP,$=id=>document.getElementById(id);
+if(C&&M&&LP){
+const{prep,esc,texH}=C;
+const kat=(el,t)=>{if(window.katex)katex.render(t,el,{throwOnError:false});else el.textContent=t},Ktx=t=>{const s=document.createElement('span');kat(s,t);return s.outerHTML};
+const card=(cls,title,body)=>`<div class="it${cls?' '+cls:''}"><b>${title}</b>${body}</div>`;
+const VARS=['x','y','z','t','s'];
+const texN=n=>n.toTex({parenthesis:'auto',implicit:'hide',handler:(x,o)=>x.type==='SymbolNode'&&VARS.includes(x.name)?' '+x.name:texH(x,o)});
+const fixv=(s,vars)=>prep(String(s).replace(new RegExp(`(?<![A-Za-z_])(${vars.join('|')})\\s*\\(`,'g'),'$1*('));
+function comp(src,vars,name){if(!String(src).trim())throw new Error(`Escribe ${name}.`);const n=M.parse(fixv(src,vars));for(const s of LP.syms(n))if(!vars.includes(s)&&!['pi','e','E','PI'].includes(s))throw new Error(`No reconozco «${s}» en ${name}. Usa ${vars.join(', ')}.`);const c=n.compile();
+  return{n,f:(...a)=>{const sc={};vars.forEach((v,i)=>sc[v]=a[i]);try{const r=c.evaluate(sc);return typeof r==='number'?r:NaN}catch(e){return NaN}}}}
+const num=(s,name)=>{const t=String(s).trim();if(!t)throw new Error(`Falta ${name}.`);let v;try{v=M.evaluate(prep(t))}catch(e){v=NaN}if(typeof v!=='number'||!isFinite(v))throw new Error(`No entiendo ${name}: «${s}».`);return v};
+const F6=v=>!isFinite(v)?'—':String(+(+v).toPrecision(6));
+const nT=v=>{if(!isFinite(v))return'\\text{—}';if(Math.abs(v)<1e-11)return'0';const fr=(x,maxd)=>{for(let d=1;d<=maxd;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<=1e-9*Math.max(1,Math.abs(x)))return[n,d]}return null};
+  let r=fr(v,100);if(r)return r[1]===1?String(r[0]):`${r[0]<0?'-':''}\\frac{${Math.abs(r[0])}}{${r[1]}}`;r=fr(v/Math.PI,12);if(r){const n=Math.abs(r[0]),sg=r[0]<0?'-':'';return r[1]===1?`${sg}${n===1?'':n}\\pi`:`${sg}\\frac{${n===1?'':n}\\pi}{${r[1]}}`}
+  for(const q of[2,3,5,6,7]){r=fr(v/Math.sqrt(q),12);if(r){const n=Math.abs(r[0]),sg=r[0]<0?'-':'';return r[1]===1?`${sg}${n===1?'':n}\\sqrt{${q}}`:`${sg}\\frac{${n===1?'':n}\\sqrt{${q}}}{${r[1]}}`}}
+  const a=Math.abs(v);return a>=1e6||a<1e-4?v.toExponential(5).replace(/e\+?(-?\d+)/,'\\cdot10^{$1}'):String(+v.toPrecision(8))};
+const dnode=(n,v)=>{try{return M.simplify(M.derivative(n,v))}catch(e){return null}};
+const dtex=n=>n?texN(n):'?';
+function colors(){const p=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};const o={ink:p('--ink'),mut:p('--mut'),line:p('--line'),g:p('--g'),b:p('--b'),bg:p('--bg')};const m=o.bg.match(/\d+/g);o.dark=m&&(+m[0]+ +m[1]+ +m[2])<300;return o}
+const ST=[[0,[98,60,234]],[0.3,[64,112,244]],[0.55,[24,182,226]],[0.8,[30,208,152]],[1,[230,200,70]]];
+const cmap=t=>{t=Math.max(0,Math.min(1,t));for(let i=1;i<ST.length;i++)if(t<=ST[i][0]){const[a,ca]=ST[i-1],[b,cb]=ST[i],u=(t-a)/(b-a);return ca.map((c,k)=>c+(cb[k]-c)*u|0)}return ST[ST.length-1][1]};
+/* ---------- motor de gráfica 2D con capa estática y partículas ---------- */
+function makePlot(id,o){const cv=$(id),ctx=cv.getContext('2d');let view=null,home=null,scene=null,layer=document.createElement('canvas'),lctx=layer.getContext('2d'),geo=null,anim=0,parts=null,vel=null;
+  const P={cv};
+  P.setHome=b=>{home=b;view={...b}};P.home=()=>{if(home)view={...home};P.draw()};P.box=()=>view;
+  P.set=(sc)=>{scene=sc;P.draw()};
+  P.draw=()=>{const w=cv.parentElement.clientWidth;if(w<80||!scene||!view)return;const H=Math.round(Math.min(Math.max(w*0.72,320),620)),dpr=window.devicePixelRatio||1;
+    if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}layer.width=cv.width;layer.height=cv.height;
+    const g=lctx;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,H);const Cc=colors();
+    // mantener proporción 1:1
+    const L=46,R=10,T=10,B=28,W=w-L-R,Hh=H-T-B;let{xa,xb,ya,yb}=view;const sxu=W/(xb-xa),syu=Hh/(yb-ya);if(o.equal!==false){const s=Math.min(sxu,syu),cx=(xa+xb)/2,cy=(ya+yb)/2;xa=cx-W/s/2;xb=cx+W/s/2;ya=cy-Hh/s/2;yb=cy+Hh/s/2;view={xa,xb,ya,yb}}
+    const sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;geo={L,T,W,Hh,xa,xb,ya,yb,sx,sy,w,H};
+    const step=r=>{const p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return(m<2?1:m<5?2:5)*p},tx=step((xb-xa)/(w<520?5:9)),ty=step((yb-ya)/(H<420?6:8)),lab=v=>String(+v.toPrecision(10));
+    g.font='11px Inter,sans-serif';g.lineWidth=1;g.strokeStyle=Cc.line;g.fillStyle=Cc.mut;g.textAlign='center';g.textBaseline='top';
+    for(let k=Math.ceil(xa/tx);k*tx<=xb;k++){const X=Math.round(sx(k*tx))+.5;g.beginPath();g.moveTo(X,T);g.lineTo(X,T+Hh);g.stroke();g.fillText(lab(k*tx),X,T+Hh+7)}
+    g.textAlign='right';g.textBaseline='middle';for(let k=Math.ceil(ya/ty);k*ty<=yb;k++){const Y=Math.round(sy(k*ty))+.5;g.beginPath();g.moveTo(L,Y);g.lineTo(L+W,Y);g.stroke();g.fillText(lab(k*ty),L-7,Y)}
+    g.strokeStyle=Cc.mut;g.lineWidth=1.2;if(ya<0&&yb>0){g.beginPath();g.moveTo(L,sy(0));g.lineTo(L+W,sy(0));g.stroke()}if(xa<0&&xb>0){g.beginPath();g.moveTo(sx(0),T);g.lineTo(sx(0),T+Hh);g.stroke()}
+    g.save();g.beginPath();g.rect(L,T,W,Hh);g.clip();g.lineCap='round';g.lineJoin='round';scene(Object.assign({ctx:g,Cc},geo));g.restore();
+    blit();if(parts)seed()};
+  function blit(){const ctx2=ctx;ctx2.setTransform(1,0,0,1,0,0);ctx2.clearRect(0,0,cv.width,cv.height);ctx2.drawImage(layer,0,0)}
+  /* partículas */
+  function seed(){if(!geo||!vel)return;const N=Math.round(Math.min(420,geo.W*geo.Hh/900));parts=[];for(let i=0;i<N;i++)parts.push(newP());
+    let sp=[];for(let i=0;i<200;i++){const x=geo.xa+Math.random()*(geo.xb-geo.xa),y=geo.ya+Math.random()*(geo.yb-geo.ya),v=vel(x,y);const s=Math.hypot(v[0],v[1]);if(isFinite(s))sp.push(s)}sp.sort((a,b)=>a-b);P.vref=sp[Math.floor(sp.length*0.85)]||1}
+  function newP(){return{x:geo.xa+Math.random()*(geo.xb-geo.xa),y:geo.ya+Math.random()*(geo.yb-geo.ya),age:0,life:60+Math.random()*140,tr:[]}}
+  function frame(){anim=0;if(!parts||!geo||cv.offsetParent===null)return;blit();const dpr=window.devicePixelRatio||1,c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.save();c.beginPath();c.rect(geo.L,geo.T,geo.W,geo.Hh);c.clip();
+    const Cc=P.cc||(P.cc=colors()),dt=(geo.xb-geo.xa)*0.0035/(P.vref||1);c.lineCap='round';
+    for(const p of parts){const v1=vel(p.x,p.y);if(!isFinite(v1[0]+v1[1])){Object.assign(p,newP());continue}const mx=p.x+v1[0]*dt/2,my=p.y+v1[1]*dt/2,v2=vel(mx,my);let nx=p.x+v2[0]*dt,ny=p.y+v2[1]*dt;const lim=(geo.xb-geo.xa)*0.05;if(Math.hypot(nx-p.x,ny-p.y)>lim){const k=lim/Math.hypot(nx-p.x,ny-p.y);nx=p.x+(nx-p.x)*k;ny=p.y+(ny-p.y)*k}
+      p.tr.push([p.x,p.y]);if(p.tr.length>9)p.tr.shift();p.x=nx;p.y=ny;p.age++;
+      if(p.age>p.life||!isFinite(nx+ny)||nx<geo.xa||nx>geo.xb||ny<geo.ya||ny>geo.yb){Object.assign(p,newP());continue}
+      const tr=p.tr;if(tr.length<2)continue;const a=Math.min(1,p.age/12,(p.life-p.age)/12);c.strokeStyle=Cc.dark?`rgba(255,255,255,${0.75*a})`:`rgba(20,24,40,${0.55*a})`;c.lineWidth=1.6;c.beginPath();c.moveTo(geo.sx(tr[0][0]),geo.sy(tr[0][1]));for(const q of tr)c.lineTo(geo.sx(q[0]),geo.sy(q[1]));c.lineTo(geo.sx(p.x),geo.sy(p.y));c.stroke()}
+    c.restore();anim=requestAnimationFrame(frame)}
+  P.particles=f=>{vel=f;P.cc=null;if(!f){parts=null;cancelAnimationFrame(anim);anim=0;blit();return}seed();if(!anim)anim=requestAnimationFrame(frame)};
+  P.resume=()=>{if(parts&&!anim)anim=requestAnimationFrame(frame)};
+  /* interacción */
+  const pp=new Map();let mv=0,raf=0,tmz=0;const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;P.draw()})};
+  const zoom=(k,px,py)=>{if(!geo||!view)return;const cx=px==null?(view.xa+view.xb)/2:geo.xa+(px-geo.L)/geo.W*(geo.xb-geo.xa),cy=py==null?(view.ya+view.yb)/2:geo.yb-(py-geo.T)/geo.Hh*(geo.yb-geo.ya);view={xa:cx+(view.xa-cx)*k,xb:cx+(view.xb-cx)*k,ya:cy+(view.ya-cy)*k,yb:cy+(view.yb-cy)*k};redraw()};
+  cv.addEventListener('pointerdown',e=>{if(!pp.size)mv=0;pp.set(e.pointerId,loc(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!pp.has(e.pointerId)||!geo)return;const b=loc(e),a=pp.get(e.pointerId);mv+=Math.hypot(b.x-a.x,b.y-a.y);
+    if(pp.size===1&&mv>5){cv.classList.add('dg');const dx=(b.x-a.x)/geo.W*(geo.xb-geo.xa),dy=(b.y-a.y)/geo.Hh*(geo.yb-geo.ya);view={xa:view.xa-dx,xb:view.xb-dx,ya:view.ya+dy,yb:view.yb+dy};redraw()}
+    else if(pp.size===2){const q=[...pp.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(a.x-q.x,a.y-q.y),d1=Math.hypot(b.x-q.x,b.y-q.y);if(d0>10&&d1>10)zoom(d0/d1)}pp.set(e.pointerId,b)});
+  const up=e=>{const was=pp.size===1&&mv<6;pp.delete(e.pointerId);if(!pp.size)cv.classList.remove('dg');if(was&&e.type==='pointerup'&&geo&&o.onClick){const p=loc(e);if(p.x>=geo.L&&p.x<=geo.L+geo.W&&p.y>=geo.T&&p.y<=geo.T+geo.Hh)o.onClick(geo.xa+(p.x-geo.L)/geo.W*(geo.xb-geo.xa),geo.yb-(p.y-geo.T)/geo.Hh*(geo.yb-geo.ya))}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);zoom(Math.exp(Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?0.05:0.0018)))),p.x,p.y)},{passive:false});
+  $(o.zi).addEventListener('click',()=>zoom(0.8));$(o.zo).addEventListener('click',()=>zoom(1.25));$(o.zh).addEventListener('click',()=>P.home());
+  new ResizeObserver(()=>P.draw()).observe(cv.parentElement);new MutationObserver(()=>{P.cc=null;P.draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{P.cc=null;P.draw()});
+  return P}
+/* utilidades de dibujo */
+function arrowAt(g,X,Y,ang,len,col,lw=1.4){const X2=X+Math.cos(ang)*len,Y2=Y+Math.sin(ang)*len;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(X-Math.cos(ang)*len*0.0,Y-Math.sin(ang)*len*0.0);g.lineTo(X2,Y2);g.stroke();const h=Math.min(6,len*0.45);g.beginPath();g.moveTo(X2+Math.cos(ang)*1,Y2+Math.sin(ang)*1);g.lineTo(X2-h*Math.cos(ang-0.45),Y2-h*Math.sin(ang-0.45));g.lineTo(X2-h*Math.cos(ang+0.45),Y2-h*Math.sin(ang+0.45));g.closePath();g.fill()}
+function field(G,vel,o={}){const{ctx:g,xa,xb,ya,yb,sx,sy,W,Hh}=G,nc=o.n||Math.max(14,Math.min(26,Math.round(W/34))),cell=W/nc,nr=Math.max(8,Math.round(Hh/cell)),V=[];
+  for(let i=0;i<nc;i++)for(let j=0;j<nr;j++){const x=xa+(i+0.5)/nc*(xb-xa),y=ya+(j+0.5)/nr*(yb-ya),v=vel(x,y),s=Math.hypot(v[0],v[1]);if(isFinite(s))V.push([x,y,v,s])}
+  const ls=V.map(q=>Math.log10(q[3]+1e-12)).filter(isFinite).sort((a,b)=>a-b),lo=ls[Math.floor(ls.length*0.05)]||0,hi=ls[Math.ceil(ls.length*0.95)-1]||1;
+  for(const[x,y,v,s]of V){if(s<1e-12)continue;const t=(Math.log10(s)-lo)/((hi-lo)||1),c=cmap(t),ang=Math.atan2(-v[1],v[0]);arrowAt(g,sx(x)-Math.cos(ang)*cell*0.3,sy(y)-Math.sin(ang)*cell*0.3,ang,cell*0.6,`rgba(${c.join(',')},${o.alpha||0.75})`,1.3)}}
+function streamline(vel,x0,y0,box,dir,h,maxN=1600){const pts=[[x0,y0]];let x=x0,y=y0;const ex=(box.xb-box.xa)*0.25,ey=(box.yb-box.ya)*0.25;
+  const nv=(x,y)=>{const v=vel(x,y),s=Math.hypot(v[0],v[1]);return s>1e-12&&isFinite(s)?[dir*v[0]/s,dir*v[1]/s]:null};
+  for(let i=0;i<maxN;i++){const k1=nv(x,y);if(!k1)break;const k2=nv(x+h/2*k1[0],y+h/2*k1[1]);if(!k2)break;const k3=nv(x+h/2*k2[0],y+h/2*k2[1]);if(!k3)break;const k4=nv(x+h*k3[0],y+h*k3[1]);if(!k4)break;
+    x+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);y+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);pts.push([x,y]);if(x<box.xa-ex||x>box.xb+ex||y<box.ya-ey||y>box.yb+ey)break;if(i>40&&Math.hypot(x-x0,y-y0)<h*0.7)break;
+    if(i>20){const p=pts[pts.length-15];if(Math.hypot(x-p[0],y-p[1])<h*2)break}}return pts}
+function drawPath(G,pts,col,lw=1.8,arrows=true){const{ctx:g,sx,sy}=G;if(pts.length<2)return;g.strokeStyle=col;g.lineWidth=lw;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(sx(x),sy(y)):g.moveTo(sx(x),sy(y)));g.stroke();
+  if(arrows&&pts.length>10)for(const f of[0.45]){const i=Math.floor(pts.length*f),a=pts[i],b=pts[Math.min(pts.length-1,i+2)];arrowAt(g,sx(a[0]),sy(a[1]),Math.atan2(sy(b[1])-sy(a[1]),sx(b[0])-sx(a[0])),7,col,lw)}}
+function dot(G,x,y,col,r=5.5){const{ctx:g,sx,sy}=G,X=sx(x),Y=sy(y);if(!isFinite(X+Y))return;const gr=g.createRadialGradient(X,Y,0,X,Y,r*3.4);gr.addColorStop(0,col+'99');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.beginPath();g.arc(X,Y,r*3.4,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(X,Y,r,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke()}
+function contour(G,f,level,col,lw=2,dash){const{ctx:g,xa,xb,ya,yb,sx,sy,W}=G,n=Math.round(Math.min(160,W/4)),m=Math.round(n*(yb-ya)/(xb-xa)),V=[];for(let i=0;i<=n;i++){V.push([]);for(let j=0;j<=m;j++)V[i].push(f(xa+(xb-xa)*i/n,ya+(yb-ya)*j/m)-level)}
+  g.save();g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=lw;g.beginPath();const P=(i,j,i2,j2)=>{const a=V[i][j],b=V[i2][j2],t=a/(a-b);return[sx(xa+(xb-xa)*(i+(i2-i)*t)/n),sy(ya+(yb-ya)*(j+(j2-j)*t)/m)]};
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const v=[V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]];if(v.some(q=>!isFinite(q)))continue;const e=[];for(const[a,b,c,d]of[[0,0,1,0],[1,0,1,1],[1,1,0,1],[0,1,0,0]]){const va=V[i+a][j+b],vb=V[i+c][j+d];if((va<0)!==(vb<0))e.push(P(i+a,j+b,i+c,j+d))}
+    if(e.length>=2){g.moveTo(...e[0]);g.lineTo(...e[1])}if(e.length===4){g.moveTo(...e[2]);g.lineTo(...e[3])}}g.stroke();g.restore()}
+function smallPlot(cv,series,o={}){const w=cv.clientWidth||300,H=cv.clientHeight||170,dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,H);const Cc=colors();
+  const all=series.flatMap(s=>s.pts).filter(p=>isFinite(p[0])&&isFinite(p[1]));if(all.length<2)return;let xa=o.xa??Math.min(...all.map(p=>p[0])),xb=o.xb??Math.max(...all.map(p=>p[0])),ya=o.ya??Math.min(...all.map(p=>p[1])),yb=o.yb??Math.max(...all.map(p=>p[1]));if(yb-ya<1e-9){ya-=1;yb+=1}const py=(yb-ya)*0.08;ya-=py;yb+=py;
+  const L=34,R=6,T=6,B=18,W=w-L-R,Hh=H-T-B,sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;g.font='10px Inter,sans-serif';g.fillStyle=Cc.mut;g.strokeStyle=Cc.line;g.lineWidth=1;g.strokeRect(L,T,W,Hh);
+  g.textAlign='right';g.textBaseline='middle';[ya,(ya+yb)/2,yb].forEach(v=>g.fillText(String(+v.toPrecision(3)),L-4,sy(v)));g.textAlign='center';g.textBaseline='top';[xa,xb].forEach(v=>g.fillText(String(+v.toPrecision(3)),sx(v),T+Hh+4));if(o.xl)g.fillText(o.xl,L+W/2,T+Hh+4);
+  if(ya<0&&yb>0){g.strokeStyle=Cc.mut;g.beginPath();g.moveTo(L,sy(0));g.lineTo(L+W,sy(0));g.stroke()}g.save();g.beginPath();g.rect(L,T,W,Hh);g.clip();if(o.extra)o.extra(g,sx,sy,Cc);
+  for(const s of series){g.strokeStyle=s.col;g.lineWidth=s.w||2;g.beginPath();let on=false;for(const[x,y]of s.pts){if(!isFinite(y)){on=false;continue}on?g.lineTo(sx(x),sy(y)):g.moveTo(sx(x),sy(y));on=true}g.stroke();if(s.dots)for(const[x,y]of s.pts){g.fillStyle=s.col;g.beginPath();g.arc(sx(x),sy(y),s.dots,0,7);g.fill()}}g.restore()}
+/* ---------- clasificación por traza y determinante ---------- */
+function eig2(a,b,c,d){const tr=a+d,dt=a*d-b*c,ds=tr*tr-4*dt,sc=Math.max(1,Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(d)),eps=1e-10*sc*sc;
+  const r={tr,dt,ds,sc};
+  if(Math.abs(ds)<=eps){r.kind='rep';r.l=[tr/2,tr/2]}else if(ds>0){const s=Math.sqrt(ds);r.kind='real';r.l=[(tr-s)/2,(tr+s)/2]}else{r.kind='cplx';r.al=tr/2;r.be=Math.sqrt(-ds)/2}
+  const vec=l=>{const u=Math.abs(b)>1e-12*sc?[b,l-a]:Math.abs(c)>1e-12*sc?[l-d,c]:null;return u};
+  if(r.kind!=='cplx')r.v=r.l.map(l=>vec(l));
+  // tipo
+  const z=v=>Math.abs(v)<=1e-10*sc;let T,st;
+  if(z(dt)){if(z(tr)){T=(z(a)&&z(b)&&z(c)&&z(d))?'Todos los puntos son de equilibrio':'Degenerado: rectas paralelas (movimiento uniforme)';st='neutro'}else{T='Recta de puntos de equilibrio';st=tr<0?'estable':'inestable'}}
+  else if(dt<0){T='Punto silla';st='inestable'}
+  else if(r.kind==='cplx'){if(z(tr)){T='Centro';st='estable (no asintótico)'}else{T=tr<0?'Espiral (foco) estable':'Espiral (foco) inestable';st=tr<0?'asintóticamente estable':'inestable'}}
+  else if(r.kind==='rep'){const star=z(b)&&z(c)&&z(a-d);T=(star?'Nodo estrella (propio)':'Nodo degenerado (impropio)')+(tr<0?' estable':' inestable');st=tr<0?'asintóticamente estable':'inestable'}
+  else{T=tr<0?'Nodo estable (sumidero)':'Nodo inestable (fuente)';st=tr<0?'asintóticamente estable':'inestable'}
+  r.type=T;r.stab=st;r.col=/silla/i.test(T)?'#f08c00':/Centro/.test(T)?'#1c7ed6':/inestable/i.test(T)?'#e03131':/estable/i.test(T)?'#2b8a3e':'#868e96';return r}
+const lamTex=(tr,ds,sgn)=>{const r=Math.sqrt(Math.abs(ds)),rec=LP.rat?LP.rat(r,1000):null;const exact=rec&&Math.abs(rec[0]/rec[1]-r)<1e-12;
+  if(ds>=0){if(exact)return nT((tr+sgn*r)/2);return`\\frac{${nT(tr)}${sgn<0?'-':'+'}\\sqrt{${nT(ds)}}}{2}`.replace('\\frac{0+','\\frac{').replace('\\frac{0-','\\frac{-')}
+  const al=tr/2,be=r/2;return`${Math.abs(al)>1e-12?nT(al):''}${sgn<0?'-':Math.abs(al)>1e-12?'+':''}${exact?(Math.abs(be-1)<1e-12?'':nT(be)):`\\tfrac{\\sqrt{${nT(-ds)}}}{2}`}\\,i`};
+/* ===================== BITS Y BYTES ===================== */
+{
+const B0=0n,B1=1n;
+let mode='C';const V={W:8,sg:false,C:{A:'0xF0',B:'0xAA',op:'xor',n:'1'},E:{x:'(A ^ B) & 0xFF',A:'0x3C',B:'0xA5',Cv:'0'},R:{sub:'I',I:'-5',F:'0.1',P:'32'},B:{data:'Hola mundo',df:'t',key:'clave',kf:'t'}};
+try{const s=JSON.parse(localStorage.getItem('bw-v1')||'null');if(s&&s.V){V.W=[8,16,32,64].includes(s.V.W)?s.V.W:8;V.sg=!!s.V.sg;for(const k of['C','E','R','B'])if(s.V[k])Object.assign(V[k],s.V[k]);if(['C','E','R','B'].includes(s.mode))mode=s.mode}}catch(e){}
+const save=()=>{try{localStorage.setItem('bw-v1',JSON.stringify({mode,V}))}catch(e){}};
+/* ---------- utilidades de enteros ---------- */
+const W=()=>BigInt(V.W),MASK=()=>(B1<<W())-B1;
+const wrap=v=>v&MASK();
+const toS=v=>{v=wrap(v);return v>=(B1<<(W()-B1))?v-(B1<<W()):v};
+const hexW=v=>'0x'+wrap(v).toString(16).toUpperCase().padStart(V.W/4,'0');
+const binW=(v,w=V.W)=>{const s=(v&((B1<<BigInt(w))-B1)).toString(2).padStart(w,'0');return s.replace(/(.{4})(?=.)/g,'$1 ')};
+const octW=v=>'0o'+wrap(v).toString(8);
+const bytesOf=(v,w=V.W)=>{const r=[];for(let i=w/8-1;i>=0;i--)r.push(Number((v>>BigInt(8*i))&0xFFn));return r};// big endian
+const h2=b=>b.toString(16).toUpperCase().padStart(2,'0');
+const asc=b=>b>=32&&b<127?String.fromCharCode(b):'·';
+const popc=v=>{let c=0;v=wrap(v);while(v){c+=Number(v&B1);v>>=B1}return c};
+const clz=v=>{v=wrap(v);let n=0;for(let i=V.W-1;i>=0;i--){if((v>>BigInt(i))&B1)break;n++}return n};
+const ctz=v=>{v=wrap(v);if(!v)return V.W;let n=0;while(!(v&B1)){v>>=B1;n++}return n};
+const rev=v=>{v=wrap(v);let r=B0;for(let i=0;i<V.W;i++){r=(r<<B1)|((v>>BigInt(i))&B1)}return r};
+const bswap=v=>{const b=bytesOf(wrap(v));let r=B0;for(let i=b.length-1;i>=0;i--)r=(r<<8n)|BigInt(b[i]);return r};
+const rol=(v,n)=>{const w=V.W;n=((Number(n)%w)+w)%w;v=wrap(v);return n?wrap((v<<BigInt(n))|(v>>BigInt(w-n))):v};
+const ror=(v,n)=>rol(v,-Number(n));
+const shr=(v,n,arith)=>{n=Number(n);if(n<0)throw new Error('El desplazamiento no puede ser negativo.');if(n>=V.W)return arith&&toS(v)<0?MASK():B0;return arith?wrap(toS(v)>>BigInt(n)):wrap(v)>>BigInt(n)};
+const shl=(v,n)=>{n=Number(n);if(n<0)throw new Error('El desplazamiento no puede ser negativo.');return n>=V.W?B0:wrap(v<<BigInt(n))};
+/* ---------- analizador de expresiones estilo C ---------- */
+const FN={rol:[2,(a,b)=>rol(a,b)],ror:[2,(a,b)=>ror(a,b)],popcnt:[1,a=>BigInt(popc(a))],clz:[1,a=>BigInt(clz(a))],ctz:[1,a=>BigInt(ctz(a))],rev:[1,a=>rev(a)],bswap:[1,a=>bswap(a)],bit:[2,(a,n)=>(wrap(a)>>BigInt(Number(n)))&B1],set:[2,(a,n)=>wrap(a|(B1<<BigInt(Number(n))))],clr:[2,(a,n)=>wrap(a&~(B1<<BigInt(Number(n))))],tog:[2,(a,n)=>wrap(a^(B1<<BigInt(Number(n))))],gray:[1,a=>wrap(a^(wrap(a)>>B1))],parity:[1,a=>BigInt(popc(a)&1)],abs:[1,a=>wrap(toS(a)<0?-toS(a):toS(a))]};
+function lex(s){const t=[];let i=0;s=String(s);while(i<s.length){const c=s[i];if(/\s/.test(c)){i++;continue}
+  let m=s.slice(i).match(/^(0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*)/);if(m){const raw=m[0].replace(/_/g,'');t.push({k:'n',v:BigInt(raw.toLowerCase().startsWith('0o')?'0o'+raw.slice(2):raw),s:m[0]});i+=m[0].length;continue}
+  m=s.slice(i).match(/^'(\\?.)'/);if(m){const ch=m[1].length===2?({n:10,t:9,r:13,0:0,'\\':92,"'":39}[m[1][1]]??m[1].charCodeAt(1)):m[1].codePointAt(0);t.push({k:'n',v:BigInt(ch),s:m[0]});i+=m[0].length;continue}
+  m=s.slice(i).match(/^[A-Za-z_][A-Za-z_0-9]*/);if(m){const w=m[0],lw=w.toLowerCase();const al={and:'&',or:'|',xor:'^',not:'~',shl:'<<',shr:'>>',mod:'%'}[lw];if(al)t.push({k:'o',v:al,s:w});else t.push({k:'i',v:w,s:w});i+=w.length;continue}
+  m=s.slice(i).match(/^(>>>|<<|>>|[~!&|^+\-*/%(),⊕])/);if(m){t.push({k:'o',v:m[0]==='⊕'?'^':m[0],s:m[0]});i+=m[0].length;continue}
+  throw new Error(`No entiendo «${c}» en la expresión.`)}return t}
+const BP={'|':1,'^':2,'&':3,'<<':4,'>>':4,'>>>':4,'+':5,'-':5,'*':6,'/':6,'%':6};
+function parse(src){const t=lex(src);let p=0;const peek=()=>t[p],eat=v=>{const x=t[p];if(!x||x.v!==v)throw new Error(`Se esperaba «${v}».`);p++;return x};
+  const prim=()=>{const x=t[p++];if(!x)throw new Error('La expresión está incompleta.');if(x.k==='n')return{k:'n',v:x.v,s:x.s};
+    if(x.k==='i'){const nm=x.v.toLowerCase();if(FN[nm]){eat('(');const a=[expr(0)];while(peek()&&peek().v===','){p++;a.push(expr(0))}eat(')');if(a.length!==FN[nm][0])throw new Error(`${nm} usa ${FN[nm][0]} argumento${FN[nm][0]>1?'s':''}.`);return{k:'f',f:nm,a}}if(/^[ABCX]$/i.test(x.v))return{k:'v',v:x.v.toUpperCase()};throw new Error(`No conozco «${x.v}». Usa A, B, C o funciones como rol(x,n).`)}
+    if(x.v==='('){const e=expr(0);eat(')');return{k:'p',e}}if(x.v==='~'||x.v==='-'||x.v==='!'||x.v==='+')return{k:'u',o:x.v,e:unary()};throw new Error(`No esperaba «${x.s}».`)};
+  const unary=()=>prim();
+  const expr=min=>{let l=prim();for(;;){const o=peek();if(!o||o.k!=='o'||!(o.v in BP)||BP[o.v]<min)break;p++;const r=expr(BP[o.v]+1);l={k:'b',o:o.v,l,r}}return l};
+  const e=expr(0);if(p<t.length)throw new Error(`Sobra «${t[p].s}» al final.`);return e}
+function show(e){switch(e.k){case'n':return e.s;case'v':return e.v;case'p':return'('+show(e.e)+')';case'u':return e.o+show(e.e);case'f':return e.f+'('+e.a.map(show).join(', ')+')';case'b':return show(e.l)+' '+e.o+' '+show(e.r)}}
+function evalE(e,env,steps){const ev=x=>evalE(x,env,steps);let v;switch(e.k){case'n':return wrap(e.v);case'v':if(!(e.v in env))throw new Error(`Falta el valor de ${e.v}.`);return env[e.v];case'p':return ev(e.e);
+  case'u':{const a=ev(e.e);v=e.o==='~'?wrap(~a):e.o==='-'?wrap(-a):e.o==='!'?(a?B0:B1):a;break}
+  case'f':{const a=e.a.map(ev);v=wrap(FN[e.f][1](...a));break}
+  case'b':{const a=ev(e.l),b=ev(e.r),o=e.o;if((o==='/'||o==='%')&&!b)throw new Error('División entre cero.');
+    v=o==='&'?a&b:o==='|'?a|b:o==='^'?a^b:o==='+'?wrap(a+b):o==='-'?wrap(a-b):o==='*'?wrap(a*b):o==='<<'?shl(a,b):o==='>>'?shr(a,b,V.sg):o==='>>>'?shr(a,b,false):o==='/'?wrap(V.sg?toS(a)/toS(b):a/b):wrap(V.sg?toS(a)%toS(b):a%b);break}}
+  if(steps&&e.k!=='n'&&e.k!=='v'&&e.k!=='p')steps.push({s:show(e),v});return v}
+const valOf=(src,name,env={})=>{const s=String(src).trim();if(!s)throw new Error(`Falta ${name}.`);try{return evalE(parse(s),env)}catch(e){throw new Error(`${name}: ${e.message}`)}};
+/* ---------- rejilla de bits ---------- */
+function chunkSize(){const el=$('bw-main');const w=(el&&el.clientWidth)||700;const per=w-50;for(const c of[64,32,16,8])if(c<=V.W&&(per-c/4*5)/c>=18)return c;return 8}
+function grid(rows,opts={}){const w=opts.w||V.W,ch=Math.min(w,opts.ch||chunkSize());let h='';for(let hi=w-1;hi>=0;hi-=ch){const sp=k=>{const i=hi-k;return k&&i%8===7?2:k&&i%4===3?1:0};let tpl='44px';for(let k=0;k<ch;k++){const g=sp(k);if(g)tpl+=g===2?' 10px':' 4px';tpl+=' minmax(0,1fr)'}
+  const row=inner=>`<div class="bwrow" style="grid-template-columns:${tpl}">${inner}</div>`;h+=`<div class="bwg">`;
+  h+=row(`<span class="lb"></span>`+Array.from({length:ch},(_,k)=>`${sp(k)?'<span></span>':''}<span class="hd">${hi-k}</span>`).join(''));
+  for(const r of rows){let c=`<span class="lb">${r.lb}</span>`;for(let k=0;k<ch;k++){const i=hi-k,b=r.bits[i],cl=['bwb'];if(r.cls)cl.push(r.cls);if(typeof r.fcls==='function')cl.push(r.fcls(i));if(b)cl.push('on');if(r.mark&&r.mark.has(i))cl.push('ch');if(sp(k))c+='<span></span>';c+=`<button type="button" class="${cl.join(' ')}"${r.id?` data-r="${r.id}" data-i="${i}"`:' tabindex="-1"'} aria-label="${esc(r.lb)} bit ${i} = ${b?1:0}">${b?1:0}</button>`}h+=row(c)}h+='</div>'}return h}
+const bitsOf=(v,w=V.W)=>{const a=[];for(let i=0;i<w;i++)a.push(Number((v>>BigInt(i))&B1));return a};
+function reprTable(v,lab){v=wrap(v);const by=bytesOf(v),s=toS(v);return`<table class="bwT"><tr><th colspan="2">${esc(lab||'')}</th></tr>
+<tr><td>Decimal sin signo</td><td class="n">${v}</td></tr><tr><td>Decimal con signo (C2)</td><td class="n">${s}</td></tr><tr><td>Hexadecimal</td><td class="n">${hexW(v)}</td></tr><tr><td>Octal</td><td class="n">${octW(v)}</td></tr><tr><td>Binario</td><td class="n">${binW(v)}</td></tr>${V.W>8?`<tr><td>Bytes (big endian)</td><td class="n">${by.map(h2).join(' ')}</td></tr><tr><td>Bytes (little endian)</td><td class="n">${by.slice().reverse().map(h2).join(' ')}</td></tr>`:''}<tr><td>ASCII por byte</td><td class="n">${esc(by.map(asc).join(''))}</td></tr></table>`}
+/* ---------- calculadora ---------- */
+const OPS=[['and','AND','&'],['or','OR','|'],['xor','XOR','^'],['not','NOT','~'],['nand','NAND','~(A&B)'],['nor','NOR','~(A|B)'],['xnor','XNOR','~(A^B)'],['shl','<<','A << n'],['shr','>>','A >> n'],['ushr','>>>','A >>> n'],['rol','ROL','rotar a la izquierda'],['ror','ROR','rotar a la derecha'],['add','+','suma'],['sub','−','resta']];
+const UN=new Set(['not','shl','shr','ushr','rol','ror']);const SH=new Set(['shl','shr','ushr','rol','ror']);
+const TT={and:[0,0,0,1],or:[0,1,1,1],xor:[0,1,1,0],nand:[1,1,1,0],nor:[1,0,0,0],xnor:[1,0,0,1]};
+const RULE={and:'Da 1 solo si los dos bits son 1. Sirve para borrar bits o extraer un campo con una máscara.',or:'Da 1 si al menos uno de los bits es 1. Sirve para encender bits.',xor:'Da 1 si los bits son distintos. Sirve para invertir bits elegidos, comparar y cifrar: aplicarlo dos veces con la misma clave devuelve el original (A ^ B ^ B = A).',not:'Invierte cada bit. En complemento a 2, ~A = −A − 1.',nand:'Negación del AND. Con NAND se puede construir cualquier circuito lógico.',nor:'Negación del OR.',xnor:'Negación del XOR: da 1 si los bits son iguales.',shl:'Mueve los bits n lugares a la izquierda y entran ceros por la derecha. Equivale a multiplicar por 2ⁿ (si no se pierden bits).',shr:'Desplazamiento a la derecha. Sin signo entran ceros (lógico); con signo se copia el bit de signo (aritmético), que equivale a dividir entre 2ⁿ redondeando hacia −∞.',ushr:'Desplazamiento lógico: siempre entran ceros por la izquierda.',rol:'Rotación: los bits que salen por la izquierda vuelven a entrar por la derecha. No se pierde información.',ror:'Rotación a la derecha: los bits que salen por la derecha entran por la izquierda.',add:'Suma binaria bit a bit con acarreo: 1 + 1 = 10, se escribe 0 y se lleva 1.',sub:'A − B se calcula como A + (~B) + 1, es decir, sumando el complemento a 2 de B.'};
+function calc(){const c=V.C,A=valOf(c.A,'A'),Bv=UN.has(c.op)?B0:valOf(c.B,'B'),n=SH.has(c.op)?Number(valOf(c.n,'n')):0;let R,carry=null,flags=null,ch=null;const w=V.W;
+  switch(c.op){case'and':R=A&Bv;break;case'or':R=A|Bv;break;case'xor':R=A^Bv;break;case'not':R=wrap(~A);break;case'nand':R=wrap(~(A&Bv));break;case'nor':R=wrap(~(A|Bv));break;case'xnor':R=wrap(~(A^Bv));break;
+    case'shl':R=shl(A,n);break;case'shr':R=shr(A,n,V.sg);break;case'ushr':R=shr(A,n,false);break;case'rol':R=rol(A,n);break;case'ror':R=ror(A,n);break;
+    case'add':case'sub':{const Y=c.op==='sub'?wrap(~Bv):Bv;let cin=c.op==='sub'?1:0;carry=[];let r=B0;for(let i=0;i<w;i++){const a=Number((A>>BigInt(i))&B1),b=Number((Y>>BigInt(i))&B1),s=a+b+cin;carry[i]=cin;if(s&1)r|=B1<<BigInt(i);cin=s>>1}carry[w]=cin;R=r;
+      const sa=toS(A)<0,sb=toS(c.op==='sub'?wrap(-Bv):Bv)<0,sr=toS(R)<0;const ov=c.op==='add'?(sa===(toS(Bv)<0)&&sr!==sa):((toS(A)<0)!==(toS(Bv)<0)&&sr!==(toS(A)<0));flags={C:cin===1,V:ov,Z:R===B0,N:sr};break}}
+  return{A,B:Bv,n,R:wrap(R),carry,flags}}
+function renderC(){const c=V.C,r=calc(),un=UN.has(c.op);const rows=[];
+  if(r.carry)rows.push({lb:c.op==='sub'?'lleva':'lleva',bits:r.carry,cls:'c'});
+  rows.push({lb:'A',bits:bitsOf(r.A),id:'A'});if(!un)rows.push({lb:c.op==='sub'?'B':'B',bits:bitsOf(r.B),id:'B'});
+  const chg=new Set();if(!r.carry)for(let i=0;i<V.W;i++)if(((r.A>>BigInt(i))&B1)!==((r.R>>BigInt(i))&B1))chg.add(i);
+  rows.push({lb:'=',bits:bitsOf(r.R),cls:'r',mark:['xor','not','xnor','rol','ror','shl','shr','ushr'].includes(c.op)?chg:null});
+  const sym=OPS.find(o=>o[0]===c.op);
+  let h=`<div class="it"><b>${esc(opLabel(c.op,r))}</b>${grid(rows)}<p class="ctin" style="font-size:12.5px;color:var(--mut);margin:0">Toca un bit de A${un?'':' o B'} para cambiarlo.${chg.size&&!r.carry?' Los bits con borde naranja cambiaron respecto a A.':''}</p></div>`;
+  $('bw-main').innerHTML=h;
+  let s=card('y','Resultado',reprTable(r.R,''));
+  if(r.flags)s+=card('','Banderas (como en una CPU)',`<div class="bwfl">${[['C','acarreo'],['V','desbordamiento con signo'],['Z','cero'],['N','negativo']].map(([k,t])=>`<span class="${r.flags[k]?'on':''}" title="${t}">${k} = ${r.flags[k]?1:0}</span>`).join('')}</div><p>${esc(r.flags.C?(c.op==='add'?'Hubo acarreo: el resultado sin signo no cabe en '+V.W+' bits.':'C = 1: no hubo préstamo (A ≥ B sin signo).'):(c.op==='add'?'Sin acarreo: la suma sin signo cabe.':'C = 0: hubo préstamo (A < B sin signo).'))} ${esc(r.flags.V?'V = 1: el resultado con signo se desbordó (no cabe entre '+(-(2**(V.W-1)))+' y '+(2**(V.W-1)-1)+').':'V = 0: el resultado con signo es correcto.')}</p>`);
+  s+=card('','Propiedades del resultado',propsHTML(r.R));
+  $('bw-side').innerHTML=s;
+  let d=`<h2>Cómo se calcula</h2><ol class="lpst"><li><div><b>Regla</b><p>${esc(RULE[c.op])}</p>${TT[c.op]?`<table class="bwT" style="max-width:280px"><tr><th>a</th><th>b</th><th>${esc(sym[1])}</th></tr>${[[0,0],[0,1],[1,0],[1,1]].map(([a,b],k)=>`<tr><td class="n">${a}</td><td class="n">${b}</td><td class="n"><b style="display:inline">${TT[c.op][k]}</b></td></tr>`).join('')}</table>`:''}</div></li>
+  <li><div><b>Operandos en ${V.W} bits</b><p class="n" style="font-family:var(--mono)">A = ${binW(r.A)} (${hexW(r.A)} = ${V.sg?toS(r.A):r.A})${un?'':`<br>B = ${binW(r.B)} (${hexW(r.B)} = ${V.sg?toS(r.B):r.B})`}${SH.has(c.op)?`<br>n = ${r.n}`:''}</p></div></li>
+  <li><div><b>Resultado</b><p style="font-family:var(--mono)">${esc(sym[2].includes('A')?sym[2]:'A '+sym[2]+' B')} = ${binW(r.R)} = ${hexW(r.R)} = ${V.sg?toS(r.R):r.R}</p>${extraC(c.op,r)}</div></li></ol>`;
+  $('bw-data').innerHTML=d}
+function opLabel(op,r){const o=OPS.find(x=>x[0]===op);return UN.has(op)?(op==='not'?'NOT A  (~A)':`A ${o[1]} ${r.n}`):`A ${o[1]} B`}
+function extraC(op,r){if(op==='shl'){const lost=r.n>=V.W?r.A:(r.A>>BigInt(V.W-r.n));return`<p>${esc(`A × 2^${r.n} = ${r.A*(B1<<BigInt(r.n))}`)}${lost?' — se perdieron bits por la izquierda, así que ya no es igual al resultado.':' — coincide con el resultado.'}</p>`}
+  if(op==='shr'&&V.sg)return`<p>${esc(`Con signo: ${toS(r.A)} / 2^${r.n} redondeado hacia −∞ = ${toS(r.R)}.`)}</p>`;if(op==='shr'||op==='ushr')return`<p>${esc(`${r.A} / 2^${r.n} (división entera) = ${r.R}.`)}</p>`;
+  if(op==='not')return`<p>${esc(`Con signo: ~A = −A − 1 = ${-toS(r.A)-B1}.`)}</p>`;if(op==='xor')return`<p>${esc(`Comprobación: (A ^ B) ^ B = ${hexW(r.R^r.B)} = A.`)}</p>`;
+  if(op==='sub')return`<p>${esc(`~B + 1 = ${hexW(wrap(~r.B+B1))}; A + (~B + 1) = ${hexW(r.R)}.`)}</p>`;return''}
+function propsHTML(v){v=wrap(v);const p=popc(v);return`<table class="bwT"><tr><td>Bits en 1 (popcount)</td><td class="n">${p}</td></tr><tr><td>Paridad</td><td class="n">${p&1?'impar (1)':'par (0)'}</td></tr><tr><td>Ceros a la izquierda (clz)</td><td class="n">${clz(v)}</td></tr><tr><td>Ceros a la derecha (ctz)</td><td class="n">${ctz(v)}</td></tr><tr><td>Bit más alto encendido</td><td class="n">${v?V.W-1-clz(v):'—'}</td></tr><tr><td>¿Potencia de 2?</td><td class="n">${v&&!(v&(v-B1))?'sí, 2^'+ctz(v):'no'}</td></tr><tr><td>Bits invertidos (rev)</td><td class="n">${hexW(rev(v))}</td></tr>${V.W>8?`<tr><td>Bytes invertidos (bswap)</td><td class="n">${hexW(bswap(v))}</td></tr>`:''}<tr><td>Código Gray</td><td class="n">${binW(v^(v>>B1))}</td></tr></table>`}
+/* ---------- expresiones ---------- */
+function renderE(){const e=V.E,env={A:valOf(e.A,'A'),B:valOf(e.B,'B'),C:valOf(e.Cv,'C')};env.X=env.A;const ast=parse(e.x),steps=[];const v=evalE(ast,env,steps);
+  $('bw-main').innerHTML=`<div class="it"><b>${esc(show(ast))}</b>${grid([{lb:'A',bits:bitsOf(env.A),id:'EA'},{lb:'B',bits:bitsOf(env.B),id:'EB'},{lb:'=',bits:bitsOf(v),cls:'r'}])}</div>`;
+  $('bw-side').innerHTML=card('y','Resultado',reprTable(v,''))+card('','Propiedades',propsHTML(v));
+  $('bw-data').innerHTML=`<h2>Paso a paso</h2><p style="color:var(--mut);font-size:14px">Se evalúa con la precedencia de C: primero ~ y − unario, luego * / %, + −, desplazamientos, &amp;, ^ y al final |.</p><div class="bwsc"><table class="bwT"><tr><th>#</th><th>Subexpresión</th><th>Binario</th><th>Hex</th><th>Decimal</th></tr>${steps.map((s,i)=>`<tr${i===steps.length-1?' class="hl"':''}><td>${i+1}</td><td class="n">${esc(s.s)}</td><td class="n">${binW(s.v)}</td><td class="n">${hexW(s.v)}</td><td class="n">${V.sg?toS(s.v):s.v}</td></tr>`).join('')||`<tr><td colspan="5">El valor es directo: ${hexW(v)}</td></tr>`}</table></div>
+  <h2 style="margin-top:22px">Operadores y funciones</h2><table class="bwT"><tr><td class="n">&amp;  |  ^  ~</td><td>AND, OR, XOR, NOT (también and, or, xor, not)</td></tr><tr><td class="n">&lt;&lt;  &gt;&gt;  &gt;&gt;&gt;</td><td>desplazamientos (&gt;&gt; es aritmético si eliges «con signo»)</td></tr><tr><td class="n">+ − * / %</td><td>aritmética en ${V.W} bits</td></tr><tr><td class="n">rol(x,n) ror(x,n)</td><td>rotaciones</td></tr><tr><td class="n">popcnt clz ctz parity</td><td>contar bits</td></tr><tr><td class="n">rev bswap gray abs</td><td>invertir bits, invertir bytes, código Gray, valor absoluto</td></tr><tr><td class="n">bit(x,n) set clr tog</td><td>leer, encender, apagar o invertir el bit n</td></tr><tr><td class="n">0x1F  0b1010  0o17  'A'</td><td>hexadecimal, binario, octal y carácter ASCII</td></tr></table>`}
+/* ---------- representación ---------- */
+function renderR(){const r=V.R;if(r.sub==='I')return renderRI();return renderRF()}
+function renderRI(){const r=V.R,w=V.W,src=String(r.I).trim();if(!src)throw new Error('Escribe un número.');let x;try{x=evalE(parse(src),{},null);const neg=/^\s*-/.test(src);x=neg?toS(x):x}catch(e){throw new Error('Número: '+e.message)}
+  // valor matemático: si se escribió decimal se interpreta tal cual
+  let val=null;if(/^\s*[-+]?\d[\d_]*\s*$/.test(src))val=BigInt(src.replace(/[_\s+]/g,''));else val=V.sg?toS(x):wrap(x);
+  const half=B1<<BigInt(w-1),full=B1<<BigInt(w);const rows=[];
+  const uOk=val>=B0&&val<full,sOk=val>=-half&&val<half,smOk=val>-half&&val<half,exOk=val>=-half&&val<half;
+  const c2=sOk?wrap(val):null,c1=smOk?(val>=0?val:wrap(~(-val))):null,sm=smOk?(val>=0?val:((-val)|half)):null,ex=exOk?val+half:null;
+  const tr=(lab,ok,v,rng,note)=>`<tr${note?' class="hl"':''}><td>${lab}<br><small style="color:var(--mut)">${rng}</small></td><td class="n">${ok&&v!=null?binW(v,w):'no cabe'}</td><td class="n">${ok&&v!=null?'0x'+v.toString(16).toUpperCase().padStart(w/4,'0'):''}</td></tr>`;
+  const bcdDigits=String(val<0?-val:val);const bcd=bcdDigits.split('').map(d=>Number(d).toString(2).padStart(4,'0')).join(' ');
+  $('bw-main').innerHTML=`<div class="it"><b>${esc(String(val))} en ${w} bits (complemento a 2)</b>${sOk?grid([{lb:'C2',bits:bitsOf(c2),id:'RI',fcls:i=>i===w-1?'fs':''}]):`<p style="color:#e03131">${esc(String(val))} no cabe en ${w} bits con signo (rango ${-half} a ${half-B1}).</p>`}<p style="font-size:12.5px;color:var(--mut);margin:0">El bit ${w-1} (marcado en rojo) es el bit de signo: pesa −2^${w-1} = ${-half}.</p></div>`;
+  $('bw-side').innerHTML=card('y','Representaciones',`<div class="bwsc"><table class="bwT"><tr><th>Sistema</th><th>Binario</th><th>Hex</th></tr>${tr('Sin signo',uOk,val,`0 a ${full-B1}`)}${tr('Complemento a 2',sOk,c2,`${-half} a ${half-B1}`,1)}${tr('Complemento a 1',smOk,c1,`${-(half-B1)} a ${half-B1}`)}${tr('Signo y magnitud',smOk,sm,`${-(half-B1)} a ${half-B1}`)}${tr('Exceso '+half,exOk,ex,`${-half} a ${half-B1}`)}</table></div><p>BCD (cada dígito decimal en 4 bits): <span style="font-family:var(--mono)">${val<0?'− ':''}${bcd}</span></p>${uOk?`<p>Código Gray: <span style="font-family:var(--mono)">${binW(val^(val>>B1),w)}</span></p>`:''}`);
+  let st=[];if(val<0&&sOk){const p=-val;st=[['Escribe la magnitud en binario',`|${val}| = ${p} = ${binW(p,w)}`],['Invierte todos los bits (complemento a 1)',binW(wrap(~p),w)],['Suma 1 (complemento a 2)',`${binW(wrap(~p),w)} + 1 = ${binW(c2,w)}`],['Comprobación',`−${half}·${(c2>>BigInt(w-1))&B1} + ${c2&(half-B1)} = ${val}`]]}
+  else if(sOk||uOk){const v2=val;const parts=[];for(let i=w-1;i>=0;i--)if((v2>>BigInt(i))&B1)parts.push(`2^${i}`);st=[['Divide entre 2 y junta los residuos (o suma potencias de 2)',`${val} = ${parts.join(' + ')||'0'}`],['En binario de '+w+' bits',binW(val,w)],[val>=half?'Ojo con el signo':'Bit de signo',val>=half?`Como el bit ${w-1} vale 1, leído con signo (C2) este patrón vale ${toS(val)}.`:`El bit ${w-1} es 0, así que con signo o sin signo vale lo mismo.`]]}
+  $('bw-data').innerHTML=`<h2>Paso a paso</h2><ol class="lpst">${st.map(([t,b])=>`<li><div><b>${esc(t)}</b><p style="font-family:var(--mono)">${esc(b)}</p></div></li>`).join('')}</ol>`}
+/* punto flotante IEEE-754 */
+function fparse(src,P){const s=String(src).trim();if(/^0x[0-9a-f]+$/i.test(s)){const n=BigInt(s);const bits=P===32?32:64;if(n>=(B1<<BigInt(bits)))throw new Error(`Ese patrón tiene más de ${bits} bits.`);return{bits:n,fromBits:true}}
+  let x;const l=s.toLowerCase();if(/^[-+]?(inf|infinito|infinity|∞)$/.test(l))x=l.startsWith('-')?-Infinity:Infinity;else if(l==='nan')x=NaN;else{x=Number(s.replace(/,/g,'.'));if(!isFinite(x)&&!/inf/.test(l)){try{x=num(s,'el número')}catch(e){throw new Error('No entiendo el número. Ejemplos: 0.1, -3.75, 1e-40, 0x3DCCCCCD.')}}}
+  const dv=new DataView(new ArrayBuffer(8));if(P===32){dv.setFloat32(0,x);return{bits:BigInt(dv.getUint32(0)),x}}dv.setFloat64(0,x);return{bits:dv.getBigUint64(0),x}}
+function exactDec(m,e){// m·2^e exacto como texto decimal
+  if(m===B0)return'0';if(e>=0)return(m<<BigInt(e)).toString();const k=-e;const num5=m*(5n**BigInt(k));let s=num5.toString().padStart(k+1,'0');let ip=s.slice(0,s.length-k),fp=s.slice(s.length-k).replace(/0+$/,'');return ip+(fp?'.'+fp:'')}
+function renderRF(){const r=V.R,P=Number(r.P)===64?64:32,EB=P===32?8:11,MB=P===32?23:52,bias=(1<<(EB-1))-1;const f=fparse(r.F,P);const bits=f.bits;
+  const s=Number(bits>>BigInt(P-1)),eraw=Number((bits>>BigInt(MB))&((B1<<BigInt(EB))-B1)),mraw=bits&((B1<<BigInt(MB))-B1);
+  const dv=new DataView(new ArrayBuffer(8));let val;if(P===32){dv.setUint32(0,Number(bits));val=dv.getFloat32(0)}else{dv.setBigUint64(0,bits);val=dv.getFloat64(0)}
+  const emax=(1<<EB)-1;let kind,E,M;if(eraw===emax)kind=mraw?'NaN (no es un número)':'Infinito';else if(eraw===0)kind=mraw?'Subnormal (desnormalizado)':'Cero';else kind='Normal';
+  if(eraw===0){E=1-bias;M=mraw}else{E=eraw-bias;M=mraw|(B1<<BigInt(MB))}
+  const exact=eraw===emax?(mraw?'NaN':(s?'−∞':'+∞')):(s?'-':'')+exactDec(M,E-MB);
+  const fcls=i=>i===P-1?'fs':i>=MB?'fe':'fm';
+  $('bw-main').innerHTML=`<div class="it"><b>${P===32?'float (32 bits)':'double (64 bits)'} · ${esc(kind)}</b>${grid([{lb:'bits',bits:bitsOf(bits,P),id:'RF',fcls}],{w:P})}<div class="bwfl"><span style="border-color:#e03131;color:#e03131">signo: 1 bit</span><span style="border-color:#1971c2;color:#1971c2">exponente: ${EB} bits (sesgo ${bias})</span><span style="border-color:#2f9e44;color:#2f9e44">mantisa: ${MB} bits</span></div></div>`;
+  const hex='0x'+bits.toString(16).toUpperCase().padStart(P/4,'0');const by=bytesOf(bits,P);
+  const ulp=eraw===emax?NaN:Math.pow(2,E-MB);let err=f.x!=null&&isFinite(f.x)&&isFinite(val)?Math.abs(val-f.x):NaN;
+  const lit=String(r.F).trim().replace(',','.');if(eraw!==emax&&/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(lit)){const toFr=t=>{let m=t.match(/^([-+]?)(\d*)\.?(\d*)(?:e([-+]?\d+))?$/i);let ip=m[2]||'0',fp=m[3]||'',ex=+(m[4]||0);let digits=BigInt((ip+fp)||'0'),scale=fp.length-ex;if(m[1]==='-')digits=-digits;return{d:digits,sc:scale}};
+    const a1=toFr(lit),a2=toFr(exact);const sc=Math.max(a1.sc,a2.sc,0);const up=(x)=>x.sc<0?x.d*10n**BigInt(-x.sc)*10n**BigInt(sc):x.d*10n**BigInt(sc-x.sc);let dif=up(a2)-up(a1);if(dif<0n)dif=-dif;const ds=dif.toString();err=dif===0n?0:Number(ds.slice(0,17))*Math.pow(10,ds.length-Math.min(17,ds.length)-sc)}
+  $('bw-side').innerHTML=card('y','Valor guardado',`<table class="bwT"><tr><td>Tipo</td><td class="n">${esc(kind)}</td></tr><tr><td>Valor</td><td class="n">${esc(String(val))}</td></tr><tr><td>Valor exacto en memoria</td><td class="n">${esc(exact.length>420?exact.slice(0,420)+'…':exact)}</td></tr>${isFinite(err)&&err>0?`<tr><td>Error de redondeo</td><td class="n">${err.toExponential(4)}</td></tr>`:isFinite(err)?'<tr><td>Error de redondeo</td><td class="n">0 (exacto)</td></tr>':''}<tr><td>Hex</td><td class="n">${hex}</td></tr><tr><td>Bytes (BE / LE)</td><td class="n">${by.map(h2).join(' ')}<br>${by.slice().reverse().map(h2).join(' ')}</td></tr>${isFinite(ulp)?`<tr><td>Separación con el siguiente (ULP)</td><td class="n">2^${E-MB} ≈ ${ulp.toExponential(4)}</td></tr>`:''}</table>`)+card('','Campos',`<table class="bwT"><tr><td style="color:#e03131">Signo</td><td class="n">${s} → ${s?'negativo':'positivo'}</td></tr><tr><td style="color:#1971c2">Exponente</td><td class="n">${eraw.toString(2).padStart(EB,'0')} = ${eraw}${kind==='Normal'?` → ${eraw} − ${bias} = ${E}`:kind.startsWith('Sub')?` → exponente fijo 1 − ${bias} = ${E}`:''}</td></tr><tr><td style="color:#2f9e44">Mantisa</td><td class="n">${kind==='Normal'?'1.':kind.startsWith('Sub')?'0.':''}${mraw.toString(2).padStart(MB,'0').replace(/0+$/,'')||'0'}</td></tr></table>`);
+  let st=[];if(kind==='Normal'||kind.startsWith('Sub')){const frac=Number(M)/Math.pow(2,MB);st.push(['Fórmula',kind==='Normal'?`(−1)^s × 1.m × 2^(e − ${bias})`:`(−1)^s × 0.m × 2^(1 − ${bias})`],['Sustituyendo',`(−1)^${s} × ${frac} × 2^${E} = ${val}`]);if(f.x!=null&&isFinite(f.x)&&f.x!==0){const ab=Math.abs(f.x),e2=Math.floor(Math.log2(ab));st.unshift(['Normaliza el número',`${ab} = ${(ab/Math.pow(2,e2))} × 2^${e2}`],['Exponente guardado',`${e2} + ${bias} = ${e2+bias} = ${(e2+bias).toString(2)}`])}
+    if(isFinite(err)&&err>0)st.push(['Por qué no es exacto',`${f.x} no tiene una expansión binaria finita (como 1/3 en decimal), así que se redondea a los ${MB+1} bits más cercanos.`])}
+  else st.push(['Caso especial',kind==='Cero'?'Exponente y mantisa en 0. Existen +0 y −0.':kind==='Infinito'?'Exponente todo en 1 y mantisa 0.':'Exponente todo en 1 y mantisa distinta de 0.']);
+  $('bw-data').innerHTML=`<h2>Paso a paso</h2><ol class="lpst">${st.map(([t,b])=>`<li><div><b>${esc(t)}</b><p style="font-family:var(--mono)">${esc(b)}</p></div></li>`).join('')}</ol>`}
+/* ---------- bytes y texto ---------- */
+function toBytes(src,fmt,name){const s=String(src);if(fmt==='t')return Array.from(new TextEncoder().encode(s));if(fmt==='h'){const t=s.replace(/0x/gi,'').replace(/[\s,:;-]/g,'');if(!t)return[];if(!/^[0-9a-fA-F]*$/.test(t))throw new Error(`${name}: en hexadecimal solo van 0–9 y A–F.`);if(t.length%2)throw new Error(`${name}: el hexadecimal debe tener un número par de dígitos.`);return t.match(/../g).map(x=>parseInt(x,16))}
+  if(fmt==='b'){const t=s.replace(/[\s,]/g,'');if(!/^[01]*$/.test(t)||t.length%8)throw new Error(`${name}: en binario van grupos de 8 bits.`);return(t.match(/.{8}/g)||[]).map(x=>parseInt(x,2))}
+  if(fmt==='64'){try{return Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0))}catch(e){throw new Error(`${name}: Base64 no válido.`)}}return[]}
+const CRCT={};function crcTable(poly,w,refl){const key=poly+'_'+w+'_'+refl;if(CRCT[key])return CRCT[key];const t=[];for(let i=0;i<256;i++){let c;if(refl){c=i;for(let k=0;k<8;k++)c=c&1?(c>>>1)^poly:c>>>1}else{c=i<<(w-8);const top=1<<(w-1),m=w===32?0xFFFFFFFF:(1<<w)-1;for(let k=0;k<8;k++)c=c&top?((c<<1)^poly)&m:(c<<1)&m}t.push(c>>>0)}return CRCT[key]=t}
+function crc(by,{w,poly,init,refl,xo}){const t=crcTable(poly,w,refl);let c=init>>>0;const m=w===32?0xFFFFFFFF:(1<<w)-1;for(const b of by){if(refl)c=(t[(c^b)&0xFF]^(c>>>8))>>>0;else c=(t[((c>>>(w-8))^b)&0xFF]^(c<<8))&m}return((c^xo)&m)>>>0}
+function sums(by){let x=0,s8=0,s16=0;for(const b of by){x^=b;s8=(s8+b)&0xFF;s16=(s16+b)&0xFFFF}let ic=0;for(let i=0;i<by.length;i+=2){ic+=(by[i]<<8)|(by[i+1]||0);ic=(ic&0xFFFF)+(ic>>>16)}ic=(~ic)&0xFFFF;let a=1,b2=0;for(const c of by){a=(a+c)%65521;b2=(b2+a)%65521}let f1=0,f2=0;for(const c of by){f1=(f1+c)%255;f2=(f2+f1)%255}
+  const hx=(v,n)=>'0x'+(v>>>0).toString(16).toUpperCase().padStart(n,'0');
+  return[['XOR de todos los bytes (LRC)',hx(x,2),'Cada byte se combina con XOR; detecta cualquier error en un solo bit.'],['Suma de 8 bits',hx(s8,2),'Suma de los bytes módulo 256.'],['Checksum complemento a 2',hx((256-s8)&0xFF,2),'Byte que hace que la suma total dé 0 (Intel HEX, etc.).'],['Suma de 16 bits',hx(s16,4),''],['Internet checksum (RFC 1071)',hx(ic,4),'Suma en complemento a 1 de palabras de 16 bits (IP, TCP, UDP).'],['Fletcher-16',hx((f2<<8)|f1,4),''],['Adler-32',hx(((b2<<16)|a)>>>0,8),'Usado en zlib.'],['CRC-8 (poly 0x07)',hx(crc(by,{w:8,poly:0x07,init:0,refl:false,xo:0}),2),''],['CRC-16/CCITT-FALSE',hx(crc(by,{w:16,poly:0x1021,init:0xFFFF,refl:false,xo:0}),4),''],['CRC-16/MODBUS',hx(crc(by,{w:16,poly:0xA001,init:0xFFFF,refl:true,xo:0}),4),''],['CRC-32 (ZIP, Ethernet, PNG)',hx(crc(by,{w:32,poly:0xEDB88320,init:0xFFFFFFFF,refl:true,xo:0xFFFFFFFF}),8),'']]}
+function hexdump(by,max=512){let o='';const n=Math.min(by.length,max);for(let i=0;i<n;i+=16){const row=by.slice(i,Math.min(i+16,n));o+=i.toString(16).toUpperCase().padStart(6,'0')+'  '+row.map(h2).join(' ').padEnd(47,' ')+'  '+row.map(asc).join('')+'\n'}if(by.length>max)o+=`… (${by.length-max} bytes más)\n`;return o||'(vacío)'}
+const b64=by=>{let s='';for(const b of by)s+=String.fromCharCode(b);return btoa(s)};
+function endianHTML(by){if(by.length<2)return'<p>Escribe al menos 2 bytes para interpretarlos como números.</p>';const u=new Uint8Array(8);by.slice(0,8).forEach((b,i)=>u[i]=b);const dv=new DataView(u.buffer);const r=[];
+  r.push(['uint16',dv.getUint16(0,false),dv.getUint16(0,true)],['int16',dv.getInt16(0,false),dv.getInt16(0,true)]);if(by.length>=4)r.push(['uint32',dv.getUint32(0,false),dv.getUint32(0,true)],['int32',dv.getInt32(0,false),dv.getInt32(0,true)],['float32',+dv.getFloat32(0,false).toPrecision(9),+dv.getFloat32(0,true).toPrecision(9)]);if(by.length>=8)r.push(['uint64',dv.getBigUint64(0,false),dv.getBigUint64(0,true)],['float64',dv.getFloat64(0,false),dv.getFloat64(0,true)]);
+  return`<p>Primeros bytes: <span style="font-family:var(--mono)">${by.slice(0,8).map(h2).join(' ')}</span></p><div class="bwsc"><table class="bwT"><tr><th>Tipo</th><th>Big endian</th><th>Little endian</th></tr>${r.map(x=>`<tr><td>${x[0]}</td><td class="n">${esc(String(x[1]))}</td><td class="n">${esc(String(x[2]))}</td></tr>`).join('')}</table></div><p>Big endian guarda primero el byte más significativo (redes, Java); little endian primero el menos significativo (x86, ARM normalmente).</p>`}
+function renderB(){const b=V.B,data=toBytes(b.data,b.df,'Datos'),key=toBytes(b.key,b.kf,'Clave');const out=key.length?data.map((x,i)=>x^key[i%key.length]):data.slice();
+  const txt=(()=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(out))}catch(e){return null}})(),printable=txt!=null&&!/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(txt);
+  const n=Math.min(data.length,12);let rows='';for(let i=0;i<n;i++){const k=key.length?key[i%key.length]:0;rows+=`<tr><td class="n">${i}</td><td class="n">${h2(data[i])}<br><small>${data[i].toString(2).padStart(8,'0')}</small></td><td class="n">${h2(k)}<br><small>${k.toString(2).padStart(8,'0')}</small></td><td class="n"><b style="display:inline">${h2(out[i])}</b><br><small>${out[i].toString(2).padStart(8,'0')}</small></td></tr>`}
+  $('bw-main').innerHTML=`<div class="it"><b>Datos (${data.length} byte${data.length===1?'':'s'})</b><div class="bwhex">${esc(hexdump(data))}</div></div><div class="it" style="margin-top:14px"><b>Datos ⊕ clave${key.length?` (clave de ${key.length} byte${key.length>1?'s':''}, se repite)`:' (sin clave)'}</b><div class="bwsc"><table class="bwT"><tr><th>#</th><th>Dato</th><th>Clave</th><th>XOR</th></tr>${rows}</table></div>${data.length>n?`<p style="font-size:12.5px;color:var(--mut)">Se muestran los primeros ${n} bytes.</p>`:''}<p style="margin:8px 0 2px;font-size:13px;color:var(--mut)">Resultado en hex</p><div class="bwout">${esc(out.map(h2).join(' '))||'—'}</div><p style="margin:8px 0 2px;font-size:13px;color:var(--mut)">Base64</p><div class="bwout">${esc(b64(out))||'—'}</div>${printable&&out.length?`<p style="margin:8px 0 2px;font-size:13px;color:var(--mut)">Como texto</p><div class="bwout">${esc(txt)}</div>`:''}<p style="font-size:13px;color:var(--mut)">Para descifrar se aplica XOR otra vez con la misma clave: (dato ⊕ clave) ⊕ clave = dato. <button type="button" id="bw-swap" style="min-height:32px;padding:0 10px;border-radius:8px;font-size:13px">Usar el resultado como datos</button></p></div>`;
+  $('bw-side').innerHTML=card('y','Checksums y CRC de los datos',`<div class="bwsc"><table class="bwT">${sums(data).map(([t,v,d])=>`<tr><td>${esc(t)}${d?`<br><small style="color:var(--mut)">${esc(d)}</small>`:''}</td><td class="n">${v}</td></tr>`).join('')}</table></div>`)+card('','Los mismos bytes como números',endianHTML(data));
+  $('bw-data').innerHTML=`<h2>Cómo funciona</h2><ol class="lpst"><li><div><b>Del texto a bytes</b><p>El texto se codifica en UTF-8: las letras ASCII ocupan 1 byte y las acentuadas 2 (por ejemplo «á» = C3 A1).</p></div></li><li><div><b>Cifrado XOR</b><p>Cada byte de los datos se combina con el byte de la clave en la misma posición (la clave se repite). Es la base de los cifrados de flujo; con una clave tan larga como el mensaje, aleatoria y de un solo uso es el «one-time pad». Con una clave corta y repetida es fácil de romper.</p></div></li><li><div><b>CRC</b><p>Trata los datos como un polinomio en binario y calcula el residuo de dividirlo entre un polinomio fijo usando XOR en lugar de restas. Detecta ráfagas de errores mucho mejor que una suma simple. Comprobación estándar: el CRC-32 de «123456789» es CBF43926.</p></div></li></ol>`;
+  const sw=$('bw-swap');if(sw)sw.onclick=()=>{V.B.data=out.map(h2).join(' ');V.B.df='h';renderIn();run()}}
+/* ---------- entradas ---------- */
+const fld=(o,k,lb,cls='e',ph='')=>`<input class="${cls}" data-k="${k}" value="${esc(o[k])}" aria-label="${esc(lb)}"${ph?` placeholder="${esc(ph)}"`:''} spellcheck="false" autocapitalize="off" autocomplete="off">`;
+const segH=(key,cur,items)=>`<div class="seg vxs" role="group" data-g="${key}">${items.map(([v,t])=>`<button type="button" data-v="${v}"${String(v)===String(cur)?' class="on"':''}>${t}</button>`).join('')}</div>`;
+const wRow=()=>`<div class="vxr"><span class="l">Tamaño</span>${segH('W',V.W,[[8,'8 bits'],[16,'16'],[32,'32'],[64,'64']])}${segH('sg',V.sg?1:0,[[0,'sin signo'],[1,'con signo']])}</div>`;
+function renderIn(){let h='';const v=mode==='R'?V.R:mode==='C'?V.C:mode==='E'?V.E:V.B;
+  if(mode==='C'){h+=wRow()+`<div class="vxr"><span class="l">A =</span>${fld(V.C,'A','A')}</div>${UN.has(V.C.op)?'':`<div class="vxr"><span class="l">B =</span>${fld(V.C,'B','B')}</div>`}${SH.has(V.C.op)?`<div class="vxr"><span class="l">n =</span>${fld(V.C,'n','Desplazamiento n','n')}<span class="t">lugares</span></div>`:''}<div class="bwops" role="group" aria-label="Operación">${OPS.map(o=>`<button type="button" data-op="${o[0]}"${o[0]===V.C.op?' class="on"':''} title="${esc(o[2])}">${esc(o[1])}</button>`).join('')}</div>`}
+  else if(mode==='E')h+=wRow()+`<div class="vxr"><span class="l">f =</span>${fld(V.E,'x','Expresión')}</div><div class="vxr"><span class="l">A =</span>${fld(V.E,'A','A','n')}<span class="t">B =</span>${fld(V.E,'B','B','n')}<span class="t">C =</span>${fld(V.E,'Cv','C','n')}</div>`;
+  else if(mode==='R'){h+=segH('sub',V.R.sub,[['I','Enteros'],['F','Punto flotante IEEE-754']]);if(V.R.sub==='I')h+=wRow()+`<div class="vxr"><span class="l">Número</span>${fld(V.R,'I','Número entero')}</div>`;else h+=`<div class="vxr"><span class="l">Precisión</span>${segH('P',V.R.P,[['32','float (32 bits)'],['64','double (64 bits)']])}</div><div class="vxr"><span class="l">Número</span>${fld(V.R,'F','Número real o patrón hex')}</div>`}
+  else{h+=`<div class="vxr"><span class="l">Datos</span>${segH('df',V.B.df,[['t','Texto'],['h','Hex'],['b','Binario'],['64','Base64']])}</div><textarea data-k="data" aria-label="Datos" spellcheck="false">${esc(V.B.data)}</textarea><div class="vxr"><span class="l">Clave XOR</span>${segH('kf',V.B.kf,[['t','Texto'],['h','Hex'],['b','Binario']])}</div><div class="vxr">${fld(V.B,'key','Clave','e','vacía = sin XOR')}</div>`}
+  $('bw-in').innerHTML=h}
+const HELP={C:'Escribe A y B en decimal, hex (0xFF), binario (0b1010), octal (0o17) o como carácter (\'A\'); también puedes escribir expresiones como 1<<5. Elige la operación y el tamaño de palabra.',E:'Escribe una expresión como en C, por ejemplo (A ^ B) & 0xFF, A & -A o rol(A, 4). Se muestra el valor de cada subexpresión.',R:'Mira cómo se guarda un número en memoria: complemento a 2 y otros sistemas para enteros, o el formato IEEE-754 (signo, exponente y mantisa) para reales. En flotante también puedes escribir el patrón en hex, por ejemplo 0x3F800000.',B:'Escribe texto o bytes. Se muestra el volcado hexadecimal, el cifrado XOR con una clave, varios checksums y CRC, y cómo se leen esos bytes en big y little endian.'};
+const EX={C:[['XOR 0xF0 ⊕ 0xAA',{A:'0xF0',B:'0xAA',op:'xor'},{W:8,sg:false}],['Máscara: nibble bajo',{A:'0x5C',B:'0x0F',op:'and'},{W:8}],['Encender el bit 3',{A:'0b10000001',B:'1<<3',op:'or'},{W:8}],['Invertir bits con XOR',{A:'0b11001100',B:'0b00001111',op:'xor'},{W:8}],['NOT de 5',{A:'5',op:'not'},{W:8,sg:true}],['>> aritmético de −16',{A:'-16',op:'shr',n:'2'},{W:8,sg:true}],['Rotar 0x81',{A:'0x81',op:'rol',n:'1'},{W:8}],['Suma con acarreo',{A:'200',B:'100',op:'add'},{W:8,sg:false}],['Desbordamiento con signo',{A:'100',B:'50',op:'add'},{W:8,sg:true}],['Resta 5 − 9',{A:'5',B:'9',op:'sub'},{W:8,sg:true}]],
+  E:[['(A ^ B) & 0xFF',{x:'(A ^ B) & 0xFF',A:'0x3C',B:'0xA5'},{W:8}],['Bit más bajo: A & −A',{x:'A & -A',A:'0b01101000'},{W:8}],['Quitar el bit más bajo',{x:'A & (A - 1)',A:'0b01101000'},{W:8}],['Intercambio con XOR',{x:'A ^ B ^ A',A:'7',B:'12'},{W:8}],['¿Potencia de 2?',{x:'!(A & (A - 1))',A:'64'},{W:8}],['Rotar 32 bits',{x:'rol(A, 8)',A:'0x12345678'},{W:32}],['Contar bits',{x:'popcnt(A)',A:'0xF0F0'},{W:16}],['Extraer campo 5..3',{x:'(A >> 3) & 0b111',A:'0b10101100'},{W:8}],['Mayúscula → minúscula',{x:"A | 0x20",A:"'G'"},{W:8}]],
+  R:[['−5 en 8 bits',{sub:'I',I:'-5'},{W:8}],['−128',{sub:'I',I:'-128'},{W:8}],['200 (¿cabe con signo?)',{sub:'I',I:'200'},{W:8}],['1234 en 16 bits',{sub:'I',I:'1234'},{W:16}],['0.1 en float',{sub:'F',F:'0.1',P:'32'}],['−3.75',{sub:'F',F:'-3.75',P:'32'}],['0.1 en double',{sub:'F',F:'0.1',P:'64'}],['Subnormal',{sub:'F',F:'1e-40',P:'32'}],['Infinito 0x7F800000',{sub:'F',F:'0x7F800000',P:'32'}],['1.0 = 0x3F800000',{sub:'F',F:'0x3F800000',P:'32'}]],
+  B:[['Cifrar con XOR',{data:'Hola mundo',df:'t',key:'clave',kf:'t'}],['Vector de prueba CRC',{data:'123456789',df:'t',key:'',kf:'t'}],['Bytes en hex',{data:'DE AD BE EF 01 02',df:'h',key:'FF',kf:'h'}],['Texto con acentos',{data:'Año: ñandú',df:'t',key:'',kf:'t'}],['Endianness de 0x12345678',{data:'12 34 56 78',df:'h',key:'',kf:'h'}]]};
+function setMode(m){mode=m;$('bw-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('bw-help').textContent=HELP[m];$('bw-ex').innerHTML=EX[m].map((e,i)=>`<button type="button" data-i="${i}">${esc(e[0])}</button>`).join('');renderIn()}
+function run(){const er=$('bw-err');er.style.display='none';try{({C:renderC,E:renderE,R:renderR,B:renderB})[mode]();save()}catch(e){er.textContent=String(e&&e.message||e);er.style.display='block'}}
+let tm=0;
+$('bw-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;setMode(b.dataset.m);run()});
+$('bw-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=EX[mode][+b.dataset.i];Object.assign(mode==='C'?V.C:mode==='E'?V.E:mode==='R'?V.R:V.B,x[1]);if(x[2]){if(x[2].W)V.W=x[2].W;if('sg'in x[2])V.sg=x[2].sg}renderIn();run()});
+$('bw-in').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.op){V.C.op=b.dataset.op;renderIn();run();return}const g=b.parentElement.dataset.g;if(!g)return;const v=b.dataset.v;if(g==='W')V.W=+v;else if(g==='sg')V.sg=v==='1';else if(g==='sub')V.R.sub=v;else if(g==='P')V.R.P=v;else if(g==='df')V.B.df=v;else if(g==='kf')V.B.kf=v;renderIn();run()});
+$('bw-in').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const o=mode==='C'?V.C:mode==='E'?V.E:mode==='R'?V.R:V.B;o[k]=t.value;clearTimeout(tm);tm=setTimeout(run,250)});
+$('bw-fm').addEventListener('submit',e=>{e.preventDefault();run()});
+const fmtBits=v=>V.W<=16?'0b'+wrap(v).toString(2).padStart(V.W,'0'):hexW(v);
+$('bw-main').addEventListener('click',e=>{const b=e.target.closest('button.bwb[data-r]');if(!b)return;const r=b.dataset.r,i=BigInt(+b.dataset.i);try{
+  if(r==='A'||r==='B'){const v=valOf(V.C[r],r)^(B1<<i);V.C[r]=fmtBits(v)}else if(r==='EA'||r==='EB'){const k=r==='EA'?'A':'B';V.E[k]=fmtBits(valOf(V.E[k],k)^(B1<<i))}
+  else if(r==='RI'){const half=B1<<BigInt(V.W-1);let v=wrap(BigInt(String(V.R.I).trim().replace(/[_\s+]/g,'')))^(B1<<i);V.R.I=String(v>=half?v-(B1<<W()):v)}
+  else if(r==='RF'){const P=Number(V.R.P)===64?64:32,f=fparse(V.R.F,P),nb=f.bits^(B1<<i);V.R.F='0x'+nb.toString(16).toUpperCase().padStart(P/4,'0')}
+  renderIn();run()}catch(err){}});
+addEventListener('resize',()=>{if(!$('v-bw').hidden){clearTimeout(tm);tm=setTimeout(run,150)}});
+setMode(mode);let started=false;const go=()=>{if($('v-bw').hidden)return;if(started)return;started=true;run()};
+addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new MutationObserver(()=>setTimeout(go,0)).observe($('v-bw'),{attributes:true,attributeFilter:['hidden']});
+}
+}
+}
+</script>
+<script>
+{
+const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["matrices", "Matrices", "[ ]", null], ["numericos", "Métodos numéricos", "≈", null], ["plano-fase", "Plano fase", "◎", null], ["vectorial", "Cálculo vectorial", "∇", null], ["control", "Sistemas de control", "⟲", null], ["diagramas", "Diagramas de bloques", "⧉", null], ["bits", "Bits y bytes", "⊕", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
 const $=id=>document.getElementById(id),sb=$('sb'),sc=$('scrim'),bo=$('sbo');
 const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o);bo.setAttribute('aria-expanded',o)};
 bo.addEventListener('click',()=>open(true));$('sbx').addEventListener('click',()=>open(false));sc.addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function route(){const h=location.hash.slice(1),k=S.some(s=>s[0]===h)?h:'edo',s=S.find(x=>x[0]===k);
   document.querySelectorAll('.sb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===k)&&a.setAttribute('aria-current','page'));
-  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d',matrices:'v-mx',numericos:'v-nm','plano-fase':'v-pf',vectorial:'v-vc',control:'v-ct',diagramas:'v-bd','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
+  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d',matrices:'v-mx',numericos:'v-nm','plano-fase':'v-pf',vectorial:'v-vc',control:'v-ct',diagramas:'v-bd',bits:'v-bw','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
   if(!(k in V)){$('so-ic').textContent=s[2];$('so-t').textContent=s[1]+': muy pronto';$('so-d').textContent=s[3]}
   document.title=(k==='edo'?'Ecuaciones diferenciales':s[1])+' · Cálculo a la mano';open(false);if(h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
