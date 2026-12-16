@@ -201,7 +201,7 @@ canvas.dg{cursor:grabbing}
       <label>y máx<input id="yb" value="20"></label>
     </div>
     <div class="cv"><canvas id="cv" role="img" aria-label="Campo de pendientes y curvas solución"></canvas><div class="zb"><button id="zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="zh" type="button" aria-label="Vista inicial" title="Inicio: ver todo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
-    <div class="lg"><span><i style="background:var(--g)"></i>Condición principal</span><span><i style="background:var(--b)"></i>Otras condiciones (cada una con su color)</span><span><i style="background:var(--warn)"></i>Soluciones constantes</span></div>
+    <div class="lg"><span><i style="background:var(--g)"></i>Condición principal</span><span><i style="background:var(--b)"></i>Otras condiciones (cada una con su color)</span><span><i style="background:var(--warn)"></i>Soluciones constantes</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 7px)"></i>Fórmula exacta</span></div>
     <div class="bar"><span id="rd">Toca para agregar una condición · arrastra para moverte · rueda o pellizco para zoom</span><div><button id="clr" type="button">Dejar solo la principal</button></div></div>
   </section>
 
@@ -245,12 +245,37 @@ th:first-child,td:first-child{text-align:left}
 tr.k td{color:var(--g);font-weight:500}
 footer{color:var(--mut);font-size:13px;padding:0 0 40px}
 </style>
+<style>
+#es-sec{padding-top:8px}
+#es{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.es-w{color:var(--mut);margin:0;font-size:15px}
+.es-m{font-size:14px;color:var(--mut);margin-bottom:10px}.es-m b{color:var(--ink);font-weight:600}
+.es-st{display:flex;flex-direction:column;gap:10px;counter-reset:es}
+.es-s{padding-left:30px;position:relative;counter-increment:es}
+.es-s::before{content:counter(es);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--mut);font-size:12px;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.es-s p{margin:0 0 4px;font-size:13.5px;color:var(--mut)}
+.es-k{overflow-x:auto;overflow-y:hidden;font-size:16.5px;padding:2px 0}
+.es-g{margin-top:16px;border:1px solid var(--g);background:var(--gs);border-radius:14px;padding:12px 16px}
+.es-g small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:4px}
+.es-g .es-k{font-size:19px}
+.es-n{font-size:14px;color:var(--mut);margin:12px 0 0}
+#es h3{font-size:15px;margin:20px 0 8px;font-weight:600}
+.es-ps{display:flex;flex-direction:column}
+.es-p{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}.es-p:first-child{border-top:0}
+.es-p>i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.es-p>div{min-width:0;flex:1}.es-p b{font-family:var(--mono);font-weight:500;font-size:13.5px}.es-p p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.es-v{font-size:14px;color:var(--mut);margin:12px 0 0}.es-v.ok{color:var(--g)}
+</style>
+<section class="wrap data" id="es-sec" aria-label="Solución algebraica">
+  <h2>Solución algebraica</h2>
+  <div id="es"><p class="es-w">Cargando…</p></div>
+</section>
 <section class="wrap data" aria-label="Datos">
   <h2>Datos de la ecuación</h2>
   <div class="fx" id="fx"></div>
   <div class="tb"><h2>Tabla de valores</h2><div class="scroll"><table id="tab"></table></div></div>
 </section>
-<footer class="wrap">La curva solución se calcula numéricamente con Runge-Kutta de orden 4. La clasificación se hace con pruebas numéricas sobre f(x, y), así que en casos raros puede fallar; tómala como guía.</footer>
+<footer class="wrap">La curva solución se calcula numéricamente con Runge-Kutta de orden 4; la línea punteada es la fórmula exacta cuando se puede obtener. La clasificación se hace con pruebas numéricas sobre f(x, y), así que en casos raros puede fallar; tómala como guía.</footer>
 </div>
 <div class="view" id="v-der" hidden>
 <style>
@@ -1260,6 +1285,7 @@ function draw(){
   ctx.setLineDash([]);
   const path=(pts,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineJoin='round';ctx.beginPath();let on=false;for(const[x,y]of pts){if(!isFinite(y)){on=false;continue}const X=sx(x),Y=sy(y);on?ctx.lineTo(X,Y):ctx.moveTo(X,Y);on=true}ctx.stroke()};
   for(let i=sols.length-1;i>=0;i--){const c=col(i,C),r=sols[i];path(r.pts,c,i?2.2:3.2);ctx.fillStyle=c;ctx.beginPath();ctx.arc(sx(st.cs[i].x),sy(st.cs[i].y),i?4.5:6,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=C.bg;ctx.stroke()}
+  esDraw(sx,sy,C,xa,xb,ya,yb);
   ctx.restore();
 }
 
@@ -1318,6 +1344,228 @@ function renderICs(){
   $('ics').innerHTML=conds.map((c,i)=>`<div class="cr"><i style="background:${col(i)}"></i>y(<input data-i="${i}" data-k="x" value="${esc(c.x)}" aria-label="x₀ de la condición ${i+1}">) =<input data-i="${i}" data-k="y" value="${esc(c.y)}" aria-label="y₀ de la condición ${i+1}">${i?'':'<span class="v">principal</span>'}${conds.length>1?`<button type="button" data-r="${i}" aria-label="Quitar condición ${i+1}">×</button>`:''}</div>`).join('');
 }
 
+/* ===== Solución algebraica (simbólica) ===== */
+const ESN='https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/';let ewk=null,efirst=true,ebusy=null;const EQ=[];
+function epump(){if(ebusy||!EQ.length)return;const[m,res]=EQ.shift();
+  try{if(!ewk){const src=`importScripts('${ESN}nerdamer.core.js','${ESN}Algebra.js','${ESN}Calculus.js');onmessage=e=>{const d=e.data;let r;try{let o;if(d.op==='int')o=nerdamer.integrate(d.a,d.v);else if(d.op==='simp')o=nerdamer.simplify(d.a);else o=nerdamer(d.a).expand();r={ok:o.toString()}}catch(err){r={err:String(err&&err.message||err)}}postMessage(r)}`;ewk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}}catch(e){res({err:'worker'});epump();return}
+  const done=r=>{clearTimeout(t);ebusy=null;res(r);epump()};ebusy=done;
+  const t=setTimeout(()=>{if(ewk){ewk.terminate();ewk=null}done({err:'timeout'})},efirst?25000:9000);
+  ewk.onmessage=e=>{efirst=false;done(e.data)};ewk.onerror=()=>{if(ewk){ewk.terminate();ewk=null}done({err:'load'})};ewk.postMessage(m)}
+const ecall=m=>new Promise(res=>{EQ.push([m,res]);epump()});
+const toNd=n=>n.toString({implicit:'show',parenthesis:'all'}).replace(/nthRoot/g,'nthroot');
+const fromNd=s=>M.parse(String(s).replace(/nthroot/g,'nthRoot'));
+const BADI=/integrate\(|\berf\b|\bi\b|\bEi\b|\bSi\b|\bCi\b|\bLi\b|\bgamma\b|\bfact\b|\bShi\b|\bChi\b/;
+class EsFail extends Error{}
+function derOK(F,g,v){const fF=cE(F,[v]),fg=cE(g,[v]);let ok=0;for(const t of[0.37,0.83,1.41,2.27,3.1,-0.55,-1.3,-2.6]){const y=fg(t);if(!isFinite(y)||Math.abs(y)>1e7)continue;const h=1e-5*(1+Math.abs(t)),a=fF(t+h),b=fF(t-h);
+    if(!isFinite(a)||!isFinite(b)){const fa=cE(absLogN(F),[v]);const A=fa(t+h),B=fa(t-h);if(!isFinite(A)||!isFinite(B))continue;if(Math.abs((A-B)/(2*h)-y)>2e-4*(1+Math.abs(y)))return false;ok++;continue}
+    if(Math.abs((a-b)/(2*h)-y)>2e-4*(1+Math.abs(y)))return false;ok++}return ok>=3}
+async function eInt(node,v){const forms=[node];try{forms.push(M.rationalize(node))}catch(e){}try{forms.push(M.simplify(node))}catch(e){}
+  let lastErr='noelem';for(const fm of forms){const r=await ecall({op:'int',a:toNd(fm),v});
+    if(r.err==='timeout'){lastErr='timeout';continue}if(r.err==='load'||r.err==='worker')throw new EsFail('load');if(!r.ok||BADI.test(r.ok))continue;
+    let F;try{F=fromNd(r.ok)}catch(e){continue}if(derOK(F,node,v))return F}
+  throw new EsFail(lastErr)}
+const ugly=n=>{let t;try{t=tx(n)}catch(e){return 1e9}return t.length+40*(t.match(/\\cdot\s*-/g)||[]).length+30*(t.match(/\d\.\d{6,}/g)||[]).length+40*(t.match(/\d{5,}/g)||[]).length+60*(t.match(/\}\{-\\frac/g)||[]).length+14*Math.max(0,(t.match(/\\frac/g)||[]).length-1)};
+async function eSimp(node,vars){const s=toNd(node);const c=[node];try{c.push(M.simplify(node))}catch(e){}for(const op of['simp','exp']){const r=await ecall({op,a:s});if(!r.ok||BADI.test(r.ok))continue;try{c.push(fromNd(r.ok))}catch(e){}}
+  let best=node,bs=ugly(node);for(const n of c.slice(1)){if(!sameFn(node,n,vars))continue;const u=ugly(n);if(u<bs){best=n;bs=u}}return best}
+const ONx=v=>new M.ConstantNode(v),SY=n=>new M.SymbolNode(n),OP=(op,fn,a)=>new M.OperatorNode(op,fn,a),FNn=(nm,a)=>new M.FunctionNode(nm,a);
+const ADD=(a,b)=>OP('+','add',[a,b]),SUBn=(a,b)=>OP('-','subtract',[a,b]),MUL=(a,b)=>OP('*','multiply',[a,b]),DIV=(a,b)=>OP('/','divide',[a,b]),POW=(a,b)=>OP('^','pow',[a,b]),NEG=a=>OP('-','unaryMinus',[a]);
+const strip=n=>{while(n&&n.type==='ParenthesisNode')n=n.content;return n};
+const hasV=(n,v)=>n.filter(q=>q.isSymbolNode&&q.name===v).length>0;
+const cE=(n,vars)=>{const c=n.compile();return(...a)=>{try{const sc={};vars.forEach((v,i)=>sc[v]=a[i]);const r=c.evaluate(sc);return typeof r==='number'?r:(r&&typeof r.re==='number'&&Math.abs(r.im)<1e-12?r.re:NaN)}catch(e){return NaN}}};
+function sameFn(a,b,vars){const fa=cE(a,vars),fb=cE(b,vars);let ok=0;for(let i=0;i<8;i++){const p=vars.map((_,j)=>0.37+0.61*i+0.29*j*(i%3)-(j?1.1:0));const u=fa(...p),w=fb(...p);if(!isFinite(u)||!isFinite(w))continue;if(Math.abs(u-w)>1e-7*(1+Math.abs(u)))return false;ok++}return ok>=3}
+const recQ=v=>{for(let q=1;q<=60;q++){const p=Math.round(v*q);if(Math.abs(v-p/q)<1e-9*(1+Math.abs(v))){const g=(a,b)=>b?g(b,a%b):a,d=g(Math.abs(p),q)||1;return q/d===1?String(p/d):`${p/d}/${q/d}`}}return null};
+const numN=v=>{const r=recQ(v);return M.parse(r!==null?(r.startsWith('-')?'('+r+')':r):String(+v.toPrecision(12)))};
+const isConst=n=>!hasV(n,'x')&&!hasV(n,'y')&&!hasV(n,'v')&&!hasV(n,'C');
+/* exp(A) con simplificación de logaritmos */
+function expOf(A){A=strip(A);
+  if(A.type==='OperatorNode'){if(A.fn==='add')return MUL(expOf(A.args[0]),expOf(A.args[1]));if(A.fn==='subtract')return DIV(expOf(A.args[0]),expOf(A.args[1]));if(A.fn==='unaryMinus')return DIV(ONx(1),expOf(A.args[0]));
+    if(A.fn==='multiply'){const[a,b]=A.args.map(strip);const lg=q=>q.type==='FunctionNode'&&q.fn.name==='log'&&q.args.length===1;if(isConst(a)&&lg(b))return POW(unAbs(b.args[0]),a);if(isConst(b)&&lg(a))return POW(unAbs(a.args[0]),b)}}
+  if(A.type==='FunctionNode'&&A.fn.name==='log'&&A.args.length===1)return unAbs(A.args[0]);
+  if(A.type==='ConstantNode'&&A.value===0)return ONx(1);
+  return POW(SY('e'),A)}
+const unAbs=n=>{n=strip(n);return n.type==='FunctionNode'&&n.fn.name==='abs'?n.args[0]:n};
+/* R = forma del lado derecho: add → A + C, mul → C·A, gen → nodo con C */
+const toN=R=>R.t==='add'?ADD(R.A,SY('C')):R.t==='mul'?MUL(SY('C'),R.A):R.N;
+const G_=N=>({t:'gen',N});
+function inv(H,R,v){H=strip(H);const hv=q=>hasV(q,v);
+  if(H.isSymbolNode&&H.name===v)return[R];
+  if(H.type==='OperatorNode'){const[a,b]=H.args;
+    if(H.fn==='unaryMinus')return inv(a,R.t==='gen'?G_(NEG(R.N)):R.t==='add'?{t:'add',A:NEG(R.A)}:R,v);
+    if(H.fn==='unaryPlus')return inv(a,R,v);
+    if(H.fn==='add'||H.fn==='subtract'){if(hv(a)&&!hv(b)){const R2=R.t==='add'?R:G_(H.fn==='add'?SUBn(toN(R),b):ADD(toN(R),b));return inv(a,R2,v)}
+      if(hv(b)&&!hv(a)){if(H.fn==='add')return inv(b,R.t==='add'?R:G_(SUBn(toN(R),a)),v);return inv(b,R.t==='add'?{t:'add',A:NEG(R.A)}:R.t==='mul'?G_(SUBn(a,toN(R))):G_(SUBn(a,R.N)),v)}}
+    if(H.fn==='multiply'){const[c,B]=hv(a)&&!hv(b)?[b,a]:hv(b)&&!hv(a)?[a,b]:[null,null];if(B)return inv(B,R.t==='add'?{t:'add',A:DIV(R.A,c)}:R.t==='mul'?R:G_(DIV(R.N,c)),v)}
+    if(H.fn==='divide'){if(hv(a)&&!hv(b))return inv(a,R.t==='add'?{t:'add',A:MUL(R.A,b)}:R.t==='mul'?R:G_(MUL(R.N,b)),v);
+      if(hv(b)&&!hv(a))return inv(b,R.t==='mul'?{t:'mul',A:DIV(ONx(1),R.A)}:G_(DIV(a,toN(R))),v)}
+    if(H.fn==='pow'){if(hv(a)&&!hv(b)){let n;try{n=b.evaluate()}catch(e){n=NaN}if(typeof n!=='number'||!isFinite(n)||n===0)return[];
+        const ev2=Number.isInteger(n)?n%2===0:(()=>{const q=recQ(n);if(!q||!q.includes('/'))return false;return(+q.split('/')[0])%2===0})();
+        const root=X=>n===-1?DIV(ONx(1),X):n===2?FNn('sqrt',[X]):n===-2?DIV(ONx(1),FNn('sqrt',[X])):n===3?FNn('cbrt',[X]):POW(X,numN(1/n));
+        let R2;if(R.t==='mul')R2={t:'mul',A:root(R.A)};else R2=G_(root(toN(R)));
+        const out=inv(a,R2,v);if(!ev2)return out;return out.flatMap(o=>o.t==='mul'?[o]:[o,o.t==='add'?{t:'add',A:NEG(o.A)}:G_(NEG(o.N))])}
+      if(hv(b)&&!hv(a)){const la=strip(a).isSymbolNode&&strip(a).name==='e'?null:FNn('log',[a]);const L=R.t==='mul'?{t:'add',A:FNn('log',[R.A])}:G_(FNn('log',[toN(R)]));
+        return inv(b,la?(L.t==='add'?{t:'add',A:DIV(L.A,la)}:G_(DIV(L.N,la))):L,v)}}}
+  if(H.type==='FunctionNode'&&H.args.length===1){const nm=H.fn.name,B=H.args[0],T=toN(R);
+    if(nm==='log'){const B2=unAbs(B);return inv(B2,R.t==='add'?{t:'mul',A:expOf(R.A)}:G_(POW(SY('e'),T)),v)}
+    if(nm==='exp')return inv(B,R.t==='mul'?{t:'add',A:FNn('log',[R.A])}:G_(FNn('log',[T])),v);
+    if(nm==='sqrt')return inv(B,R.t==='mul'?{t:'mul',A:POW(R.A,ONx(2))}:G_(POW(T,ONx(2))),v);
+    if(nm==='cbrt')return inv(B,R.t==='mul'?{t:'mul',A:POW(R.A,ONx(3))}:G_(POW(T,ONx(3))),v);
+    if(nm==='abs')return[...inv(B,R,v),...(R.t==='mul'?[]:inv(B,R.t==='add'?{t:'add',A:NEG(R.A)}:G_(NEG(R.N)),v))];
+    const INV={atan:'tan',tan:'atan',asin:'sin',sin:'asin',acos:'cos',cos:'acos',sinh:'asinh',asinh:'sinh',cosh:'acosh',acosh:'cosh',tanh:'atanh',atanh:'tanh',cot:'acot',acot:'cot'};
+    if(INV[nm])return inv(B,G_(FNn(INV[nm],[T])),v)}
+  return null}
+/* varios y: logaritmos combinados, Möbius en y^k y cuadráticas */
+function terms(n,s=1,out=[]){n=strip(n);if(n.type==='OperatorNode'&&n.fn==='add'){terms(n.args[0],s,out);terms(n.args[1],s,out)}else if(n.type==='OperatorNode'&&n.fn==='subtract'){terms(n.args[0],s,out);terms(n.args[1],-s,out)}
+  else if(n.type==='OperatorNode'&&n.fn==='unaryMinus')terms(n.args[0],-s,out);else out.push([s,n]);return out}
+function logTerm(t,v){t=strip(t);const lg=q=>{q=strip(q);return q.type==='FunctionNode'&&q.fn.name==='log'&&q.args.length===1?unAbs(q.args[0]):null};let c=1,q=t;
+  if(t.type==='OperatorNode'&&t.fn==='multiply'){const[a,b]=t.args;if(isConst(a)&&!hasV(a,v)){try{c=a.evaluate()}catch(e){return null}q=b}else if(isConst(b)){try{c=b.evaluate()}catch(e){return null}q=a}else return null}
+  if(t.type==='OperatorNode'&&t.fn==='divide'&&isConst(t.args[1])){try{c=1/t.args[1].evaluate()}catch(e){return null}q=t.args[0]}
+  const B=lg(q);return B&&typeof c==='number'?[c,B]:null}
+function moebFit(T){const us=[1.37,2.21,3.53,4.7,5.9,7.1];const vs=us.map(T);if(!vs.every(isFinite))return null;
+  for(const norm of['d','c']){const A=[],rhs=[];for(let i=0;i<3;i++){const u=us[i],t=vs[i];if(norm==='d'){A.push([u,1,-t*u]);rhs.push(t)}else{A.push([u,1,-t]);rhs.push(t*u)}}
+    const det3=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);const D=det3(A);if(Math.abs(D)<1e-12)continue;
+    const sol=[0,1,2].map(k=>det3(A.map((r,i)=>r.map((x,j)=>j===k?rhs[i]:x)))/D);const[a,b,cc]=sol,c=norm==='d'?cc:1,d=norm==='d'?1:cc;
+    if(us.every((u,i)=>Math.abs((a*u+b)/(c*u+d)-vs[i])<1e-7*(1+Math.abs(vs[i])))&&Math.abs(a*d-b*c)>1e-12)return[a,b,c,d].map(x=>Math.abs(x)<1e-12?0:x)}return null}
+function multiY(H,R,v){const hv=q=>hasV(q,v),T=terms(H),yT=T.filter(([,t])=>hv(t));
+  let P=null;if(yT.length>1&&yT.every(([,t])=>logTerm(t,v))){P=yT.map(([s,t])=>{const[c,B]=logTerm(t,v);return POW(B,numN(s*c))}).reduce((p,q)=>MUL(p,q));
+    const RR=R.t==='add'?{t:'mul',A:expOf(R.A)}:G_(POW(SY('e'),toN(R)));const r=solveExpr(P,RR,v);if(r)return r}
+  return solveExpr(H,R,v)}
+function solveExpr(E,R,v){const fE=cE(E,[v]);
+  for(const m of[1,2])for(const k of[1,2]){const T=u=>{if(k===2&&u<0)return NaN;const y=k===2?Math.sqrt(u):u;const w=fE(y);return Math.pow(w,m)};const c=moebFit(T);if(!c)continue;
+    const[a,b,cc,d]=c.map(numN);let W=m===1?R:R.t==='mul'?{t:'mul',A:POW(R.A,ONx(2))}:G_(POW(toN(R),ONx(2)));const Wn=toN(W);
+    const U=DIV(SUBn(b,MUL(d,Wn)),SUBn(MUL(cc,Wn),a));const res=k===1?[G_(U)]:[G_(FNn('sqrt',[U])),G_(NEG(FNn('sqrt',[U])))];
+    if(m===2&&k===1)return null;return res}
+  const ys=[0.5,1,1.5,2,2.5,3],hs=ys.map(fE);if(hs.every(isFinite)){const d1=hs.slice(1).map((h,i)=>h-hs[i]),d2=d1.slice(1).map((h,i)=>h-d1[i]),d3=d2.slice(1).map((h,i)=>h-d2[i]);
+    if(d3.every(x=>Math.abs(x)<1e-8*(1+Math.abs(hs[5])))&&Math.abs(d2[0])>1e-9){const a=d2[0]/(2*0.25),b=(hs[1]-hs[0])/0.5-a*(ys[0]+ys[1]),c0=hs[0]-a*ys[0]*ys[0]-b*ys[0];const[A_,B_]=[numN(a),numN(b)];
+      if(R.t==='add'){const disc=ADD(MUL(MUL(ONx(4),A_),R.A),SY('C')),den=MUL(ONx(2),A_);return[G_(DIV(ADD(NEG(B_),FNn('sqrt',[disc])),den)),G_(DIV(SUBn(NEG(B_),FNn('sqrt',[disc])),den))]}}}
+  return null}
+function invert(H,R,v){let r=inv(H,R,v);if(r&&r.length)return r;r=multiY(H,R,v);return r&&r.length?r:null}
+/* ----- métodos ----- */
+const txp=t=>t.replace(/\\mathrm\{C\}/g,'C').replace(/\\ln\\left\(\\left\|/g,'\\ln\\left|').replace(/\\right\|\\right\)/g,'\\right|').replace(/\+\s*-/g,'-').replace(/(\d)\s*\\cdot\s*(?=[a-zA-Z\\])(?!\\frac|\\dfrac)/g,'$1\\,').replace(/\\cdot(?=[A-Za-z])/g,'\\cdot ').replace(/(^|[^\\a-zA-Z])C\s*\\cdot\s*/g,'$1C\\,');
+const cval=q=>{q=strip(q);if(!isConst(q)||q.isSymbolNode)return null;try{const v=q.evaluate();return typeof v==='number'&&isFinite(v)?v:null}catch(e){return null}};
+const isNeg=q=>{q=strip(q);return q.type==='OperatorNode'&&q.fn==='unaryMinus'};
+function dispN(n){return n.transform(function tf(q){q=q.map?q:q;
+  if(q.type==='OperatorNode'&&q.fn==='pow'){const e=cval(q.args[1]);if(e!==null&&e<0){const B=dispN(q.args[0]);return DIV(ONx(1),e===-1?B:e===-0.5?FNn('sqrt',[B]):POW(B,numN(-e)))}}
+  if(q.type==='OperatorNode'&&q.fn==='multiply'){let[a,b]=q.args.map(dispN);if(cval(b)!==null&&cval(a)===null)[a,b]=[b,a];
+    if(isNeg(b)){return NEG(dispN(MUL(a,strip(b).args[0])))}if(isNeg(a)&&cval(a)===null)return NEG(dispN(MUL(strip(a).args[0],b)));
+    const c=cval(a);if(c!==null&&cval(b)===null){const r=recQ(c);if(r&&r.includes('/')){const[p,qq]=r.split('/').map(Number);const num=Math.abs(p)===1?b:MUL(ONx(Math.abs(p)),b),d=DIV(num,ONx(qq));return p<0?NEG(d):d}
+      if(c===-1)return NEG(b);if(c===1)return b;if(c<0)return NEG(MUL(ONx(-c),b))}
+    return MUL(a,b)}
+  if(q.type==='OperatorNode'&&q.fn==='divide'){const[a,b]=q.args.map(dispN);const bb=strip(b);
+    if(bb.type==='OperatorNode'&&bb.fn==='pow'&&strip(bb.args[0]).isSymbolNode&&strip(bb.args[0]).name==='e'){const E=POW(SY('e'),isNeg(bb.args[1])?strip(bb.args[1]).args[0]:NEG(bb.args[1]));return cval(a)===1?E:MUL(a,E)}
+    if(isNeg(a))return NEG(DIV(strip(a).args[0],b));return DIV(a,b)}
+  if(q.type==='OperatorNode'&&q.fn==='add'){const[a,b]=q.args.map(dispN);if(isNeg(a)&&!isNeg(b))return SUBn(b,strip(a).args[0]);if(isNeg(b))return SUBn(a,strip(b).args[0]);return ADD(a,b)}
+  return q})}
+const tx=n=>{try{n=dispN(n)}catch(e){}try{return txp(n.toTex({parenthesis:'auto',implicit:'hide',handler:texH}))}catch(e){return n.toString()}};
+const lhsT=(P,yn)=>{const c=(()=>{try{return isConst(P)?P.evaluate():null}catch(e){return null}})();if(c===0)return`${yn}'`;if(c===1)return`${yn}' + ${yn}`;if(c===-1)return`${yn}' - ${yn}`;const t=tx(P);
+  if(t.startsWith('-')&&!/[+\-]/.test(t.slice(1)))return`${yn}' - ${t.slice(1)}\\,${yn}`;return`${yn}' + ${par(P)}\\,${yn}`};
+const absLogN=n=>n.transform(q=>q.isFunctionNode&&q.fn.name==='log'&&q.args.length===1&&!(strip(q.args[0]).isFunctionNode&&strip(q.args[0]).fn.name==='abs')?FNn('log',[FNn('abs',[q.args[0]])]):q);
+const msimp=n=>{try{const s=M.simplify(n);return s.toString().length<=n.toString().length+4?s:n}catch(e){return n}};
+async function linSolve(P,Q,v,st_,yname){// v' + P v = Q en variable x
+  const IP=await eInt(P,'x');const mu=msimp(expOf(IP)),mui=msimp(expOf(NEG(IP)));
+  const muQ=await eSimp(MUL(mu,Q),['x']);let I=await eInt(muQ,'x');I=absLogN(await eSimp(I,['x']));let Y=MUL(ADD(I,SY('C')),mui);Y=await eSimp(Y,['x','C']);
+  {const a=`e^{${tx(absLogN(IP))}}`,b=tx(mu);st_.push(['Factor integrante',`\\mu(x) = e^{\\int ${tx(P)}\\,dx} = ${a}${a===b||b===`e^{${tx(IP)}}`?'':' = '+b}`])}
+  st_.push(['Multiplica la ecuación por μ: el lado izquierdo es la derivada de μ'+yname,`\\left(${tx(mu)}\\,${yname}\\right)' = ${tx(muQ)}`]);
+  st_.push(['Integra',`${tx(mu)}\\,${yname} = \\int ${tx(muQ)}\\,dx = ${tx(absLogN(I))} + C`]);
+  return Y}
+async function symSolve(k){const st_=[],out={steps:st_,cands:[],imp:null,note:'',method:''};const x='x';
+  if(k.dir){out.method='Integración directa';const G=await eInt(node,'x');st_.push(['f solo depende de x: integra ambos lados',`y = \\int ${tx(node)}\\,dx`]);st_.push(['',`y = ${tx(absLogN(G))} + C`]);
+    out.cands=[{t:'add',A:absLogN(G)}];return out}
+  if(k.sep){out.method='Separable';const sp=sepN();const g=sp.g,h=sp.h;
+    const g1=g.type==='ConstantNode'&&g.value===1,gd=g1?'dx':`${par(g)}\\,dx`;
+    st_.push([g1?'f solo depende de y (autónoma): g(x) = 1':'Escribe f como g(x)·h(y)',g1?`\\frac{dy}{dx} = ${tx(h)}`:`\\frac{dy}{dx} = ${par(g)}\\cdot ${par(h)}`]);
+    st_.push(['Separa las variables',`\\frac{dy}{${tx(h)}} = ${gd}`]);
+    const Hy=await eInt(DIV(ONx(1),h),'y'),Gx=(g.type==='ConstantNode'&&g.value===1)?SY('x'):await eInt(g,'x');
+    st_.push(['Integra cada lado y junta las constantes en una sola C',`\\int \\frac{dy}{${tx(h)}} = \\int ${gd} \\;\\Rightarrow\\; ${tx(absLogN(Hy))} = ${tx(absLogN(Gx))} + C`]);
+    out.imp={L:absLogN(Hy),R:absLogN(Gx),v:'y'};const c=invert(Hy,{t:'add',A:absLogN(Gx)},'y');if(c){out.cands=c;out.absorb=/log/.test(Hy.toString())}
+    if(eqs.length)out.note=`Además, ${eqs.map(c=>'y = '+fmt(c)).join(', ')} ${eqs.length>1?'son soluciones constantes':'es una solución constante'} (donde h(y) = 0); al separar se dividió entre h(y), así que ${eqs.length>1?'pueden quedar':'puede quedar'} fuera de la fórmula general.`;return out}
+  if(k.lin){out.method='Lineal';const P=msimp(NEG(M.derivative(node,'y'))),Q=msimp(sub(node,'y',0));
+    st_.push(['Forma estándar y′ + P(x)·y = Q(x)',`${lhsT(P,'y')} = ${tx(Q)}`]);const Y=await linSolve(P,Q,'y',st_,'y');st_.push(['Despeja y',`y = ${tx(Y)}`]);out.cands=[G_(Y)];return out}
+  if(k.bn!==null){out.method='Bernoulli';const n=k.bn,nn=numN(n),f1=sub(node,'y',1),f2=sub(node,'y',2);
+    let Q=DIV(SUBn(f2,MUL(ONx(2),f1)),ADD(POW(ONx(2),nn),ONx(-2)));Q=await eSimp(Q,['x']);let P=SUBn(Q,f1);P=await eSimp(P,['x']);
+    st_.push([`Forma de Bernoulli y′ + P(x)·y = Q(x)·yⁿ con n = ${fmt(n)}`,`${lhsT(P,'y')} = ${par(Q)}\\,y^{${tx(nn)}}`]);
+    const m=1-n,mm=numN(m);const Pv=await eSimp(MUL(mm,P),['x']),Qv=await eSimp(MUL(mm,Q),['x']);
+    st_.push(['Cambio de variable v = y^(1−n): multiplicando por (1−n)·y^(−n), la ecuación queda lineal en v',`v = y^{${tx(mm)}},\\qquad ${lhsT(Pv,'v')} = ${tx(Qv)}`]);const Vv=await linSolve(Pv,Qv,'v',st_,'v');st_.push(['',`v = ${tx(Vv)}`]);
+    const e=1/m,q=recQ(e),evenDen=q&&q.includes('/')&&(+q.split('/')[1])%2===0;const Yn=e===-1?DIV(ONx(1),Vv):e===0.5?FNn('sqrt',[Vv]):e===-0.5?DIV(ONx(1),FNn('sqrt',[Vv])):e===1/3?FNn('cbrt',[Vv]):POW(Vv,numN(e));
+    st_.push(['Regresa a y con y = v^(1/(1−n))',`y = ${evenDen?'\\pm ':''}${tx(Yn)}`]);out.cands=evenDen?[G_(Yn),G_(NEG(Yn))]:[G_(Yn)];return out}
+  if(k.hom){out.method='Homogénea';const Fv=msimp(sub(sub(node,'x',1),'y','v'));let D=await eSimp(SUBn(Fv,SY('v')),['v']);
+    st_.push(['Cambio y = v·x, así y′ = v + x·v′',`v + x\\,v' = f(1, v) = ${tx(Fv)}`]);
+    const zero=sameFn(D,ONx(0),['v']);if(zero){st_.push(['Queda v′ = 0: v es constante','y = C\\,x']);out.cands=[{t:'mul',A:SY('x')}];return out}
+    st_.push(['Separa',`\\frac{dv}{${tx(D)}} = \\frac{dx}{x}`]);const Hv=await eInt(DIV(ONx(1),D),'v');
+    st_.push(['Integra',`${tx(absLogN(Hv))} = \\ln\\left|x\\right| + C`]);out.imp={L:absLogN(sub(Hv,'v','y/x')),R:M.parse('log(abs(x))'),v:'y'};
+    const c=invert(Hv,{t:'add',A:M.parse('log(abs(x))')},'v');if(c){out.cands=c.map(R=>G_(MUL(SY('x'),toN(R))));st_.push(['Regresa con y = v·x','y = x\\cdot v'])}return out}
+  out.method='';return out}
+const par=n=>{const t=tx(n);return/[+\-]/.test(t.replace(/^-/,''))||t.startsWith('-')?`\\left(${t}\\right)`:t};
+function sepN(){if(!has(node,'x'))return{g:ONx(1),h:node};const c=[1,2,0,-1,0.5,3];let best=null;
+  for(const xs of c)for(const ys of c){const v=f(xs,ys);if(!isFinite(v)||Math.abs(v)<1e-9)continue;const g=msimp(sub(node,'y',ys)),h=msimp(DIV(sub(node,'x',xs),numN(v)));
+    if(!sameFn(MUL(g,h),node,['x','y']))continue;const sc=(g.toString()+h.toString()).length+(/\d\.\d/.test(g.toString()+h.toString())?100:0);if(!best||sc<best.s)best={g,h,s:sc}}
+  return best||{g:ONx(1),h:node}}
+/* ----- constantes por condición inicial ----- */
+function recT(v){if(!isFinite(v))return'—';if(Math.abs(v)<1e-12)return'0';const CS=[['',1],['\\pi',Math.PI],['e',Math.E],['\\sqrt{2}',Math.SQRT2],['\\sqrt{3}',Math.sqrt(3)],['e^{2}',Math.E**2],['\\frac{1}{e}',1/Math.E],['\\ln 2',Math.LN2]];
+  for(const[s,c]of CS)for(let q=1;q<=24;q++){const p=Math.round(v/c*q);if(p!==0&&Math.abs(p)<=500&&Math.abs(v-p*c/q)<1e-9*(1+Math.abs(v))){const g=(a,b)=>b?g(b,a%b):a,d=g(Math.abs(p),q),P=p/d,Q=q/d,sg=P<0?'-':'',ap=Math.abs(P);
+    if(s==='')return Q===1?String(P):`${sg}\\frac{${ap}}{${Q}}`;const co=ap===1?'':String(ap);return Q===1?`${sg}${co}${s}`:`${sg}\\frac{${co}${s}}{${Q}}`}}
+  return String(+v.toPrecision(7))}
+const recS=v=>{for(const[s,c]of[['',1],['pi',Math.PI],['e',Math.E],['sqrt(2)',Math.SQRT2],['sqrt(3)',Math.sqrt(3)],['e^2',Math.E**2],['(1/e)',1/Math.E]])for(let q=1;q<=24;q++){const p=Math.round(v/c*q);if(Math.abs(v-p*c/q)<1e-9*(1+Math.abs(v))&&Math.abs(p)<=500){const t=`${p}${s?'*'+s:''}/${q}`;return'('+t+')'}}return'('+String(+v.toPrecision(7))+')'};
+function near(pts,x0){if(!pts.length)return[];let k=0,b=Infinity;pts.forEach((p,i)=>{const d=Math.abs(p[0]-x0);if(d<b){b=d;k=i}});const out=[];for(let j=Math.max(0,k-3);j<=Math.min(pts.length-1,k+3);j++)if(j!==k)out.push(pts[j]);return out}
+function fitC(R,x0,y0,sol){const Yf=cE(toN(R),['x','C']);const roots=[];
+  if(R.t==='add'){const a=cE(R.A,['x'])(x0);if(isFinite(a))roots.push(y0-a)}
+  else if(R.t==='mul'){const a=cE(R.A,['x'])(x0);if(isFinite(a)&&Math.abs(a)>1e-14)roots.push(y0/a)}
+  else{const grid=[0];for(let e=-3;e<=4;e++)for(const m of[1,1.25,1.5,2,2.5,3,4,5,6,7,8,9])grid.push(m*10**e,-m*10**e);grid.sort((a,b)=>a-b);const ph=C=>Yf(x0,C)-y0;
+    let pc=grid[0],pv=ph(pc);for(const C of grid.slice(1)){const v=ph(C);if(isFinite(v)&&Math.abs(v)<1e-12)roots.push(C);
+      if(isFinite(v)&&isFinite(pv)&&pv*v<0){let a=pc,b=C,fa=pv;for(let i=0;i<200;i++){const m=(a+b)/2,fm=ph(m);if(!isFinite(fm))break;if(fa*fm<=0)b=m;else{a=m;fa=fm}}roots.push((a+b)/2)}pc=C;pv=v}
+    for(const C0 of grid){let C=C0;for(let i=0;i<40;i++){const v=ph(C),h=1e-6*(1+Math.abs(C)),d=(ph(C+h)-ph(C-h))/(2*h);if(!isFinite(v)||!isFinite(d)||d===0)break;let st2=v/d,nC=C-st2,tr=0;while(!isFinite(ph(nC))&&tr++<30){st2/=2;nC=C-st2}if(!isFinite(ph(nC)))break;if(Math.abs(nC-C)<1e-13*(1+Math.abs(C))){C=nC;break}C=nC}if(isFinite(ph(C))&&Math.abs(ph(C))<1e-10*(1+Math.abs(y0)))roots.push(C)}}
+  const cs=[];for(const C0 of roots){const C=Math.abs(C0-Math.round(C0))<1e-9?Math.round(C0):C0;const yv=Yf(x0,C);if(!isFinite(yv)||Math.abs(yv-y0)>1e-7*(1+Math.abs(y0)))continue;
+    let err=0,n=0;for(const[xx,yn]of near(sol.pts,x0)){const ye=Yf(xx,C);if(!isFinite(yn)||Math.abs(yn)>1e6)continue;if(!isFinite(ye))continue;err=Math.max(err,Math.abs(ye-yn)/(1+Math.abs(yn)));n++}
+    if(n<2&&sol.pts.length>4)continue;cs.push({C,err})}
+  const okc=cs.filter(c=>c.err<2e-3).sort((a,b)=>Math.abs(a.C)-Math.abs(b.C)||a.err-b.err);const best=okc[0]||null;
+  return best&&best.err<2e-3?best:null}
+function implOK(imp){const L=cE(imp.L,['x','y']),Rr=cE(imp.R,['x']);const Fn=(x,y)=>L(x,y)-Rr(x);let good=0,bad=0;
+  for(const x of[0.41,0.93,1.57,2.3,-0.7,-1.6])for(const y of[0.35,0.8,1.7,-0.6,2.6]){const fv=f(x,y);if(!isFinite(fv))continue;const h=1e-5,Fx=(Fn(x+h,y)-Fn(x-h,y))/(2*h),Fy=(Fn(x,y+h)-Fn(x,y-h))/(2*h);
+    if(!isFinite(Fx)||!isFinite(Fy))continue;const s=Math.abs(Fx)+Math.abs(Fy*fv);if(s<1e-9)continue;if(Math.abs(Fx+Fy*fv)<=1e-4*s)good++;else bad++}return good>=4&&bad<=good*0.2}
+function genOK(R){const F=cE(toN(R),['x','C']);let good=0,bad=0;
+  for(const C of[0.7,-1.3,2.1,0.25])for(const x of[0.31,0.77,1.43,2.2,-0.6,-1.7]){const y=F(x,C);if(!isFinite(y)||Math.abs(y)>1e6)continue;const h=1e-5*(1+Math.abs(x)),d=(F(x+h,C)-F(x-h,C))/(2*h),fv=f(x,y);
+    if(!isFinite(d)||!isFinite(fv))continue;if(Math.abs(d-fv)<=1e-4*(1+Math.abs(fv)))good++;else bad++}return good>=4&&bad<=good}
+/* ----- estado, render y dibujo ----- */
+const ES={key:'',res:null,err:'',part:[],seq:0,busy:false};
+async function esRun(k){const key=node.toString()+'|'+JSON.stringify(k);const my=++ES.seq;
+  if(key!==ES.key){ES.key=key;ES.res=null;ES.err='';ES.part=[];esShow('<p class="es-w">Buscando la solución algebraica…</p>');
+    ES.pr=(async()=>{try{const r=await symSolve(k);if(r.cands.length){const keep=r.cands.filter(genOK);r.cands=keep}if(r.imp&&!implOK(r.imp))r.imp=null;if(r.method&&!r.cands.length&&!r.imp)throw new EsFail('verify');r.gen=[];for(const c of r.cands)r.gen.push(await eSimp(msimp(toN(c)),['x','C']));return{r,err:''}}catch(e){return{r:null,err:e instanceof EsFail?e.message:'error'}}})()}
+  const got=await ES.pr;if(my!==ES.seq)return;ES.res=got.r;ES.err=got.err;await esPart();if(my!==ES.seq)return;esRender();draw()}
+async function esPart(){const part=[];ES.part=part;const r=ES.res;if(!r)return;
+  for(let i=0;i<st.cs.length;i++){const c=st.cs[i],sol=sols[i];let p=null;
+    const isEq=eqs.some(e=>Math.abs(e-c.y)<1e-9)&&Math.abs(f(c.x,c.y))<1e-9;
+    if(!isEq)r.cands.forEach((R,j)=>{const b=fitC(R,c.x,c.y,sol);if(b&&(!p||b.err<p.err))p={...b,R,j}});
+    if(isEq){part[i]={eqm:c.y,N:numN(c.y),F:()=>c.y}}
+    else if(p){const base=r.gen&&r.gen[p.j]&&sameFn(r.gen[p.j],toN(p.R),['x','C'])?r.gen[p.j]:toN(p.R);let Nd=base.transform(q=>q.isSymbolNode&&q.name==='C'?M.parse(recS(p.C)):q);Nd=/^\(-?\d+\.\d+\)$/.test(recS(p.C))?Nd:await eSimp(Nd,['x']);const F=cE(toN(p.R),['x','C']);part[i]={C:p.C,N:Nd,F:x=>F(x,p.C)}}
+    else if(eqs.some(e=>Math.abs(e-c.y)<1e-9)){part[i]={eqm:c.y,N:numN(c.y),F:()=>c.y}}
+    else if(r.imp){const L=cE(r.imp.L,['x','y']),Rr=cE(r.imp.R,['x']);const C=L(c.x,c.y)-Rr(c.x);part[i]=isFinite(C)?{imp:true,C}:null}
+    else part[i]=null}}
+function esShow(h){const el=$('es');if(el)el.innerHTML=h}
+const kx=t=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return esc(t)}};
+function esRender(){const r=ES.res;
+  if(!r){const why={timeout:'El motor simbólico tardó demasiado con esta ecuación.',load:'No se pudo cargar el motor simbólico (revisa tu conexión).',noelem:'Alguna de las integrales no tiene primitiva con funciones elementales, así que no hay fórmula cerrada.',error:'No pude resolverla simbólicamente.',verify:'Encontré una fórmula, pero al comprobarla no cumplía la ecuación, así que no la muestro.'}[ES.err]||'';
+    esShow(`<p class="es-w">${why} La curva de la gráfica es la solución numérica.</p>`);return}
+  if(!r.method){esShow('<p class="es-w">Esta ecuación no es directa, separable, lineal, Bernoulli ni homogénea, así que no hay un método básico que dé su fórmula. La curva de la gráfica es la solución numérica (Runge-Kutta).</p>');return}
+  const st_=r.steps.map(([t,k])=>`<div class="es-s">${t?`<p>${esc(t)}</p>`:''}${k?`<div class="es-k">${kx(k)}</div>`:''}</div>`).join('');
+  let gen='';const gC=r.gen&&r.gen.length?r.gen:r.cands.map(toN);
+  if(gC.length)gen=`<div class="es-g"><small>Solución general${r.absorb||r.cands.some(c=>c.t==='mul')?' (C absorbe las constantes, puede ser cualquier número real)':''}</small><div class="es-k">${kx('y = '+(gC.length===2&&sameFn(gC[0],NEG(gC[1]),['x','C'])?'\\pm '+tx(gC[0]):gC.map(n=>tx(n)).join(' \\quad\\text{o}\\quad y = ')))}</div></div>`;
+  else if(r.imp)gen=`<div class="es-g"><small>Solución general (implícita: no se puede despejar y con funciones elementales)</small><div class="es-k">${kx(tx(r.imp.L)+' = '+tx(r.imp.R)+' + C')}</div></div>`;
+  const parts=st.cs.map((c,i)=>{const p=ES.part[i],lab=`y(${fmt(c.x)}) = ${fmt(c.y)}`,dot=`<i style="background:${col(i)}"></i>`;
+    if(!p)return`<div class="es-p">${dot}<div><b>${lab}</b><p>No encontré una constante C que cumpla esta condición con la fórmula; usa la curva numérica.</p></div></div>`;
+    if(p.eqm!==undefined)return`<div class="es-p">${dot}<div><b>${lab}</b><div class="es-k">${kx('y = '+recT(p.eqm))}</div><p>Es una solución constante (equilibrio).</p></div></div>`;
+    if(p.imp)return`<div class="es-p">${dot}<div><b>${lab}</b><div class="es-k">${kx(`C = ${recT(p.C)}\\;\\Rightarrow\\; ${tx(r.imp.L)} = ${tx(r.imp.R)} ${p.C<0?'-':'+'} ${recT(Math.abs(p.C))}`)}</div></div></div>`;
+    return`<div class="es-p">${dot}<div><b>${lab}</b><div class="es-k">${kx(`C = ${recT(p.C)}\\;\\Rightarrow\\; y = ${tx(p.N)}`)}</div></div></div>`}).join('');
+  const ok=ES.part.filter(p=>p&&p.F&&!p.imp).length,v=ok&&esVerify();
+  esShow(`<div class="es-m">Método: <b>${esc(r.method)}</b></div><div class="es-st">${st_}</div>${gen}${r.note?`<p class="es-n">${esc(r.note)}</p>`:''}<h3>Con tus condiciones iniciales</h3><div class="es-ps">${parts}</div>${ok?`<p class="es-v${v?' ok':''}">${v?'✓ Comprobada: la fórmula cumple la ecuación y coincide con la curva numérica (línea punteada en la gráfica).':'La fórmula no coincidió del todo con la curva numérica; tómala con cuidado.'}</p>`:''}`)}
+function esVerify(){let good=true;st.cs.forEach((c,i)=>{const p=ES.part[i];if(!p||!p.F||p.imp)return;const span=st.xb-st.xa;let n=0;
+  for(const[x,yn]of near(sols[i].pts,c.x)){const y=p.F(x);if(!isFinite(y)||!isFinite(yn)||Math.abs(yn)>20*(1+Math.abs(c.y)))continue;const h=1e-5*(1+Math.abs(x)),d=(p.F(x+h)-p.F(x-h))/(2*h),fv=f(x,y);
+    if(!isFinite(d)||!isFinite(fv))continue;n++;if(Math.abs(d-fv)>1e-3*(1+Math.abs(fv))||Math.abs(y-yn)>1e-3*(1+Math.abs(yn)))good=false}if(n<2)good=false});return good}
+function esDraw(sx,sy,Cc,xa,xb,ya,yb){if(!ES.res||!ES.part.length)return;const lim=(yb-ya)*3,N=800,h=(xb-xa)/N;
+  ES.part.forEach((p,i)=>{if(!p||!p.F||p.imp)return;const c=st.cs[i];if(!c||c.x<xa-1e-9||c.x>xb+1e-9)return;const seg=[];
+    for(const d of[-1,1]){const arr=[];let py=p.F(c.x);for(let j=1;j<=N;j++){const x=c.x+d*j*h;if(x<xa-h||x>xb+h)break;const y=p.F(x);
+        if(!isFinite(y)||y>yb+lim||y<ya-lim||Math.abs(y-py)>(yb-ya)*0.5)break;arr.push([x,y]);py=y}
+      if(d<0)seg.push(...arr.reverse(),[c.x,p.F(c.x)]);else seg.push(...arr)}
+    ctx.save();ctx.setLineDash([3,5]);ctx.lineWidth=1.8;ctx.strokeStyle=Cc.ink;ctx.globalAlpha=0.85;ctx.beginPath();seg.forEach(([x,y],k)=>{const X=sx(x),Y=sy(y);k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();ctx.restore()})}
+
 function run(){
   preview();
   const er=$('err');er.style.display='none';
@@ -1327,7 +1575,7 @@ function run(){
   eqs=equilibria(st.xa,st.xb,st.ya,st.yb);
   if(!home)home=[st.xa,st.xb];
   sols=st.cs.map(c=>solve(c.x,c.y,st.xa,st.xb,st.ya,st.yb));sol=sols[0];
-  const k=classify();render(k);facts(k);draw();
+  const k=classify();render(k);facts(k);draw();esRun(k);
   try{localStorage.setItem('edo-v2',JSON.stringify({eq:$('eq').value,conds,...Object.fromEntries(['xa','xb','ya','yb'].map(i=>[i,$(i).value]))}))}catch(e){}
 }
 
