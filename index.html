@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cálculo a la mano</title>
-<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) y matrices (operaciones, determinante, inversa, rango, sistemas y eigenvalores) y métodos numéricos (raíces, sistemas iterativos, interpolación, integración y EDO), plano fase, cálculo vectorial, sistemas de control, diagramas de bloques y bits con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
+<meta name="claude:search" content="Sitio de cálculo con panel lateral: ecuaciones diferenciales, derivadas, integrales, límites, series, transformada de Laplace (directa, inversa y solución de EDO) Fourier (series por tramos y transformada) gráficas 3D (superficies, integrales dobles con volumen, curvas de nivel y EDO en 3D) y matrices (operaciones, determinante, inversa, rango, sistemas y eigenvalores) y métodos numéricos (raíces, sistemas iterativos, interpolación, integración y EDO), plano fase, cálculo vectorial, sistemas de control, diagramas de bloques, bits y números complejos con teclado de símbolos y gráficas, más formularios buscables de derivadas, integrales e identidades trigonométricas (con botón para probar en la calculadora y comprobar identidades con números). Diseño blanco minimalista con acento verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@ return{der,prim,numF,draw}})();
   <button class="x" id="sbx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="nm"><span class="dot"></span>Cálculo a la mano</div>
   <small>Secciones</small>
-  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a><a href="#matrices" data-s="matrices"><span class="si">[ ]</span>Matrices</a><a href="#numericos" data-s="numericos"><span class="si">≈</span>Métodos numéricos</a><a href="#plano-fase" data-s="plano-fase"><span class="si">◎</span>Plano fase</a><a href="#vectorial" data-s="vectorial"><span class="si">∇</span>Cálculo vectorial</a><a href="#control" data-s="control"><span class="si">⟲</span>Sistemas de control</a><a href="#diagramas" data-s="diagramas"><span class="si">⧉</span>Diagramas de bloques</a><a href="#bits" data-s="bits"><span class="si">⊕</span>Bits y bytes</a></nav>
+  <nav><a href="#edo" data-s="edo"><span class="si">y′</span>Ecuaciones diferenciales</a><a href="#derivadas" data-s="derivadas"><span class="si">d/dx</span>Derivadas</a><a href="#integrales" data-s="integrales"><span class="si">∫</span>Integrales</a><a href="#limites" data-s="limites"><span class="si">lim</span>Límites</a><a href="#series" data-s="series"><span class="si">Σ</span>Series</a><a href="#laplace" data-s="laplace"><span class="si">ℒ</span>Laplace</a><a href="#fourier" data-s="fourier"><span class="si">ℱ</span>Fourier</a><a href="#graficas-3d" data-s="graficas-3d"><span class="si">3D</span>Gráficas 3D</a><a href="#matrices" data-s="matrices"><span class="si">[ ]</span>Matrices</a><a href="#numericos" data-s="numericos"><span class="si">≈</span>Métodos numéricos</a><a href="#plano-fase" data-s="plano-fase"><span class="si">◎</span>Plano fase</a><a href="#vectorial" data-s="vectorial"><span class="si">∇</span>Cálculo vectorial</a><a href="#control" data-s="control"><span class="si">⟲</span>Sistemas de control</a><a href="#diagramas" data-s="diagramas"><span class="si">⧉</span>Diagramas de bloques</a><a href="#bits" data-s="bits"><span class="si">⊕</span>Bits y bytes</a><a href="#complejos" data-s="complejos"><span class="si">ℂ</span>Números complejos</a></nav>
   <small style="margin-top:18px">Formularios</small>
   <nav><a href="#form-derivadas" data-s="form-derivadas"><span class="si">f′</span>Derivadas</a><a href="#form-integrales" data-s="form-integrales"><span class="si">∫dx</span>Integrales</a><a href="#form-trig" data-s="form-trig"><span class="si">sen</span>Identidades trig.</a></nav>
   <div class="ft">Herramientas para practicar cálculo.</div>
@@ -1051,6 +1051,45 @@ footer{color:var(--mut);font-size:13px;padding:0 0 40px}
 </main>
 <section class="wrap data" aria-label="Detalles"><div id="bw-data"></div></section>
 <footer class="wrap">Los enteros se calculan con BigInt a 8, 16, 32 o 64 bits exactos; los negativos se guardan en complemento a 2. Toca cualquier bit para cambiarlo.</footer>
+</div>
+<div class="view" id="v-cx" hidden>
+<style>
+#v-cx .main>section:first-child{min-width:0}
+.cxst{margin:0 0 4px;font-size:13px;color:var(--mut)}
+.cxk{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.cxbig{font-size:21px;overflow-x:auto;overflow-y:hidden;padding:6px 0 2px}
+.cxap{font-family:var(--mono);font-size:13.5px;color:var(--mut);margin-top:2px}
+.cxF{border-collapse:collapse;width:100%;font-size:14px;margin-top:4px}
+.cxF td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:middle}
+.cxF tr:last-child td{border-bottom:0}
+.cxF td:first-child{color:var(--mut);font-size:12.5px;white-space:nowrap;padding-right:10px;width:1%}
+.cxF td:last-child{overflow-x:auto;max-width:0}
+.cxsm{width:100%;height:220px;display:block;margin-top:8px}
+.cxrt{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.cxrt div{overflow-x:auto;overflow-y:hidden;font-size:15px}
+.cxwh{display:inline-block;width:62px;height:10px;border-radius:5px;vertical-align:middle;margin-right:6px;background:linear-gradient(90deg,#f33,#ff3,#3f3,#3ff,#33f,#f3f,#f33)}
+#cx-in .vxr .n{width:5.2em}
+</style>
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>Números complejos</div>
+  <h1>Números complejos</h1>
+  <div class="seg vxm" role="group" aria-label="Tema" id="cx-mode"><button type="button" data-m="O" class="on">Operaciones</button><button type="button" data-m="X">Calculadora</button><button type="button" data-m="F">Formas</button><button type="button" data-m="R">Raíces y potencias</button><button type="button" data-m="Q">Ecuaciones</button><button type="button" data-m="D">Funciones f(z)</button></div>
+  <form id="cx-fm" autocomplete="off"><div class="vxin" id="cx-in"></div><div class="foact"><button type="submit">Calcular</button></div></form>
+  <div class="pv" aria-live="polite"><small>Así se lee</small><span id="cx-pv"></span></div>
+  <div id="cx-err" class="derr" role="alert"></div>
+  <div class="help" id="cx-help"></div>
+  <div class="ex" id="cx-ex" aria-label="Ejemplos"></div>
+</header>
+<main class="wrap main">
+  <section aria-label="Plano complejo">
+    <div class="cv"><canvas id="cx-cv" class="vxcv" role="img" aria-label="Plano complejo"></canvas><div class="zb"><button id="cx-zi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="cx-zo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="cx-zh" type="button" aria-label="Vista inicial" title="Vista inicial"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button></div></div>
+    <div class="lg" id="cx-lg"></div>
+    <div class="bar"><span id="cx-bar">Arrastra para moverte · rueda o pellizco para acercar</span></div>
+  </section>
+  <section class="side" aria-label="Resultado"><h2>Resultado</h2><div class="cl" id="cx-side"></div></section>
+</main>
+<section class="wrap data" aria-label="Detalles"><div id="cx-data"></div></section>
+<footer class="wrap">Puedes escribir los complejos como 3+4i (o 3+4j), en polar como 2∠45° o 2 cis 45°, o en exponencial como 2e^(iπ/4). Logaritmos, raíces y potencias no enteras usan el valor principal, con el argumento en (−π, π].</footer>
 </div>
 <div class="view wrap" id="v-soon" hidden><div class="soon"><div class="si" id="so-ic"></div><h1 id="so-t"></h1><p id="so-d"></p><a href="#edo">Ir a ecuaciones diferenciales</a></div></div>
 </div>
@@ -5979,14 +6018,471 @@ addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new Mutatio
 </script>
 <script>
 {
-const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["matrices", "Matrices", "[ ]", null], ["numericos", "Métodos numéricos", "≈", null], ["plano-fase", "Plano fase", "◎", null], ["vectorial", "Cálculo vectorial", "∇", null], ["control", "Sistemas de control", "⟲", null], ["diagramas", "Diagramas de bloques", "⧉", null], ["bits", "Bits y bytes", "⊕", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
+const C=window.CK,M=window.math,LP=window.LP,$=id=>document.getElementById(id);
+if(C&&M&&LP){
+const{prep,esc,texH}=C;
+const kat=(el,t)=>{if(window.katex)katex.render(t,el,{throwOnError:false});else el.textContent=t},Ktx=t=>{const s=document.createElement('span');kat(s,t);return s.outerHTML};
+const card=(cls,title,body)=>`<div class="it${cls?' '+cls:''}"><b>${title}</b>${body}</div>`;
+const VARS=['x','y','z','t','s'];
+const texN=n=>n.toTex({parenthesis:'auto',implicit:'hide',handler:(x,o)=>x.type==='SymbolNode'&&VARS.includes(x.name)?' '+x.name:texH(x,o)});
+const fixv=(s,vars)=>prep(String(s).replace(new RegExp(`(?<![A-Za-z_])(${vars.join('|')})\\s*\\(`,'g'),'$1*('));
+function comp(src,vars,name){if(!String(src).trim())throw new Error(`Escribe ${name}.`);const n=M.parse(fixv(src,vars));for(const s of LP.syms(n))if(!vars.includes(s)&&!['pi','e','E','PI'].includes(s))throw new Error(`No reconozco «${s}» en ${name}. Usa ${vars.join(', ')}.`);const c=n.compile();
+  return{n,f:(...a)=>{const sc={};vars.forEach((v,i)=>sc[v]=a[i]);try{const r=c.evaluate(sc);return typeof r==='number'?r:NaN}catch(e){return NaN}}}}
+const num=(s,name)=>{const t=String(s).trim();if(!t)throw new Error(`Falta ${name}.`);let v;try{v=M.evaluate(prep(t))}catch(e){v=NaN}if(typeof v!=='number'||!isFinite(v))throw new Error(`No entiendo ${name}: «${s}».`);return v};
+const F6=v=>!isFinite(v)?'—':String(+(+v).toPrecision(6));
+const nT=v=>{if(!isFinite(v))return'\\text{—}';if(Math.abs(v)<1e-11)return'0';const fr=(x,maxd)=>{for(let d=1;d<=maxd;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<=1e-9*Math.max(1,Math.abs(x)))return[n,d]}return null};
+  let r=fr(v,100);if(r)return r[1]===1?String(r[0]):`${r[0]<0?'-':''}\\frac{${Math.abs(r[0])}}{${r[1]}}`;r=fr(v/Math.PI,12);if(r){const n=Math.abs(r[0]),sg=r[0]<0?'-':'';return r[1]===1?`${sg}${n===1?'':n}\\pi`:`${sg}\\frac{${n===1?'':n}\\pi}{${r[1]}}`}
+  for(const q of[2,3,5,6,7]){r=fr(v/Math.sqrt(q),12);if(r){const n=Math.abs(r[0]),sg=r[0]<0?'-':'';return r[1]===1?`${sg}${n===1?'':n}\\sqrt{${q}}`:`${sg}\\frac{${n===1?'':n}\\sqrt{${q}}}{${r[1]}}`}}
+  const a=Math.abs(v);return a>=1e6||a<1e-4?v.toExponential(5).replace(/e\+?(-?\d+)/,'\\cdot10^{$1}'):String(+v.toPrecision(8))};
+const dnode=(n,v)=>{try{return M.simplify(M.derivative(n,v))}catch(e){return null}};
+const dtex=n=>n?texN(n):'?';
+function colors(){const p=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};const o={ink:p('--ink'),mut:p('--mut'),line:p('--line'),g:p('--g'),b:p('--b'),bg:p('--bg')};const m=o.bg.match(/\d+/g);o.dark=m&&(+m[0]+ +m[1]+ +m[2])<300;return o}
+const ST=[[0,[98,60,234]],[0.3,[64,112,244]],[0.55,[24,182,226]],[0.8,[30,208,152]],[1,[230,200,70]]];
+const cmap=t=>{t=Math.max(0,Math.min(1,t));for(let i=1;i<ST.length;i++)if(t<=ST[i][0]){const[a,ca]=ST[i-1],[b,cb]=ST[i],u=(t-a)/(b-a);return ca.map((c,k)=>c+(cb[k]-c)*u|0)}return ST[ST.length-1][1]};
+/* ---------- motor de gráfica 2D con capa estática y partículas ---------- */
+function makePlot(id,o){const cv=$(id),ctx=cv.getContext('2d');let view=null,home=null,scene=null,layer=document.createElement('canvas'),lctx=layer.getContext('2d'),geo=null,anim=0,parts=null,vel=null;
+  const P={cv};
+  P.setHome=b=>{home=b;view={...b}};P.home=()=>{if(home)view={...home};P.draw()};P.box=()=>view;
+  P.set=(sc)=>{scene=sc;P.draw()};
+  P.draw=()=>{const w=cv.parentElement.clientWidth;if(w<80||!scene||!view)return;const H=Math.round(Math.min(Math.max(w*0.72,320),620)),dpr=window.devicePixelRatio||1;
+    if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}layer.width=cv.width;layer.height=cv.height;
+    const g=lctx;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,H);const Cc=colors();
+    // mantener proporción 1:1
+    const L=46,R=10,T=10,B=28,W=w-L-R,Hh=H-T-B;let{xa,xb,ya,yb}=view;const sxu=W/(xb-xa),syu=Hh/(yb-ya);if(o.equal!==false){const s=Math.min(sxu,syu),cx=(xa+xb)/2,cy=(ya+yb)/2;xa=cx-W/s/2;xb=cx+W/s/2;ya=cy-Hh/s/2;yb=cy+Hh/s/2;view={xa,xb,ya,yb}}
+    const sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;geo={L,T,W,Hh,xa,xb,ya,yb,sx,sy,w,H};
+    const step=r=>{const p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return(m<2?1:m<5?2:5)*p},tx=step((xb-xa)/(w<520?5:9)),ty=step((yb-ya)/(H<420?6:8)),lab=v=>String(+v.toPrecision(10));
+    g.font='11px Inter,sans-serif';g.lineWidth=1;g.strokeStyle=Cc.line;g.fillStyle=Cc.mut;g.textAlign='center';g.textBaseline='top';
+    for(let k=Math.ceil(xa/tx);k*tx<=xb;k++){const X=Math.round(sx(k*tx))+.5;g.beginPath();g.moveTo(X,T);g.lineTo(X,T+Hh);g.stroke();g.fillText(lab(k*tx),X,T+Hh+7)}
+    g.textAlign='right';g.textBaseline='middle';for(let k=Math.ceil(ya/ty);k*ty<=yb;k++){const Y=Math.round(sy(k*ty))+.5;g.beginPath();g.moveTo(L,Y);g.lineTo(L+W,Y);g.stroke();g.fillText(lab(k*ty),L-7,Y)}
+    g.strokeStyle=Cc.mut;g.lineWidth=1.2;if(ya<0&&yb>0){g.beginPath();g.moveTo(L,sy(0));g.lineTo(L+W,sy(0));g.stroke()}if(xa<0&&xb>0){g.beginPath();g.moveTo(sx(0),T);g.lineTo(sx(0),T+Hh);g.stroke()}
+    g.save();g.beginPath();g.rect(L,T,W,Hh);g.clip();g.lineCap='round';g.lineJoin='round';scene(Object.assign({ctx:g,Cc},geo));g.restore();
+    blit();if(parts)seed()};
+  function blit(){const ctx2=ctx;ctx2.setTransform(1,0,0,1,0,0);ctx2.clearRect(0,0,cv.width,cv.height);ctx2.drawImage(layer,0,0)}
+  /* partículas */
+  function seed(){if(!geo||!vel)return;const N=Math.round(Math.min(420,geo.W*geo.Hh/900));parts=[];for(let i=0;i<N;i++)parts.push(newP());
+    let sp=[];for(let i=0;i<200;i++){const x=geo.xa+Math.random()*(geo.xb-geo.xa),y=geo.ya+Math.random()*(geo.yb-geo.ya),v=vel(x,y);const s=Math.hypot(v[0],v[1]);if(isFinite(s))sp.push(s)}sp.sort((a,b)=>a-b);P.vref=sp[Math.floor(sp.length*0.85)]||1}
+  function newP(){return{x:geo.xa+Math.random()*(geo.xb-geo.xa),y:geo.ya+Math.random()*(geo.yb-geo.ya),age:0,life:60+Math.random()*140,tr:[]}}
+  function frame(){anim=0;if(!parts||!geo||cv.offsetParent===null)return;blit();const dpr=window.devicePixelRatio||1,c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.save();c.beginPath();c.rect(geo.L,geo.T,geo.W,geo.Hh);c.clip();
+    const Cc=P.cc||(P.cc=colors()),dt=(geo.xb-geo.xa)*0.0035/(P.vref||1);c.lineCap='round';
+    for(const p of parts){const v1=vel(p.x,p.y);if(!isFinite(v1[0]+v1[1])){Object.assign(p,newP());continue}const mx=p.x+v1[0]*dt/2,my=p.y+v1[1]*dt/2,v2=vel(mx,my);let nx=p.x+v2[0]*dt,ny=p.y+v2[1]*dt;const lim=(geo.xb-geo.xa)*0.05;if(Math.hypot(nx-p.x,ny-p.y)>lim){const k=lim/Math.hypot(nx-p.x,ny-p.y);nx=p.x+(nx-p.x)*k;ny=p.y+(ny-p.y)*k}
+      p.tr.push([p.x,p.y]);if(p.tr.length>9)p.tr.shift();p.x=nx;p.y=ny;p.age++;
+      if(p.age>p.life||!isFinite(nx+ny)||nx<geo.xa||nx>geo.xb||ny<geo.ya||ny>geo.yb){Object.assign(p,newP());continue}
+      const tr=p.tr;if(tr.length<2)continue;const a=Math.min(1,p.age/12,(p.life-p.age)/12);c.strokeStyle=Cc.dark?`rgba(255,255,255,${0.75*a})`:`rgba(20,24,40,${0.55*a})`;c.lineWidth=1.6;c.beginPath();c.moveTo(geo.sx(tr[0][0]),geo.sy(tr[0][1]));for(const q of tr)c.lineTo(geo.sx(q[0]),geo.sy(q[1]));c.lineTo(geo.sx(p.x),geo.sy(p.y));c.stroke()}
+    c.restore();anim=requestAnimationFrame(frame)}
+  P.particles=f=>{vel=f;P.cc=null;if(!f){parts=null;cancelAnimationFrame(anim);anim=0;blit();return}seed();if(!anim)anim=requestAnimationFrame(frame)};
+  P.resume=()=>{if(parts&&!anim)anim=requestAnimationFrame(frame)};
+  /* interacción */
+  const pp=new Map();let mv=0,raf=0,tmz=0;const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;P.draw()})};
+  const zoom=(k,px,py)=>{if(!geo||!view)return;const cx=px==null?(view.xa+view.xb)/2:geo.xa+(px-geo.L)/geo.W*(geo.xb-geo.xa),cy=py==null?(view.ya+view.yb)/2:geo.yb-(py-geo.T)/geo.Hh*(geo.yb-geo.ya);view={xa:cx+(view.xa-cx)*k,xb:cx+(view.xb-cx)*k,ya:cy+(view.ya-cy)*k,yb:cy+(view.yb-cy)*k};redraw()};
+  cv.addEventListener('pointerdown',e=>{if(!pp.size)mv=0;pp.set(e.pointerId,loc(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!pp.has(e.pointerId)||!geo)return;const b=loc(e),a=pp.get(e.pointerId);mv+=Math.hypot(b.x-a.x,b.y-a.y);
+    if(pp.size===1&&mv>5){cv.classList.add('dg');const dx=(b.x-a.x)/geo.W*(geo.xb-geo.xa),dy=(b.y-a.y)/geo.Hh*(geo.yb-geo.ya);view={xa:view.xa-dx,xb:view.xb-dx,ya:view.ya+dy,yb:view.yb+dy};redraw()}
+    else if(pp.size===2){const q=[...pp.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(a.x-q.x,a.y-q.y),d1=Math.hypot(b.x-q.x,b.y-q.y);if(d0>10&&d1>10)zoom(d0/d1)}pp.set(e.pointerId,b)});
+  const up=e=>{const was=pp.size===1&&mv<6;pp.delete(e.pointerId);if(!pp.size)cv.classList.remove('dg');if(was&&e.type==='pointerup'&&geo&&o.onClick){const p=loc(e);if(p.x>=geo.L&&p.x<=geo.L+geo.W&&p.y>=geo.T&&p.y<=geo.T+geo.Hh)o.onClick(geo.xa+(p.x-geo.L)/geo.W*(geo.xb-geo.xa),geo.yb-(p.y-geo.T)/geo.Hh*(geo.yb-geo.ya))}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);zoom(Math.exp(Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?0.05:0.0018)))),p.x,p.y)},{passive:false});
+  $(o.zi).addEventListener('click',()=>zoom(0.8));$(o.zo).addEventListener('click',()=>zoom(1.25));$(o.zh).addEventListener('click',()=>P.home());
+  new ResizeObserver(()=>P.draw()).observe(cv.parentElement);new MutationObserver(()=>{P.cc=null;P.draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{P.cc=null;P.draw()});
+  return P}
+/* utilidades de dibujo */
+function arrowAt(g,X,Y,ang,len,col,lw=1.4){const X2=X+Math.cos(ang)*len,Y2=Y+Math.sin(ang)*len;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(X-Math.cos(ang)*len*0.0,Y-Math.sin(ang)*len*0.0);g.lineTo(X2,Y2);g.stroke();const h=Math.min(6,len*0.45);g.beginPath();g.moveTo(X2+Math.cos(ang)*1,Y2+Math.sin(ang)*1);g.lineTo(X2-h*Math.cos(ang-0.45),Y2-h*Math.sin(ang-0.45));g.lineTo(X2-h*Math.cos(ang+0.45),Y2-h*Math.sin(ang+0.45));g.closePath();g.fill()}
+function field(G,vel,o={}){const{ctx:g,xa,xb,ya,yb,sx,sy,W,Hh}=G,nc=o.n||Math.max(14,Math.min(26,Math.round(W/34))),cell=W/nc,nr=Math.max(8,Math.round(Hh/cell)),V=[];
+  for(let i=0;i<nc;i++)for(let j=0;j<nr;j++){const x=xa+(i+0.5)/nc*(xb-xa),y=ya+(j+0.5)/nr*(yb-ya),v=vel(x,y),s=Math.hypot(v[0],v[1]);if(isFinite(s))V.push([x,y,v,s])}
+  const ls=V.map(q=>Math.log10(q[3]+1e-12)).filter(isFinite).sort((a,b)=>a-b),lo=ls[Math.floor(ls.length*0.05)]||0,hi=ls[Math.ceil(ls.length*0.95)-1]||1;
+  for(const[x,y,v,s]of V){if(s<1e-12)continue;const t=(Math.log10(s)-lo)/((hi-lo)||1),c=cmap(t),ang=Math.atan2(-v[1],v[0]);arrowAt(g,sx(x)-Math.cos(ang)*cell*0.3,sy(y)-Math.sin(ang)*cell*0.3,ang,cell*0.6,`rgba(${c.join(',')},${o.alpha||0.75})`,1.3)}}
+function streamline(vel,x0,y0,box,dir,h,maxN=1600){const pts=[[x0,y0]];let x=x0,y=y0;const ex=(box.xb-box.xa)*0.25,ey=(box.yb-box.ya)*0.25;
+  const nv=(x,y)=>{const v=vel(x,y),s=Math.hypot(v[0],v[1]);return s>1e-12&&isFinite(s)?[dir*v[0]/s,dir*v[1]/s]:null};
+  for(let i=0;i<maxN;i++){const k1=nv(x,y);if(!k1)break;const k2=nv(x+h/2*k1[0],y+h/2*k1[1]);if(!k2)break;const k3=nv(x+h/2*k2[0],y+h/2*k2[1]);if(!k3)break;const k4=nv(x+h*k3[0],y+h*k3[1]);if(!k4)break;
+    x+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);y+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);pts.push([x,y]);if(x<box.xa-ex||x>box.xb+ex||y<box.ya-ey||y>box.yb+ey)break;if(i>40&&Math.hypot(x-x0,y-y0)<h*0.7)break;
+    if(i>20){const p=pts[pts.length-15];if(Math.hypot(x-p[0],y-p[1])<h*2)break}}return pts}
+function drawPath(G,pts,col,lw=1.8,arrows=true){const{ctx:g,sx,sy}=G;if(pts.length<2)return;g.strokeStyle=col;g.lineWidth=lw;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(sx(x),sy(y)):g.moveTo(sx(x),sy(y)));g.stroke();
+  if(arrows&&pts.length>10)for(const f of[0.45]){const i=Math.floor(pts.length*f),a=pts[i],b=pts[Math.min(pts.length-1,i+2)];arrowAt(g,sx(a[0]),sy(a[1]),Math.atan2(sy(b[1])-sy(a[1]),sx(b[0])-sx(a[0])),7,col,lw)}}
+function dot(G,x,y,col,r=5.5){const{ctx:g,sx,sy}=G,X=sx(x),Y=sy(y);if(!isFinite(X+Y))return;const gr=g.createRadialGradient(X,Y,0,X,Y,r*3.4);gr.addColorStop(0,col+'99');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.beginPath();g.arc(X,Y,r*3.4,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(X,Y,r,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke()}
+function contour(G,f,level,col,lw=2,dash){const{ctx:g,xa,xb,ya,yb,sx,sy,W}=G,n=Math.round(Math.min(160,W/4)),m=Math.round(n*(yb-ya)/(xb-xa)),V=[];for(let i=0;i<=n;i++){V.push([]);for(let j=0;j<=m;j++)V[i].push(f(xa+(xb-xa)*i/n,ya+(yb-ya)*j/m)-level)}
+  g.save();g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=lw;g.beginPath();const P=(i,j,i2,j2)=>{const a=V[i][j],b=V[i2][j2],t=a/(a-b);return[sx(xa+(xb-xa)*(i+(i2-i)*t)/n),sy(ya+(yb-ya)*(j+(j2-j)*t)/m)]};
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const v=[V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]];if(v.some(q=>!isFinite(q)))continue;const e=[];for(const[a,b,c,d]of[[0,0,1,0],[1,0,1,1],[1,1,0,1],[0,1,0,0]]){const va=V[i+a][j+b],vb=V[i+c][j+d];if((va<0)!==(vb<0))e.push(P(i+a,j+b,i+c,j+d))}
+    if(e.length>=2){g.moveTo(...e[0]);g.lineTo(...e[1])}if(e.length===4){g.moveTo(...e[2]);g.lineTo(...e[3])}}g.stroke();g.restore()}
+function smallPlot(cv,series,o={}){const w=cv.clientWidth||300,H=cv.clientHeight||170,dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,H);const Cc=colors();
+  const all=series.flatMap(s=>s.pts).filter(p=>isFinite(p[0])&&isFinite(p[1]));if(all.length<2)return;let xa=o.xa??Math.min(...all.map(p=>p[0])),xb=o.xb??Math.max(...all.map(p=>p[0])),ya=o.ya??Math.min(...all.map(p=>p[1])),yb=o.yb??Math.max(...all.map(p=>p[1]));if(yb-ya<1e-9){ya-=1;yb+=1}const py=(yb-ya)*0.08;ya-=py;yb+=py;
+  const L=34,R=6,T=6,B=18,W=w-L-R,Hh=H-T-B,sx=x=>L+(x-xa)/(xb-xa)*W,sy=y=>T+(yb-y)/(yb-ya)*Hh;g.font='10px Inter,sans-serif';g.fillStyle=Cc.mut;g.strokeStyle=Cc.line;g.lineWidth=1;g.strokeRect(L,T,W,Hh);
+  g.textAlign='right';g.textBaseline='middle';[ya,(ya+yb)/2,yb].forEach(v=>g.fillText(String(+v.toPrecision(3)),L-4,sy(v)));g.textAlign='center';g.textBaseline='top';[xa,xb].forEach(v=>g.fillText(String(+v.toPrecision(3)),sx(v),T+Hh+4));if(o.xl)g.fillText(o.xl,L+W/2,T+Hh+4);
+  if(ya<0&&yb>0){g.strokeStyle=Cc.mut;g.beginPath();g.moveTo(L,sy(0));g.lineTo(L+W,sy(0));g.stroke()}g.save();g.beginPath();g.rect(L,T,W,Hh);g.clip();if(o.extra)o.extra(g,sx,sy,Cc);
+  for(const s of series){g.strokeStyle=s.col;g.lineWidth=s.w||2;g.beginPath();let on=false;for(const[x,y]of s.pts){if(!isFinite(y)){on=false;continue}on?g.lineTo(sx(x),sy(y)):g.moveTo(sx(x),sy(y));on=true}g.stroke();if(s.dots)for(const[x,y]of s.pts){g.fillStyle=s.col;g.beginPath();g.arc(sx(x),sy(y),s.dots,0,7);g.fill()}}g.restore()}
+/* ---------- clasificación por traza y determinante ---------- */
+function eig2(a,b,c,d){const tr=a+d,dt=a*d-b*c,ds=tr*tr-4*dt,sc=Math.max(1,Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(d)),eps=1e-10*sc*sc;
+  const r={tr,dt,ds,sc};
+  if(Math.abs(ds)<=eps){r.kind='rep';r.l=[tr/2,tr/2]}else if(ds>0){const s=Math.sqrt(ds);r.kind='real';r.l=[(tr-s)/2,(tr+s)/2]}else{r.kind='cplx';r.al=tr/2;r.be=Math.sqrt(-ds)/2}
+  const vec=l=>{const u=Math.abs(b)>1e-12*sc?[b,l-a]:Math.abs(c)>1e-12*sc?[l-d,c]:null;return u};
+  if(r.kind!=='cplx')r.v=r.l.map(l=>vec(l));
+  // tipo
+  const z=v=>Math.abs(v)<=1e-10*sc;let T,st;
+  if(z(dt)){if(z(tr)){T=(z(a)&&z(b)&&z(c)&&z(d))?'Todos los puntos son de equilibrio':'Degenerado: rectas paralelas (movimiento uniforme)';st='neutro'}else{T='Recta de puntos de equilibrio';st=tr<0?'estable':'inestable'}}
+  else if(dt<0){T='Punto silla';st='inestable'}
+  else if(r.kind==='cplx'){if(z(tr)){T='Centro';st='estable (no asintótico)'}else{T=tr<0?'Espiral (foco) estable':'Espiral (foco) inestable';st=tr<0?'asintóticamente estable':'inestable'}}
+  else if(r.kind==='rep'){const star=z(b)&&z(c)&&z(a-d);T=(star?'Nodo estrella (propio)':'Nodo degenerado (impropio)')+(tr<0?' estable':' inestable');st=tr<0?'asintóticamente estable':'inestable'}
+  else{T=tr<0?'Nodo estable (sumidero)':'Nodo inestable (fuente)';st=tr<0?'asintóticamente estable':'inestable'}
+  r.type=T;r.stab=st;r.col=/silla/i.test(T)?'#f08c00':/Centro/.test(T)?'#1c7ed6':/inestable/i.test(T)?'#e03131':/estable/i.test(T)?'#2b8a3e':'#868e96';return r}
+const lamTex=(tr,ds,sgn)=>{const r=Math.sqrt(Math.abs(ds)),rec=LP.rat?LP.rat(r,1000):null;const exact=rec&&Math.abs(rec[0]/rec[1]-r)<1e-12;
+  if(ds>=0){if(exact)return nT((tr+sgn*r)/2);return`\\frac{${nT(tr)}${sgn<0?'-':'+'}\\sqrt{${nT(ds)}}}{2}`.replace('\\frac{0+','\\frac{').replace('\\frac{0-','\\frac{-')}
+  const al=tr/2,be=r/2;return`${Math.abs(al)>1e-12?nT(al):''}${sgn<0?'-':Math.abs(al)>1e-12?'+':''}${exact?(Math.abs(be-1)<1e-12?'':nT(be)):`\\tfrac{\\sqrt{${nT(-ds)}}}{2}`}\\,i`};
+/* ===================== NÚMEROS COMPLEJOS ===================== */
+{
+let mode='O';
+const MODES=['O','X','F','R','Q','D'];
+const V={deg:true,O:{a:'3+4i',b:'1-2i',op:'mul',n:'3'},X:{f:'(z1*z2)/(z1+z2)',a:'3+4i',b:'1-2i'},F:{z:'-1+i'},R:{sub:'r',z:'8i',n:'3'},Q:{p:'z^2+2z+5=0'},D:{sub:'c',f:'(z^2-1)/(z^2+1)',mod:true,grid:false,xa:'-2',xb:'2',ya:'-2',yb:'2'}};
+try{const s=JSON.parse(localStorage.getItem('cx-v1')||'null');if(s&&s.V){V.deg=s.V.deg!==false;for(const k of MODES)if(s.V[k])Object.assign(V[k],s.V[k]);if(MODES.includes(s.mode))mode=s.mode}}catch(e){}
+const save=()=>{try{localStorage.setItem('cx-v1',JSON.stringify({mode,V}))}catch(e){}};
+/* ---------- aritmética compleja ---------- */
+const ONE=[1,0],I=[0,1],PI=Math.PI,TAU=2*Math.PI,D2=180/Math.PI;
+const cA=(a,b)=>[a[0]+b[0],a[1]+b[1]],cS=(a,b)=>[a[0]-b[0],a[1]-b[1]],cM=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cD=(a,b)=>{const c=b[0],d=b[1];if(c===0&&d===0)return[NaN,NaN];if(Math.abs(c)>=Math.abs(d)){const r=d/c,den=c+d*r;return[(a[0]+a[1]*r)/den,(a[1]-a[0]*r)/den]}const r=c/d,den=c*r+d;return[(a[0]*r+a[1])/den,(a[1]*r-a[0])/den]};
+const cAbs=a=>Math.hypot(a[0],a[1]),cArg=a=>Math.atan2(a[1]||0,a[0]);
+const cExp=a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]};
+const cLog=a=>[Math.log(cAbs(a)),cArg(a)];
+const cSqrt=a=>{const r=cAbs(a);if(r===0)return[0,0];const re=Math.sqrt((r+a[0])/2),im=Math.sqrt(Math.max(0,(r-a[0])/2));return[re,a[1]<0?-im:im]};
+const cPowI=(a,n)=>{let r=[1,0],b=a,k=Math.abs(n);while(k){if(k&1)r=cM(r,b);b=cM(b,b);k=Math.floor(k/2)}return n<0?cD(ONE,r):r};
+const cPow=(a,b)=>{if(b[1]===0&&Number.isInteger(b[0])&&Math.abs(b[0])<=4096)return cPowI(a,b[0]);if(a[0]===0&&a[1]===0)return b[0]>0?[0,0]:[NaN,NaN];
+  if(b[1]===0){const r=Math.pow(cAbs(a),b[0]),t=cArg(a)*b[0];return[r*Math.cos(t),r*Math.sin(t)]}return cExp(cM(b,cLog(a)))};
+const ch=Math.cosh,sh=Math.sinh;
+const cSin=z=>[Math.sin(z[0])*ch(z[1]),Math.cos(z[0])*sh(z[1])],cCos=z=>[Math.cos(z[0])*ch(z[1]),-Math.sin(z[0])*sh(z[1])];
+const cSinh=z=>[sh(z[0])*Math.cos(z[1]),ch(z[0])*Math.sin(z[1])],cCosh=z=>[ch(z[0])*Math.cos(z[1]),sh(z[0])*Math.sin(z[1])];
+const cAsin=z=>{const w=cLog(cA(cM(I,z),cSqrt(cS(ONE,cM(z,z)))));return[w[1],-w[0]]};
+const cAcos=z=>cS([PI/2,0],cAsin(z));
+const cAtan=z=>{const w=cS(cLog(cS(ONE,cM(I,z))),cLog(cA(ONE,cM(I,z))));return[-w[1]/2,w[0]/2]};
+const FZ={sin:cSin,cos:cCos,tan:z=>cD(cSin(z),cCos(z)),cot:z=>cD(cCos(z),cSin(z)),sec:z=>cD(ONE,cCos(z)),csc:z=>cD(ONE,cSin(z)),sinh:cSinh,cosh:cCosh,tanh:z=>cD(cSinh(z),cCosh(z)),
+  exp:cExp,log:cLog,ln:cLog,sqrt:cSqrt,cbrt:z=>cPow(z,[1/3,0]),abs:z=>[cAbs(z),0],arg:z=>[cArg(z),0],angle:z=>[cArg(z),0],conj:z=>[z[0],-z[1]],re:z=>[z[0],0],im:z=>[z[1],0],
+  asin:cAsin,acos:cAcos,atan:cAtan,cis:z=>cExp(cM(I,z))};
+const FZ2={pow:cPow,log:(z,b)=>cD(cLog(z),cLog(b)),polar:(r,t)=>cM(r,cExp(cM(I,t))),nthroot:(z,n)=>cPow(z,cD(ONE,n)),root:(z,n)=>cPow(z,cD(ONE,n))};
+const PRINC=new Set(['log','ln','sqrt','cbrt','asin','acos','atan','nthroot','root']);
+/* ---------- lectura de expresiones ---------- */
+function cprep(s){return String(s).replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/π/g,' pi ').replace(/√/g,'sqrt').replace(/²/g,'^2').replace(/³/g,'^3')
+  .replace(/\bsen\b/gi,'sin').replace(/\btg\b/gi,'tan').replace(/\barc(sin|sen|cos|tan)\b/gi,(m,a)=>'a'+a.replace(/sen/i,'sin')).replace(/(\d+(?:\.\d+)?)\s*[°º]/g,'($1*pi/180)')
+  .replace(/(\d)\s*j\b/g,'$1i').replace(/\bj\b/g,'i').replace(/\|([^|]+)\|/g,'abs($1)')}
+const CONST={i:I,pi:[PI,0],PI:[PI,0],e:[Math.E,0],E:[Math.E,0],tau:[TAU,0]};
+function ccomp(src,vars,name){const t=cprep(src).trim();if(!t)throw new Error(`Escribe ${name}.`);let n;try{n=M.parse(t)}catch(e){throw new Error(`No entiendo ${name}: revisa los paréntesis y los operadores.`)}
+  const steps=[];let princ=false;
+  const b=nd=>{let f;switch(nd.type){
+    case'ConstantNode':{if(typeof nd.value!=='number')throw new Error(`No entiendo «${nd.value}» en ${name}.`);const c=[nd.value,0];return()=>c}
+    case'SymbolNode':{const k=vars.indexOf(nd.name);if(k>=0)return e=>e[k];const c=CONST[nd.name];if(c)return()=>c;
+      throw new Error(`No reconozco «${nd.name}» en ${name}. Puedes usar ${vars.length?vars.filter(v=>v!=='w').join(', ')+', ':''}i, pi y e${/^z\d+z/.test(nd.name)?' (escribe z1*z2 con el signo de multiplicar)':''}.`)}
+    case'ParenthesisNode':return b(nd.content);
+    case'OperatorNode':{const a=nd.args.map(b);if(nd.fn==='unaryMinus'){const x=a[0];f=e=>{const v=x(e);return[-v[0]||0,-v[1]||0]}}else if(nd.fn==='unaryPlus')return a[0];
+      else{const op={add:cA,subtract:cS,multiply:cM,divide:cD,pow:cPow}[nd.fn];if(!op||a.length!==2)throw new Error(`No admito «${nd.op}» en ${name}.`);if(nd.fn==='pow')princ=true;const[x,y]=a;f=e=>op(x(e),y(e))}break}
+    case'FunctionNode':{const nm=String(nd.fn.name||'').toLowerCase(),a=nd.args.map(b);if(PRINC.has(nm))princ=true;
+      if(a.length===1&&FZ[nm]){const g=FZ[nm],x=a[0];f=e=>g(x(e))}else if(a.length===2&&FZ2[nm]){const g=FZ2[nm],[x,y]=a;f=e=>g(x(e),y(e))}
+      else throw new Error(FZ[nm]||FZ2[nm]?`${nm} lleva ${FZ[nm]?'1 argumento':'2 argumentos'}.`:`No conozco la función «${nd.fn.name}».`);break}
+    default:throw new Error(`No entiendo una parte de ${name}.`)}
+  steps.push({nd,f});return f};
+  const f=b(n);return{n,f,steps,princ}}
+const isLit=nd=>{if(!nd)return false;if(nd.type==='ConstantNode')return true;if(nd.type==='SymbolNode')return nd.name==='i'||nd.name==='pi'||nd.name==='e';if(nd.type==='ParenthesisNode')return isLit(nd.content);
+  if(nd.type==='OperatorNode'){if(nd.fn==='unaryMinus'||nd.fn==='unaryPlus')return isLit(nd.args[0]);if(nd.fn==='multiply'||nd.fn==='divide')return nd.args.every(isLit)&&nd.args.some(a=>a.type==='ConstantNode');if(nd.fn==='add'||nd.fn==='subtract')return nd.args.every(isLit)&&nd.args.every(a=>a.type!=='OperatorNode'||a.fn!=='add'&&a.fn!=='subtract')}return false};
+const texOf=nd=>{let t;try{t=nd.toTex({parenthesis:'keep',implicit:'hide'})}catch(e){t=nd.toString()}return t.replace(/\bz([12])\b/g,'z_{$1}').replace(/\\mathrm\{(ln|cis|arg|cbrt)\}/g,'\\operatorname{$1}')};
+function real(s,name){const v=zval(s,name);if(Math.abs(v[1])>1e-12*Math.max(1,Math.abs(v[0])))throw new Error(`${name} debe ser un número real.`);return v[0]}
+function zval(src,name,vars=[],env=[]){const s0=String(src).trim();if(!s0)throw new Error(`Falta ${name}.`);
+  const m=s0.match(/^(.*?)\s*(?:∠|\|_|cis\b|cis(?=[\d(\s.-]))\s*(.+)$/i);
+  if(m&&!/[a-z]$/i.test(m[1].trim().replace(/pi$/,''))){const r=m[1].trim()?real(m[1],`el módulo de ${name}`):1;let a=m[2].trim().replace(/^\((.*)\)$/,'$1').trim(),deg=V.deg;
+    if(/[°º]\s*$/.test(a)||/deg\s*$/i.test(a)){deg=true;a=a.replace(/[°º]\s*$|deg\s*$/i,'')}else if(/rad\s*$/i.test(a)){deg=false;a=a.replace(/rad\s*$/i,'')}
+    if(/π|pi/i.test(a)&&!/[°º]|deg/i.test(m[2]))deg=false;
+    const t=real(a,`el ángulo de ${name}`)*(deg?PI/180:1);return[r*Math.cos(t),r*Math.sin(t)]}
+  const c=ccomp(s0,vars,name),v=c.f(env);if(!isFinite(v[0])||!isFinite(v[1]))throw new Error(`${name} no da un número finito.`);return v}
+/* ---------- formato exacto ---------- */
+const cl=(x,s)=>{if(!isFinite(x))return x;s=Math.max(1,s);if(Math.abs(x)<1e-11*s)return 0;const r=Math.round(x);return Math.abs(x-r)<1e-10*s?r:x};
+const zc=z=>{const s=Math.hypot(z[0],z[1]);return[cl(z[0],s),cl(z[1],s)]};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+function rT(v){if(!isFinite(v))return'\\infty';if(v<0)return'-'+rT(-v);const t=nT(v);if(!t.includes('.')||t.includes('\\'))return t;
+  const q=v*v;for(let d=1;d<=12;d++){const n=Math.round(q*d);if(n>0&&n<1e8&&Math.abs(n/d-q)<1e-9*q){let m=n*d,o=1;for(let k=2;k*k<=m;k++)while(m%(k*k)===0){m/=k*k;o*=k}const g=gcd(o,d);o/=g;const dd=d/g;
+    if(m===1)return dd===1?String(o):`\\frac{${o}}{${dd}}`;const core=`${o===1?'':o}\\sqrt{${m}}`;return dd===1?core:`\\frac{${core}}{${dd}}`}}return t}
+function zT(z){if(!isFinite(z[0])||!isFinite(z[1]))return'\\infty';const[a,b]=zc(z);if(a===0&&b===0)return'0';const ib=Math.abs(b);let ta=rT(a),tb=rT(ib);const dec=x=>String(+x.toPrecision(8));if(a!==0&&b!==0){if(ta.includes('.')&&/\\(frac|sqrt)/.test(tb))tb=dec(ib);if(tb.includes('.')&&/\\(frac|sqrt)/.test(ta))ta=dec(a)}
+  const it=ib===1?'i':tb+(tb.includes('\\')?'\\,':'')+'i';if(b===0)return rT(a);if(a===0)return(b<0?'-':'')+it;return ta+(b<0?' - ':' + ')+it}
+const F6=v=>!isFinite(v)?'—':String(+(+v).toPrecision(6));
+const zN=z=>{const[a,b]=zc(z);if(!isFinite(a)||!isFinite(b))return'∞';const ib=Math.abs(b),it=(ib===1?'':F6(ib))+'i';if(b===0)return F6(a).replace('-','−');if(a===0)return(b<0?'−':'')+it;return F6(a).replace('-','−')+(b<0?' − ':' + ')+it};
+const zIn=z=>{const f=x=>String(+x.toFixed(4)),[a,b]=zc(z);if(b===0)return f(a);const ib=Math.abs(b),it=(ib===1?'':f(ib))+'i';if(a===0)return(b<0?'-':'')+it;return f(a)+(b<0?'-':'+')+it};
+const approx=z=>/\\(frac|sqrt|pi)|\./.test(zT(z))?`<div class="cxap">≈ ${esc(zN(z))}</div>`:'';
+const argP=z=>{const w=zc(z);return w[0]===0&&w[1]===0?NaN:cArg(w)};
+const nrm=t=>{let u=((t+PI)%TAU+TAU)%TAU-PI;if(Math.abs(u+PI)<1e-12)u=PI;return u};
+const aT=(t,deg=V.deg)=>{if(!isFinite(t))return'\\text{no definido}';const s=deg?nT(cl(t*D2,1))+'^{\\circ}':nT(cl(t,1));return s.startsWith('-')?'{'+s+'}':s};
+const aN=(t,deg=V.deg)=>!isFinite(t)?'—':deg?F6(t*D2)+'°':F6(t)+' rad';
+const aEq=t=>{const u=nrm(t);return Math.abs(u-t)>1e-9?`${aT(t)} \\equiv ${aT(u)}`:aT(t)};
+const unit1=r=>Math.abs(r-1)<1e-12;
+const polT=z=>{const r=cAbs(zc(z));if(r===0)return'0';return`${rT(r)}\\,\\angle\\,${aT(argP(z))}`};
+const expT=z=>{const r=cAbs(zc(z));if(r===0)return'0';const t=argP(z);if(t===0)return rT(r);const s=nT(cl(Math.abs(t),1)),rs=unit1(r)?'':rT(r);return`${rs}${rs?'\\,':''}e^{${t<0?'-':''}i${s==='1'?'':s}}`};
+const trigT=z=>{const r=cAbs(zc(z));if(r===0)return'0';const t0=aT(argP(z)),t=t0.startsWith('{')?`\\left(${t0}\\right)`:t0,rs=unit1(r)?'':rT(r);return`${rs}\\left(\\cos ${t} + i\\,\\operatorname{sen} ${t}\\right)`};
+const P_=x=>x<0?`\\left(${rT(x)}\\right)`:rT(x);
+const Z_=z=>{const w=zc(z);return(w[0]!==0&&w[1]!==0)||w[0]<0||w[1]<0?`\\left(${zT(z)}\\right)`:zT(z)};
+const fr=(n,d)=>{const nn=cl(n,1),dd=cl(d,1);if(Number.isInteger(nn)&&Number.isInteger(dd)){const g=gcd(nn,dd);return dd/g===1?String(nn/g):`\\dfrac{${nn/g}}{${dd/g}}`}return`\\dfrac{${nT(nn)}}{${nT(dd)}}`};
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',SUB='₀₁₂₃₄₅₆₇₈₉';const sup=n=>(n<0?'⁻':'')+String(Math.abs(n)).split('').map(d=>SUP[+d]).join(''),sub=n=>String(n).split('').map(d=>SUB[+d]).join('');
+function formsH(z){const w=zc(z),r=cAbs(w),t=argP(w);const row=(l,k)=>`<tr><td>${l}</td><td>${Ktx(k)}</td></tr>`;
+  return`<table class="cxF">${row('Binómica',zT(w))}${row('Polar',polT(w))}${row('Trigonométrica',trigT(w))}${row('Exponencial',expT(w))}${row('Módulo',`|z| = ${rT(r)}`)}${row('Argumento',isFinite(t)?`${aT(t,true)} = ${aT(t,false)}\\text{ rad}`:'\\text{no definido}')}</table>`}
+const big=(k,z)=>`<div class="cxbig">${Ktx(k)}</div>${z?approx(z):''}`;
+const stepsH=(title,st,pre='')=>`<h2>${title}</h2>${pre}<div class="vxeq">${st.map(([t,k])=>`<div>${t?`<p class="cxst">${esc(t)}</p>`:''}<div class="kt cxk">${Ktx(k)}</div></div>`).join('')}</div>`;
+/* ---------- dibujo en el plano de Argand ---------- */
+const COL={a:'#1c7ed6',b:'#7048e8',r:'#2b8a3e',o:'#f08c00',e:'#e03131',m:'#868e96'};
+function lbl(G,z,t,col,o={}){const{ctx:g,sx,sy,L,T,W}=G;g.save();g.font=o.font||'600 13px Inter,sans-serif';const X=sx(z[0]),Y=sy(z[1]);if(!isFinite(X+Y)){g.restore();return}const w=g.measureText(t).width;let x=X+(o.dx??9),y=Y+(o.dy??-9);if(x+w>L+W-4)x=X-9-w;if(y<T+14)y=Y+20;
+  g.lineJoin='round';g.lineWidth=4;g.strokeStyle=G.Cc.bg;g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y);g.restore()}
+function vec(G,z,col,t,o={}){const{ctx:g,sx,sy}=G,f=o.from||[0,0],X0=sx(f[0]),Y0=sy(f[1]),X=sx(z[0]),Y=sy(z[1]),Ln=Math.hypot(X-X0,Y-Y0);if(!isFinite(Ln))return;g.save();g.globalAlpha=o.alpha??1;
+  if(o.dash){g.setLineDash([6,5]);g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();g.moveTo(X0,Y0);g.lineTo(X,Y);g.stroke()}else if(Ln>3)arrowAt(g,X0,Y0,Math.atan2(Y-Y0,X-X0),Ln,col,o.lw||2.4);g.restore();
+  if(o.dot)dot(G,z[0],z[1],col,4);if(t)lbl(G,o.lblAt||z,t,col)}
+function seg(G,p,q,col,dash=[5,5],lw=1.4){const{ctx:g,sx,sy}=G;g.save();g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash);g.beginPath();g.moveTo(sx(p[0]),sy(p[1]));g.lineTo(sx(q[0]),sy(q[1]));g.stroke();g.restore()}
+function circ(G,c,r,col,dash,lw=1.3){const{ctx:g,sx,sy,xa,xb,W}=G,R=r*W/(xb-xa);if(!(R>0.5)||!isFinite(R))return;g.save();g.strokeStyle=col;g.lineWidth=lw;if(dash)g.setLineDash(dash);g.beginPath();g.arc(sx(c[0]),sy(c[1]),R,0,7);g.stroke();g.restore()}
+function arcA(G,t1,t2,rpx,col,t){if(!isFinite(t1)||!isFinite(t2)||Math.abs(t2-t1)<1e-6)return;const{ctx:g,sx,sy}=G,X=sx(0),Y=sy(0);g.save();g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();g.arc(X,Y,rpx,-t1,-t2,t2>t1);g.stroke();
+  const e=t2,h=6,ex=X+Math.cos(e)*rpx,ey=Y-Math.sin(e)*rpx,dir=t2>t1?1:-1,tg=[-Math.sin(e)*dir,-Math.cos(e)*dir];g.fillStyle=col;g.beginPath();g.moveTo(ex+tg[0]*2,ey+tg[1]*2);g.lineTo(ex-tg[0]*h+Math.cos(e)*h*0.5,ey-tg[1]*h-Math.sin(e)*h*0.5);g.lineTo(ex-tg[0]*h-Math.cos(e)*h*0.5,ey-tg[1]*h+Math.sin(e)*h*0.5);g.fill();
+  if(t){const m=(t1+t2)/2;g.font='600 12px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';const lx=X+Math.cos(m)*(rpx+15),ly=Y-Math.sin(m)*(rpx+15);g.lineWidth=3.5;g.strokeStyle=G.Cc.bg;g.strokeText(t,lx,ly);g.fillStyle=col;g.fillText(t,lx,ly)}g.restore()}
+function poly(G,pts,col,lw=1.8,dash,close){const{ctx:g,sx,sy}=G;g.save();g.strokeStyle=col;g.lineWidth=lw;if(dash)g.setLineDash(dash);g.beginPath();let on=false;for(const p of pts){if(!p||!isFinite(p[0])||!isFinite(p[1])){on=false;continue}const X=sx(p[0]),Y=sy(p[1]);on?g.lineTo(X,Y):g.moveTo(X,Y);on=true}if(close)g.closePath();g.stroke();g.restore()}
+function boxOf(pts,minS=2){let xa=0,xb=0,ya=0,yb=0;for(const p of pts)if(p&&isFinite(p[0])&&isFinite(p[1])){xa=Math.min(xa,p[0]);xb=Math.max(xb,p[0]);ya=Math.min(ya,p[1]);yb=Math.max(yb,p[1])}
+  const s=Math.max(xb-xa,yb-ya,minS),pad=s*0.2,cx=(xa+xb)/2,cy=(ya+yb)/2,hx=Math.max((xb-xa)/2+pad,s*0.35),hy=Math.max((yb-ya)/2+pad,s*0.35);return{xa:cx-hx,xb:cx+hx,ya:cy-hy,yb:cy+hy}}
+let hkey='',pick=null,ZP=null,FD=null;
+const PL=makePlot('cx-cv',{zi:'cx-zi',zo:'cx-zo',zh:'cx-zh',onClick:(x,y)=>{
+  if(mode==='F'){const b=PL.box(),u=(b.xb-b.xa)/30,e10=Math.pow(10,Math.floor(Math.log10(u))),st=[1,2,5,10].map(k=>k*e10).find(v=>v>=u);const q=v=>Math.round(v/st)*st;V.F.z=zIn([q(x),q(y)]);renderIn();run()}
+  else if(mode==='D'&&V.D.sub==='c'&&FD){pick=[x,y];sideD();PL.draw()}}});
+function plot(box,key,scene){if(key!==hkey){hkey=key;PL.setHome(box)}PL.set(scene)}
+const leg=items=>{$('cx-lg').innerHTML=items.map(([c,t])=>c==='wheel'?`<span><i class="cxwh"></i>${t}</span>`:!c?`<span>${t}</span>`:`<span><i style="background:${c}"></i>${t}</span>`).join('')};
+const bar=t=>{$('cx-bar').textContent=t};
+const pv=t=>{const e=$('cx-pv');if(t)kat(e,t);else e.textContent=''};
+/* ---------- 1. Operaciones ---------- */
+const OPS=[['add','+','suma'],['sub','−','resta'],['mul','×','producto'],['div','÷','división'],['pow','z₁ⁿ','potencia (De Moivre)'],['conj','z̄₁','conjugado'],['inv','1/z₁','inverso']];
+const UNO=new Set(['pow','conj','inv']);
+function renderO(){const o=V.O,bin=!UNO.has(o.op),a=zc(zval(o.a,'z₁')),b=bin?zc(zval(o.b,'z₂')):null;const[p,q]=a,r1=cAbs(a),t1=argP(a);let r,lhs,geo='';const st=[],ex=[];
+  if(o.op==='add'||o.op==='sub'){const s=o.op==='add'?1:-1,sg=s>0?'+':'-',[c,d]=b;r=zc([p+s*c,q+s*d]);lhs=`z_1 ${sg} z_2`;
+    st.push(['Suma (o resta) por separado las partes reales y las imaginarias',`${Z_(a)} ${sg} ${Z_(b)} = \\left(${rT(p)} ${sg} ${P_(c)}\\right) + \\left(${rT(q)} ${sg} ${P_(d)}\\right)i`]);st.push(['Resultado',`= ${zT(r)}`]);
+    geo=s>0?'Sumar complejos es sumar vectores: el resultado es la diagonal del paralelogramo que forman z₁ y z₂.':`Restar es sumar el opuesto. El vector z₁ − z₂ va de la punta de z₂ a la punta de z₁, así que |z₁ − z₂| = ${F6(cAbs(r))} es la distancia entre los dos puntos.`}
+  else if(o.op==='mul'){const[c,d]=b,r2=cAbs(b),t2=argP(b);r=zc(cM(a,b));lhs='z_1\\,z_2';
+    st.push(['Distribuye como si fueran binomios',`${Z_(a)}${Z_(b)} = ${P_(p)}\\cdot${P_(c)} + ${P_(p)}\\cdot${P_(d)}\\,i + ${P_(q)}\\cdot${P_(c)}\\,i + ${P_(q)}\\cdot${P_(d)}\\,i^2`]);
+    st.push(['Usa i² = −1 y agrupa',`= \\left(${rT(p*c)} - ${P_(q*d)}\\right) + \\left(${rT(p*d)} + ${P_(q*c)}\\right)i = ${zT(r)}`]);
+    if(r1&&r2)st.push(['En forma polar: los módulos se multiplican y los argumentos se suman',`${rT(r1)}\\angle ${aT(t1)}\\;\\cdot\\;${rT(r2)}\\angle ${aT(t2)} = ${rT(r1*r2)}\\angle ${aEq(t1+t2)}`]);
+    geo=`Multiplicar por z₂ escala por |z₂| = ${F6(r2)} y gira ${aN(t2)}. Por eso |z₁z₂| = ${F6(r1*r2)} y arg(z₁z₂) = ${aN(nrm(t1+t2))}.`;if(Math.abs(c)<1e-12&&Math.abs(d-1)<1e-12)geo='Multiplicar por i gira el vector 90° en sentido antihorario sin cambiar su tamaño.'}
+  else if(o.op==='div'){const[c,d]=b;if(c===0&&d===0)throw new Error('No se puede dividir entre 0.');const nb=[c,-d],den=c*c+d*d,num=zc(cM(a,nb)),r2=cAbs(b),t2=argP(b);r=zc(cD(a,b));lhs='\\dfrac{z_1}{z_2}';
+    if(d!==0){st.push(['Multiplica arriba y abajo por el conjugado del denominador',`\\dfrac{${zT(a)}}{${zT(b)}} = \\dfrac{${Z_(a)}${Z_(nb)}}{${Z_(b)}${Z_(nb)}}`]);
+      st.push(['Numerador: se multiplica como en el producto (con i² = −1)',`${Z_(a)}${Z_(nb)} = ${zT(num)}`]);
+      st.push(['Denominador: (c + di)(c − di) = c² + d², siempre real',`${Z_(b)}${Z_(nb)} = ${P_(c)}^2 + ${P_(d)}^2 = ${nT(den)}`]);
+      st.push(['Divide cada parte entre el denominador',`= \\dfrac{${zT(num)}}{${nT(den)}} = ${num[0]<0?'-':''}${fr(Math.abs(num[0]),den)} ${num[1]<0?'-':'+'} ${fr(Math.abs(num[1]),den)}\\,i`])}
+    else st.push(['El divisor es real: divide cada parte',`\\dfrac{${zT(a)}}{${rT(c)}} = ${fr(p,c)} ${q/c<0?'-':'+'} ${fr(Math.abs(q),Math.abs(c))}\\,i = ${zT(r)}`]);
+    if(r1)st.push(['En forma polar: los módulos se dividen y los argumentos se restan',`\\dfrac{${rT(r1)}\\angle ${aT(t1)}}{${rT(r2)}\\angle ${aT(t2)}} = ${rT(r1/r2)}\\angle ${aEq(t1-t2)}`]);
+    geo=`Dividir entre z₂ escala por 1/|z₂| = ${F6(1/r2)} y gira ${aN(-t2)} (en sentido contrario al argumento de z₂).`}
+  else if(o.op==='pow'){const n=real(o.n,'n');lhs=`z_1^{${nT(n)}}`;if(Number.isInteger(n)&&Math.abs(n)>4096)throw new Error('Usa un exponente entre −4096 y 4096.');
+    if(r1===0){if(n<=0)throw new Error('0 elevado a un exponente ≤ 0 no está definido.');r=[0,0];st.push(['',`0^{${nT(n)}} = 0`])}
+    else{r=zc(cPow(a,[n,0]));const rn=Math.pow(r1,n),th=n*t1;
+      st.push(['Escribe z₁ en forma polar',`z_1 = ${zT(a)} = ${polT(a)}`]);
+      st.push([Number.isInteger(n)?'Fórmula de De Moivre':'Valor principal (fórmula de De Moivre con el argumento principal)',`z_1^{n} = r^{n}\\left(\\cos n\\theta + i\\,\\operatorname{sen} n\\theta\\right)`]);
+      st.push(['Sustituye r y θ',`z_1^{${nT(n)}} = \\left(${rT(r1)}\\right)^{${nT(n)}}\\left(\\cos\\left(${nT(n)}\\cdot ${aT(t1)}\\right) + i\\,\\operatorname{sen}\\left(${nT(n)}\\cdot ${aT(t1)}\\right)\\right)`]);
+      st.push(['Calcula',`= ${rT(rn)}\\left(\\cos ${aT(th)} + i\\,\\operatorname{sen} ${aT(th)}\\right) = ${rT(rn)}\\left(${zT([Math.cos(th),Math.sin(th)])}\\right) = ${zT(r)}`]);
+      if(Number.isInteger(n)&&n===2)st.unshift(['Con el binomio al cuadrado: (a + bi)² = a² − b² + 2abi',`${Z_(a)}^2 = ${P_(p)}^2 - ${P_(q)}^2 + 2\\cdot${P_(p)}\\cdot${P_(q)}\\,i = ${zT(r)}`]);
+      if(p===0&&q===1&&Number.isInteger(n))st.unshift(['Las potencias de i se repiten cada 4: i⁰ = 1, i¹ = i, i² = −1, i³ = −i',`i^{${n}} = i^{${n}\\bmod 4} = i^{${((n%4)+4)%4}} = ${zT(r)}`])}
+    geo=Number.isInteger(n)?`Al elevar a la ${n}, el módulo se eleva a la ${n} (${F6(r1)} → ${F6(Math.pow(r1,n))}) y el ángulo se multiplica por ${n}.`:'Con exponente no entero hay varias respuestas posibles; aquí se da la principal.'}
+  else if(o.op==='conj'){r=[p,q===0?0:-q];lhs='\\overline{z_1}';st.push(['Cambia el signo de la parte imaginaria',`\\overline{${zT(a)}} = ${zT(r)}`]);st.push(['Propiedad útil: z por su conjugado da el módulo al cuadrado',`z\\,\\overline{z} = ${P_(p)}^2 + ${P_(q)}^2 = ${nT(p*p+q*q)} = |z|^2`]);
+    geo='El conjugado es el reflejo de z respecto al eje real: mismo módulo y argumento opuesto.'}
+  else{if(r1===0)throw new Error('0 no tiene inverso.');r=zc(cD(ONE,a));lhs='\\dfrac{1}{z_1}';const den=p*p+q*q;
+    st.push(['Multiplica arriba y abajo por el conjugado',`\\dfrac{1}{${zT(a)}} = \\dfrac{${zT([p,-q])}}{${P_(p)}^2 + ${P_(q)}^2} = \\dfrac{${zT([p,-q])}}{${nT(den)}}`]);st.push(['Resultado',`= ${zT(r)}`]);
+    st.push(['En forma polar',`\\dfrac{1}{${rT(r1)}\\angle ${aT(t1)}} = ${rT(1/r1)}\\angle ${aT(-t1)}`]);geo=`El inverso tiene módulo 1/|z| = ${F6(1/r1)} y argumento opuesto: es el reflejo de z respecto al eje real, llevado al otro lado de la circunferencia unitaria.`}
+  $('cx-side').innerHTML=card('y','Resultado',big(`${lhs} = ${zT(r)}`,r))+card('','Formas del resultado',formsH(r))+card('','Qué significa',`<p>${esc(geo)}</p>`)+
+    card('','Datos',`<table class="cxF"><tr><td>z₁</td><td>${Ktx(`${zT(a)} = ${polT(a)}`)}</td></tr>${bin?`<tr><td>z₂</td><td>${Ktx(`${zT(b)} = ${polT(b)}`)}</td></tr>`:''}</table>`);
+  $('cx-data').innerHTML=stepsH('Paso a paso',st);
+  pv(bin?`\\left(${zT(a)}\\right) ${({add:'+',sub:'-',mul:'\\cdot',div:'\\div'})[o.op]} \\left(${zT(b)}\\right)`:o.op==='pow'?`\\left(${zT(a)}\\right)^{${esc(o.n)}}`:o.op==='conj'?`\\overline{${zT(a)}}`:`\\dfrac{1}{${zT(a)}}`);
+  const pw=[];if(o.op==='pow'&&Number.isInteger(+real(o.n,'n'))&&Math.abs(real(o.n,'n'))<=40){const n=real(o.n,'n');for(let k=0;k!==n+Math.sign(n);k+=Math.sign(n)||1){pw.push(zc(cPowI(a,k)));if(!n)break}}
+  const pts=[a,r,...(b?[b]:[]),...pw];if(o.op==='inv'||o.op==='mul'||o.op==='div')pts.push([1,1],[-1,-1]);
+  const rl={add:'z₁ + z₂',sub:'z₁ − z₂',mul:'z₁·z₂',div:'z₁ / z₂',pow:'z₁'+(Number.isInteger(+o.n)?sup(+o.n):'ⁿ'),conj:'z̄₁',inv:'1/z₁'}[o.op];
+  plot(boxOf(pts),'O'+JSON.stringify([o.a,o.b,o.op,o.n]),G=>{const Cc=G.Cc;
+    if(o.op==='inv'||o.op==='mul'||o.op==='div')circ(G,[0,0],1,Cc.mut,[4,5],1);
+    if(o.op==='add'){seg(G,a,r,COL.b);seg(G,b,r,COL.a)}
+    if(o.op==='sub'){vec(G,[-b[0],-b[1]],COL.b,'−z₂',{dash:true});seg(G,a,r,COL.b);vec(G,a,COL.r,'',{from:b,alpha:.55,lw:2})}
+    if(o.op==='conj'){seg(G,a,r,COL.m,[3,4])}
+    if(o.op==='mul'||o.op==='div'){arcA(G,0,t1,26,COL.a,'');if(b)arcA(G,0,argP(b),40,COL.b,'');arcA(G,0,o.op==='mul'?t1+argP(b):t1-argP(b),56,COL.r,'')}
+    if(o.op==='pow'&&pw.length>1){poly(G,pw,COL.m,1.3,[4,4]);pw.forEach((z,k)=>{dot(G,z[0],z[1],COL.o,3)})}
+    vec(G,a,COL.a,'z₁');if(b)vec(G,b,COL.b,'z₂');vec(G,r,COL.r,rl);dot(G,r[0],r[1],COL.r,4.5)});
+  leg([[COL.a,'z₁'],...(bin?[[COL.b,'z₂']]:[]),[COL.r,'resultado'],...(o.op==='pow'&&pw.length>1?[[COL.o,'potencias intermedias']]:[]),...(o.op==='mul'||o.op==='div'?[['var(--mut)','arcos: argumentos']]:[])]);bar('Arrastra para moverte · rueda o pellizco para acercar')}
+/* ---------- 2. Calculadora ---------- */
+function renderX(){const o=V.X,a=zc(zval(o.a,'z₁')),b=zc(zval(o.b,'z₂')),env=[a,b,a,b];const c=ccomp(o.f,['z1','z2','z','w'],'la expresión');const r0=c.f(env);
+  if(!isFinite(r0[0])||!isFinite(r0[1]))throw new Error('El resultado no es un número finito (¿una división entre 0 o un polo?).');const r=zc(r0);const ft=texOf(c.n);pv(ft);
+  const uses=s=>new RegExp(`\\b${s}\\b`).test(cprep(o.f));
+  $('cx-side').innerHTML=card('y','Resultado',big(`${ft} = ${zT(r)}`.length>160?zT(r):`${ft} = ${zT(r)}`,r))+card('','Formas del resultado',formsH(r))+(c.princ?card('','Valor principal','<p>La expresión usa raíces, logaritmos o potencias que tienen varias respuestas. Se da el valor principal: el que usa el argumento en (−π, π].</p>'):'')+
+    card('','Variables',`<table class="cxF">${uses('z1')||uses('z')?`<tr><td>z₁</td><td>${Ktx(`${zT(a)} = ${polT(a)}`)}</td></tr>`:''}${uses('z2')||uses('w')?`<tr><td>z₂</td><td>${Ktx(`${zT(b)} = ${polT(b)}`)}</td></tr>`:''}</table>`);
+  const rows=c.steps.filter(s=>(s.nd.type==='OperatorNode'||s.nd.type==='FunctionNode')&&!isLit(s.nd));
+  $('cx-data').innerHTML=rows.length?`<h2>Paso a paso</h2><p style="color:var(--mut);font-size:14px">Cada fila es una parte de la expresión, de adentro hacia afuera.</p><div class="bwsc"><table class="bwT"><tr><th>#</th><th>Parte</th><th>Valor</th><th>Polar</th></tr>${rows.map((s,i)=>{const v=s.f(env);return`<tr${i===rows.length-1?' class="hl"':''}><td>${i+1}</td><td>${Ktx(texOf(s.nd))}</td><td>${Ktx(zT(v))}</td><td>${Ktx(polT(v))}</td></tr>`}).join('')}</table></div>`:'';
+  const pts=[r];if(uses('z1')||uses('z'))pts.push(a);if(uses('z2')||uses('w'))pts.push(b);
+  plot(boxOf(pts),'X'+o.f+o.a+o.b,G=>{if(uses('z1')||uses('z'))vec(G,a,COL.a,'z₁');if(uses('z2')||uses('w'))vec(G,b,COL.b,'z₂');vec(G,r,COL.r,'resultado');dot(G,r[0],r[1],COL.r,4.5)});
+  leg([[COL.a,'z₁'],[COL.b,'z₂'],[COL.r,'resultado']]);bar('Arrastra para moverte · rueda o pellizco para acercar')}
+/* ---------- 3. Formas ---------- */
+function renderF(){const z=zc(zval(V.F.z,'z')),[p,q]=z,r=cAbs(z),t=argP(z);pv(`z = ${zT(z)}`);const st=[];
+  if(r===0)st.push(['','z = 0 \\text{ tiene módulo 0 y su argumento no está definido.}']);
+  else{st.push(['Módulo: la distancia al origen (teorema de Pitágoras)',`r = |z| = \\sqrt{a^2 + b^2} = \\sqrt{${P_(p)}^2 + ${P_(q)}^2} = \\sqrt{${nT(p*p+q*q)}} = ${rT(r)}`]);
+    if(p!==0&&q!==0){const al=Math.atan(Math.abs(q/p)),Q=p>0?(q>0?'I':'IV'):(q>0?'II':'III');
+      st.push(['Ángulo de referencia (usando valores absolutos)',`\\alpha = \\arctan\\left|\\dfrac{b}{a}\\right| = \\arctan\\dfrac{${rT(Math.abs(q))}}{${rT(Math.abs(p))}} = ${aT(al)}`]);
+      const how={I:['El punto está en el cuadrante I, así que θ = α',`\\theta = ${aT(al)}`],II:['El punto está en el cuadrante II, así que θ = 180° − α',`\\theta = ${V.deg?'180^{\\circ}':'\\pi'} - ${aT(al)} = ${aT(t)}`],III:['El punto está en el cuadrante III, así que θ = −(180° − α) (o 180° + α si prefieres el ángulo positivo)',`\\theta = -\\left(${V.deg?'180^{\\circ}':'\\pi'} - ${aT(al)}\\right) = ${aT(t)}`],IV:['El punto está en el cuadrante IV, así que θ = −α',`\\theta = -${aT(al)}`]}[Q];st.push(how)}
+    else st.push(['El punto está sobre un eje, así que el ángulo se lee directo',`\\theta = ${aT(t)}`]);
+    if(t<0)st.push(['El mismo ángulo medido como positivo (sumando una vuelta)',`\\theta + ${V.deg?'360^{\\circ}':'2\\pi'} = ${aT(t+TAU)}`]);
+    st.push(['Forma polar y exponencial (fórmula de Euler: e^{iθ} = cos θ + i sen θ)',`z = ${polT(z)} = ${trigT(z)} = ${expT(z)}`]);
+    st.push(['De regreso a la forma binómica',`a = r\\cos\\theta = ${rT(r)}\\cos(${aT(t)}) = ${rT(p)},\\qquad b = r\\,\\operatorname{sen}\\theta = ${rT(r)}\\operatorname{sen}(${aT(t)}) = ${rT(q)}`])}
+  const rel=[['Conjugado',`\\overline{z} = ${zT([p,-q])}`],['Opuesto',`-z = ${zT([-p,-q])}`],...(r?[['Inverso',`\\dfrac{1}{z} = ${zT(cD(ONE,z))}`]]:[]),['Cuadrado',`z^2 = ${zT(cM(z,z))}`]];
+  $('cx-side').innerHTML=card('y','Las formas de z',formsH(z))+card('','Relacionados',`<table class="cxF">${rel.map(([l,k])=>`<tr><td>${l}</td><td>${Ktx(k)}</td></tr>`).join('')}</table>`);
+  $('cx-data').innerHTML=stepsH('Paso a paso',st);
+  plot(boxOf([z,[p,-q],[1,1],[-1,-1]]),'F'+V.F.z,G=>{const Cc=G.Cc;circ(G,[0,0],1,Cc.line,[4,5],1);if(q!==0){seg(G,[p,0],z,Cc.mut,[4,4],1.2);vec(G,[p,-q],COL.b,'z̄',{alpha:.45,dash:true})}if(p!==0)seg(G,[0,q],z,Cc.mut,[4,4],1.2);
+    if(r){const rp=Math.max(22,Math.min(46,r*G.W/(G.xb-G.xa)*0.35));arcA(G,0,t,rp,COL.o,'θ')}vec(G,z,COL.a,'z');dot(G,z[0],z[1],COL.a,5);
+    if(r)lbl(G,[p/2,q/2],'r = '+F6(r),COL.a,{dx:q>=0?-60:8,dy:q>=0?-6:16,font:'12px Inter,sans-serif'});if(p!==0)lbl(G,[p,0],'a = '+F6(p),Cc.mut,{dx:-14,dy:q>=0?18:-8,font:'12px Inter,sans-serif'});if(q!==0)lbl(G,[0,q],'b = '+F6(q),Cc.mut,{dx:6,dy:-6,font:'12px Inter,sans-serif'})});
+  leg([[COL.a,'z'],[COL.b,'conjugado z̄'],[COL.o,'argumento θ'],['var(--line)','circunferencia unitaria']]);bar('Toca el plano para poner z ahí · arrastra para moverte')}
+/* ---------- 4. Raíces y potencias ---------- */
+function renderR(){const o=V.R,z=zc(zval(o.z,'z')),n=real(o.n,'n'),r=cAbs(z),t=argP(z);if(!Number.isInteger(n))throw new Error('n debe ser un entero.');
+  if(o.sub==='r'){if(n<1||n>100)throw new Error('Para las raíces usa n entre 1 y 100.');pv(`\\sqrt[${n}]{${zT(z)}}`);
+    if(r===0){$('cx-side').innerHTML=card('y','Raíces',`<p>La única raíz de 0 es 0.</p>`);$('cx-data').innerHTML='';plot({xa:-2,xb:2,ya:-2,yb:2},'R0',G=>dot(G,0,0,COL.r,5));leg([]);return}
+    const R=Math.pow(r,1/n),W=[...Array(n)].map((_,k)=>{const ang=(t+TAU*k)/n;return{k,ang,w:zc([R*Math.cos(ang),R*Math.sin(ang)])}});
+    const st=[['Escribe z en forma polar',`z = ${zT(z)} = ${polT(z)}`],['Las n raíces tienen el mismo módulo y ángulos separados una vuelta entre n',`w_k = \\sqrt[n]{r}\\left[\\cos\\left(\\dfrac{\\theta + ${V.deg?'360^{\\circ}':'2\\pi'} k}{n}\\right) + i\\,\\operatorname{sen}\\left(\\dfrac{\\theta + ${V.deg?'360^{\\circ}':'2\\pi'} k}{n}\\right)\\right],\\quad k = 0, 1, \\dots, n-1`],
+      ['Módulo de las raíces',`\\sqrt[${n}]{${rT(r)}} = ${rT(R)}`],['Separación entre raíces consecutivas',`\\dfrac{${V.deg?'360^{\\circ}':'2\\pi'}}{${n}} = ${aT(TAU/n)}`]];
+    $('cx-data').innerHTML=stepsH('Paso a paso',st)+`<div class="bwsc" style="margin-top:14px"><table class="bwT"><tr><th>k</th><th>Ángulo</th><th>Polar</th><th>Binómica</th></tr>${W.slice(0,100).map(x=>`<tr${x.k===0?' class="hl"':''}><td>${x.k}</td><td>${Ktx(`\\dfrac{${aT(t)} + ${V.deg?'360^{\\circ}':'2\\pi'}\\cdot ${x.k}}{${n}} = ${aT(x.ang)}`)}</td><td>${Ktx(`${rT(R)}\\angle ${aT(x.ang)}`)}</td><td>${Ktx(zT(x.w))}</td></tr>`).join('')}</table></div>`;
+    $('cx-side').innerHTML=card('y',`Las ${n} raíces ${n===2?'cuadradas':n===3?'cúbicas':n===4?'cuartas':n===5?'quintas':'n-ésimas'}`,`<div class="cxrt">${W.slice(0,16).map(x=>`<div>${Ktx(`w_{${x.k}} = ${zT(x.w)}`)}</div>`).join('')}${n>16?`<p>… y ${n-16} más en la tabla de abajo.</p>`:''}</div>`)+
+      card('','Qué significa',`<p>${n>2?`Las ${n} raíces son los vértices de un polígono regular de ${n} lados`:n===2?'Las 2 raíces son opuestas':'Solo hay una raíz'}${n>1?`, sobre una circunferencia de radio ${F6(R)}, separadas ${aN(TAU/n)}.`:'.'} w₀ es la raíz principal.${n>1?' Su suma siempre es 0.':''}</p>`);
+    const ws=W.map(x=>x.w);plot(boxOf([...ws,z,[R,R],[-R,-R]]),'Rr'+o.z+n,G=>{circ(G,[0,0],R,G.Cc.mut,[4,5],1.2);if(n>2)poly(G,ws,COL.b,1.8,null,true);else if(n===2)seg(G,ws[0],ws[1],COL.b,[],1.6);
+      vec(G,z,COL.a,'z',{alpha:.6});ws.forEach((w,k)=>{dot(G,w[0],w[1],k?COL.r:COL.o,k?4:5);if(n<=16)lbl(G,w,'w'+sub(k),k?COL.r:COL.o)})});
+    leg([[COL.a,'z'],[COL.o,'raíz principal w₀'],[COL.r,'demás raíces'],[COL.b,'polígono regular']])}
+  else{if(Math.abs(n)>60)throw new Error('Para las potencias usa n entre −60 y 60.');if(r===0&&n<0)throw new Error('0 no tiene potencias negativas.');pv(`\\left(${zT(z)}\\right)^{k},\\; k = 0,\\dots,${n}`);
+    const ks=[];for(let k=0;;k+=n<0?-1:1){ks.push(k);if(k===n)break}const P=ks.map(k=>({k,w:zc(cPowI(z,k))}));const zn=P[P.length-1].w;
+    const st=[['Escribe z en forma polar',`z = ${zT(z)} = ${polT(z)}`],['Cada potencia multiplica el módulo por r y suma θ al ángulo (De Moivre)',`z^{k} = r^{k}\\left(\\cos k\\theta + i\\,\\operatorname{sen} k\\theta\\right)`],['Para k = '+n,`z^{${n}} = \\left(${rT(r)}\\right)^{${n}}\\angle\\,${aEq(n*t)} = ${zT(zn)}`]];
+    $('cx-data').innerHTML=stepsH('Paso a paso',st)+`<div class="bwsc" style="margin-top:14px"><table class="bwT"><tr><th>k</th><th>zᵏ</th><th>|zᵏ|</th><th>Argumento</th></tr>${P.map(x=>`<tr${x.k===n?' class="hl"':''}><td>${x.k}</td><td>${Ktx(zT(x.w))}</td><td class="n">${F6(cAbs(x.w))}</td><td>${Ktx(aT(argP(x.w)))}</td></tr>`).join('')}</table></div>`;
+    const beh=r===0?'Todas las potencias positivas de 0 valen 0.':unit1(r)?`Como |z| = 1, las potencias se quedan sobre la circunferencia unitaria y solo giran ${aN(t)} cada vez.`:r<1?`Como |z| = ${F6(r)} < 1, las potencias giran ${aN(t)} cada vez y se acercan al origen en espiral.`:`Como |z| = ${F6(r)} > 1, las potencias giran ${aN(t)} cada vez y se alejan del origen en espiral.`;
+    const cyc=(z[0]===0&&Math.abs(z[1])===1)?' Las potencias de ±i se repiten cada 4.':'';
+    $('cx-side').innerHTML=card('y',`z${sup(n)}`,big(`\\left(${zT(z)}\\right)^{${n}} = ${zT(zn)}`,zn))+card('','Formas',formsH(zn))+card('','Qué pasa',`<p>${esc(beh+cyc)}</p>`);
+    const sp=[];if(r>0){const m=Math.abs(n)*24;for(let i=0;i<=m;i++){const s=n*i/m,R=Math.pow(r,s);sp.push([R*Math.cos(s*t),R*Math.sin(s*t)])}}
+    plot(boxOf([...P.map(x=>x.w),[1,1],[-1,-1]]),'Rp'+o.z+n,G=>{circ(G,[0,0],1,G.Cc.mut,[4,5],1);poly(G,sp,COL.b,1.6);P.forEach(x=>{dot(G,x.w[0],x.w[1],x.k===n?COL.r:COL.o,x.k===n?5:3.5);if(P.length<=13)lbl(G,x.w,'z'+sup(x.k),x.k===n?COL.r:COL.o,{font:'600 12px Inter,sans-serif'})})});
+    leg([[COL.o,'potencias zᵏ'],[COL.r,'z'+sup(n)],[COL.b,'espiral'],['var(--mut)','circunferencia unitaria']])}
+  bar('Arrastra para moverte · rueda o pellizco para acercar')}
+/* ---------- 5. Ecuaciones polinomiales ---------- */
+function horner(c,z){let p=[0,0];for(let k=c.length-1;k>=0;k--)p=cA(cM(p,z),c[k]);return p}
+function aberth(c){const d=c.length-1,a=c.map(x=>cD(x,c[d]));let R=0;for(let k=0;k<d;k++)R=Math.max(R,2*Math.pow(cAbs(a[k]),1/(d-k)));R=R||1;
+  const H=z=>{let pv=a[d],dv=[0,0];for(let k=d-1;k>=0;k--){dv=cA(cM(dv,z),pv);pv=cA(cM(pv,z),a[k])}return[pv,dv]};
+  const zs=[...Array(d)].map((_,k)=>{const t=TAU*k/d+0.4;return[R*0.6*Math.cos(t),R*0.6*Math.sin(t)]});
+  for(let it=0;it<1500;it++){let mx=0;for(let k=0;k<d;k++){const[p,dp]=H(zs[k]);if(p[0]===0&&p[1]===0)continue;const ratio=cD(p,dp);let s=[0,0];for(let j=0;j<d;j++)if(j!==k)s=cA(s,cD(ONE,cS(zs[k],zs[j])));
+    const w=cD(ratio,cS(ONE,cM(ratio,s)));if(!isFinite(w[0])||!isFinite(w[1]))continue;zs[k]=cS(zs[k],w);mx=Math.max(mx,cAbs(w)/(1+cAbs(zs[k])))}if(mx<1e-16)break}return zs}
+function snapZ(z,Pf,scale){const base=cAbs(Pf(z)),tol=Math.max(base*4,1e-13*scale);for(let d=1;d<=12;d++){const c=[Math.round(z[0]*d)/d,Math.round(z[1]*d)/d];if(cAbs(cS(c,z))>1e-5*(1+cAbs(z)))continue;if(cAbs(Pf(c))<=tol)return c}return zc(z)}
+const facT=(w,v)=>{const[a,b]=zc(w);if(b===0)return a===0?v:a<0?`\\left(${v} + ${rT(-a)}\\right)`:`\\left(${v} - ${rT(a)}\\right)`;return`\\left(${v} - \\left(${zT(w)}\\right)\\right)`};
+function polyT(c,v){let s='';for(let k=c.length-1;k>=0;k--){const w=zc(c[k]);if(w[0]===0&&w[1]===0)continue;const pw=k===0?'':k===1?v:`${v}^{${k}}`;let t;
+  if(w[1]===0){const m=Math.abs(w[0]),ms=m===1&&k>0?'':rT(m);t=(w[0]<0?' - ':s?' + ':'')+ms+pw;if(!s&&w[0]<0)t='-'+ms+pw}else if(w[0]===0&&k>0){const m=Math.abs(w[1]);t=(w[1]<0?(s?' - ':'-'):s?' + ':'')+(m===1?'':rT(m))+'i\\,'+pw}else t=(s?' + ':'')+`\\left(${zT(w)}\\right)`+pw;s+=t}return s||'0'}
+function renderQ(){const src=cprep(V.Q.p);const parts=src.split('=');if(parts.length>2)throw new Error('Escribe una sola igualdad, por ejemplo z^2 + 1 = 0.');const L=parts[0],Rh=parts.length>1?parts[1]:'0';
+  const v=/(?<![a-z_])z(?![a-z0-9_])/i.test(src)?'z':/(?<![a-z_])x(?![a-z0-9_])/.test(src)?'x':'z';const fl=ccomp(L,[v],'el lado izquierdo'),fr_=ccomp(Rh.trim()||'0',[v],'el lado derecho');const Pf=z=>cS(fl.f([z]),fr_.f([z]));
+  pv(`${texOf(fl.n)} = ${texOf(fr_.n)}`);
+  const N=64,vals=[];for(let j=0;j<N;j++){const w=Pf([Math.cos(TAU*j/N),Math.sin(TAU*j/N)]);if(!isFinite(w[0])||!isFinite(w[1]))throw new Error('La ecuación no es polinomial: tiene divisiones entre la variable o funciones. Aquí resuelvo polinomios; para ver los ceros de otras funciones usa la pestaña Funciones f(z).');vals.push(w)}
+  let c=[];for(let k=0;k<N;k++){let s=[0,0];for(let j=0;j<N;j++){const an=-TAU*j*k/N;s=cA(s,cM(vals[j],[Math.cos(an),Math.sin(an)]))}c.push([s[0]/N,s[1]/N])}
+  const mx=Math.max(...c.map(cAbs));c=c.map(x=>[cl(x[0],mx),cl(x[1],mx)]).map(x=>[Math.abs(x[0])<1e-10*mx?0:x[0],Math.abs(x[1])<1e-10*mx?0:x[1]]);
+  let d=-1;c.forEach((x,k)=>{if(x[0]||x[1])d=k});
+  for(const z of[[1.3*Math.cos(.7),1.3*Math.sin(.7)],[0.6*Math.cos(2.1),0.6*Math.sin(2.1)],[2.6*Math.cos(-1.2),2.6*Math.sin(-1.2)],[3.1*Math.cos(2.9),3.1*Math.sin(2.9)]]){const e=cAbs(cS(Pf(z),horner(c,z))),sc=c.reduce((s,x,k)=>s+cAbs(x)*Math.pow(cAbs(z),k),1e-300);if(!(e<=1e-9*sc))throw new Error('La ecuación no es polinomial (o es de grado mayor que 40). Aquí resuelvo polinomios; para ver los ceros de otras funciones usa la pestaña Funciones f(z).')}
+  if(d>40)throw new Error('Resuelvo polinomios hasta de grado 40.');c=c.slice(0,d+1);
+  const st=[['Pasa todo a un lado: P('+v+') = 0',`${polyT(c,v)} = 0`]];let roots=[],note='';
+  if(d<=0){$('cx-side').innerHTML=card('y','Resultado',`<p>${d<0?`La igualdad se cumple para todo ${v}.`:'La ecuación no tiene solución: queda un número distinto de 0 igual a 0.'}</p>`);$('cx-data').innerHTML=stepsH('Paso a paso',st);plot({xa:-3,xb:3,ya:-3,yb:3},'Q'+V.Q.p,G=>{});leg([]);return}
+  const scale=c.reduce((s,x)=>s+cAbs(x),0);
+  if(d===1){const r=zc(cD([-c[0][0],-c[0][1]],c[1]));roots=[r];st.push(['Despeja '+v,`${v} = -\\dfrac{${zT(c[0])}}{${zT(c[1])}} = ${zT(r)}`])}
+  else if(d===2){const[C0,B,A]=c,D=zc(cS(cM(B,B),cM([4,0],cM(A,C0)))),sq=zc(cSqrt(D)),A2=cM([2,0],A),nB=[-B[0],-B[1]];
+    roots=[cD(cA(nB,sq),A2),cD(cS(nB,sq),A2)].map(r=>snapZ(r,Pf,scale));
+    st.push(['Identifica a, b y c',`a = ${zT(A)},\\quad b = ${zT(B)},\\quad c = ${zT(C0)}`]);
+    st.push(['Discriminante',`\\Delta = b^2 - 4ac = ${Z_(B)}^2 - 4${Z_(A)}${Z_(C0)} = ${zT(D)}`]);
+    if(D[1]===0&&D[0]<0)st.push(['Δ es negativo: su raíz es imaginaria, porque √(−1) = i',`\\sqrt{\\Delta} = \\sqrt{${rT(D[0])}} = \\sqrt{${rT(-D[0])}}\\;i = ${zT(sq)}`]);else st.push(['Raíz cuadrada (principal) del discriminante',`\\sqrt{\\Delta} = ${zT(sq)}`]);
+    st.push(['Fórmula general',`${v} = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a} = \\dfrac{${zT(nB)} \\pm ${Z_(sq)}}{${zT(A2)}}`]);
+    st.push(['Las dos soluciones',`${v}_1 = ${zT(roots[0])},\\qquad ${v}_2 = ${zT(roots[1])}`])}
+  else{const raw=aberth(c);const used=new Array(d).fill(false);const grp=[];for(let i=0;i<d;i++){if(used[i])continue;const g=[raw[i]];used[i]=true;for(let j=i+1;j<d;j++)if(!used[j]&&cAbs(cS(raw[i],raw[j]))<2e-4*(1+cAbs(raw[i]))){g.push(raw[j]);used[j]=true}const m=g.reduce((s,x)=>cA(s,x),[0,0]);grp.push({z:[m[0]/g.length,m[1]/g.length],m:g.length})}
+    roots=[];for(const g of grp){const s=snapZ(g.z,Pf,scale);for(let k=0;k<g.m;k++)roots.push(s)}
+    const nz=c.filter(x=>x[0]||x[1]).length;if(nz===2&&cAbs(c[0])>0){const w=cD([-c[0][0],-c[0][1]],c[d]);note=`Es de la forma ${v}^${d} = w con w = ${zN(w)}: sus soluciones son las ${d} raíces ${d}-ésimas de w (pestaña Raíces y potencias), un polígono regular.`;st.push(['Es una ecuación binómica: '+v+'ⁿ = w',`${v}^{${d}} = ${zT(w)} \\;\\Rightarrow\\; ${v} = \\sqrt[${d}]{${zT(w)}}`])}
+    else st.push(['Grado '+d+': se resuelve numéricamente (método de Aberth–Ehrlich) y se redondea a fracciones cuando la comprobación lo confirma','']);
+    roots.sort((p,q)=>Math.abs(p[1])<1e-12&&Math.abs(q[1])>=1e-12?-1:Math.abs(q[1])<1e-12&&Math.abs(p[1])>=1e-12?1:p[0]-q[0]||q[1]-p[1])}
+  roots=roots.map(zc);const realC=c.every(x=>x[1]===0);
+  const uniq=[];roots.forEach(r=>{const u=uniq.find(x=>cAbs(cS(x.z,r))<1e-9*(1+cAbs(r)));if(u)u.m++;else uniq.push({z:r,m:1})});
+  const lead=zc(c[d]),leadT=lead[1]===0?(lead[0]===1?'':lead[0]===-1?'-':rT(lead[0])):`\\left(${zT(lead)}\\right)`;
+  st.push(['Factorización',`${polyT(c,v)} = ${leadT}${uniq.map(u=>facT(u.z,v)+(u.m>1?`^{${u.m}}`:'')).join('')}`]);
+  if(d>=2){const sum=roots.reduce((s,x)=>cA(s,x),[0,0]),prod=roots.reduce((s,x)=>cM(s,x),[1,0]);st.push(['Comprobación con las fórmulas de Vieta',`\\sum ${v}_k = ${zT(sum)} = -\\dfrac{a_{${d-1}}}{a_{${d}}},\\qquad \\prod ${v}_k = ${zT(prod)} = (-1)^{${d}}\\dfrac{a_0}{a_{${d}}}`])}
+  const res=Math.max(...roots.map(r=>cAbs(Pf(r))));
+  $('cx-side').innerHTML=card('y',`${d} ${d>1?'raíces':'raíz'} (grado ${d})`,`<div class="cxrt">${uniq.map((u,i)=>`<div>${Ktx(`${v}_{${i+1}} = ${zT(u.z)}`)}${u.m>1?` <span style="color:var(--mut);font-size:13px">(${u.m===2?'doble':u.m===3?'triple':'multiplicidad '+u.m})</span>`:''}</div>`).join('')}</div>`)+
+    card('','Qué significa',`<p>Por el teorema fundamental del álgebra, un polinomio de grado ${d} tiene exactamente ${d} raíces complejas contando multiplicidad.${realC&&roots.some(r=>r[1]!==0)?' Como los coeficientes son reales, las raíces no reales vienen en pares conjugados (simétricas respecto al eje real).':''}${note?' '+esc(note):''}</p><p>Error al sustituir: ${res<1e-300?'0':res.toExponential(1)}.</p>`);
+  $('cx-data').innerHTML=stepsH('Paso a paso',st.filter(s=>s[1]!==''||s[0]),st.some(s=>s[1]==='')?'':'');
+  const rr=Math.max(...roots.map(cAbs));plot(boxOf([...roots,[1,1],[-1,-1]]),'Q'+V.Q.p,G=>{circ(G,[0,0],1,G.Cc.line,[4,5],1);if(note)circ(G,[0,0],rr,COL.b,[5,4],1.3);uniq.forEach((u,i)=>{dot(G,u.z[0],u.z[1],COL.r,5);if(uniq.length<=14)lbl(G,u.z,v+sub(i+1)+(u.m>1?' ×'+u.m:''),COL.r)})});
+  leg([[COL.r,'raíces'],['var(--line)','circunferencia unitaria'],...(note?[[COL.b,'circunferencia de las raíces']]:[])]);bar('Arrastra para moverte · rueda o pellizco para acercar')}
+/* ---------- 6. Funciones f(z) ---------- */
+const hsv=(h,s,v)=>{const i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);switch(i%6){case 0:return[v,t,p];case 1:return[q,v,p];case 2:return[p,v,t];case 3:return[p,q,v];case 4:return[t,p,v];default:return[v,p,q]}};
+let offCv=null;
+function paint(G){const{ctx:g,xa,xb,ya,yb,L,T,W,Hh}=G,s=W*Hh>420000?3:2,nw=Math.ceil(W/s),nh=Math.ceil(Hh/s);offCv=offCv||document.createElement('canvas');offCv.width=nw;offCv.height=nh;
+  const ox=offCv.getContext('2d'),im=ox.createImageData(nw,nh),d=im.data,mod=V.D.mod,grid=V.D.grid,f=FD,e=[[0,0]];
+  for(let j=0;j<nh;j++){const y=yb-(j+.5)/nh*(yb-ya);for(let i=0;i<nw;i++){const x=xa+(i+.5)/nw*(xb-xa);e[0]=[x,y];const w=f(e),k=4*(j*nw+i);d[k+3]=255;
+    if(!isFinite(w[0])||!isFinite(w[1])){d[k]=d[k+1]=d[k+2]=255;continue}const h=(Math.atan2(w[1],w[0])/TAU+1)%1,m=Math.hypot(w[0],w[1]);let v=1;
+    if(mod){const l=Math.log2(m);v=isFinite(l)?0.62+0.38*(l-Math.floor(l)):0}if(grid){const fa=Math.abs(w[0]-Math.round(w[0])),fb=Math.abs(w[1]-Math.round(w[1]));if(Math.min(fa,fb)<0.03)v*=0.5}
+    const c=hsv(h,0.88,v);d[k]=c[0]*255;d[k+1]=c[1]*255;d[k+2]=c[2]*255}}
+  ox.putImageData(im,0,0);g.save();g.imageSmoothingEnabled=true;g.globalAlpha=1;g.drawImage(offCv,L,T,nw*s,nh*s);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();if(ya<0&&yb>0){g.moveTo(L,G.sy(0));g.lineTo(L+W,G.sy(0))}if(xa<0&&xb>0){g.moveTo(G.sx(0),T);g.lineTo(G.sx(0),T+Hh)}g.stroke();g.restore()}
+function findZP(f,b){const n=97,m=97,ox=0.37,oy=0.41,X=i=>b.xa+(b.xb-b.xa)*(i+ox)/n,Y=j=>b.ya+(b.yb-b.ya)*(j+oy)/m,A=[];
+  for(let i=0;i<=n;i++){A.push([]);for(let j=0;j<=m;j++){const w=f([[X(i),Y(j)]]);A[i].push(isFinite(w[0])&&isFinite(w[1])&&(w[0]||w[1])?Math.atan2(w[1],w[0]):NaN)}}
+  const wr=x=>x-TAU*Math.round(x/TAU),out=[],hx=(b.xb-b.xa)/n,hy=(b.yb-b.ya)/m;
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const c=[A[i][j],A[i+1][j],A[i+1][j+1],A[i][j+1]];if(c.some(isNaN))continue;let s=0;for(let k=0;k<4;k++)s+=wr(c[(k+1)%4]-c[k]);const wn=Math.round(s/TAU);if(!wn)continue;
+    const pole=wn<0,g=pole?(z=>{const w=f([z]);return isFinite(w[0])&&isFinite(w[1])?cD(ONE,w):[0,0]}):(z=>f([z]));let z=[X(i)+hx/2,Y(j)+hy/2];for(let it=0;it<40;it++){const h=1e-6*(1+cAbs(z)),fz=g(z),dz=cD(cS(g(cA(z,[h,0])),g(cS(z,[h,0]))),[2*h,0]);const st_=cD(fz,dz);if(!isFinite(st_[0])||!isFinite(st_[1]))break;z=cS(z,cM(st_,[1/Math.abs(wn),0]));if(cAbs(st_)<1e-14*(1+cAbs(z)))break}
+    if(Math.abs(z[0]-X(i)-hx/2)>3*hx||Math.abs(z[1]-Y(j)-hy/2)>3*hy||!(cAbs(g(z))<1e-7))continue;for(const dd of[1,2,3,4,6,8,12]){const c2=[Math.round(z[0]*dd)/dd,Math.round(z[1]*dd)/dd];if(cAbs(cS(c2,z))<1e-6&&!(cAbs(g(c2))>cAbs(g(z))*10+1e-12)){z=c2;break}}z=zc(z);
+    if(!out.some(o=>o.pole===pole&&cAbs(cS(o.z,z))<1e-6*(1+cAbs(z))))out.push({z,ord:Math.abs(wn),pole})}
+  return out.slice(0,30)}
+function sideD(){const zs=ZP?ZP.filter(x=>!x.pole):[],ps=ZP?ZP.filter(x=>x.pole):[];const ord=o=>o===1?'':o===2?' (doble)':o===3?' (triple)':` (orden ${o})`;
+  const lst=(a,nm)=>a.length?`<div class="cxrt">${a.map(x=>`<div>${Ktx(`z = ${zT(x.z)}`)}<span style="color:var(--mut);font-size:13px">${ord(x.ord)}</span></div>`).join('')}</div>`:`<p>No encontré ${nm} en la ventana.</p>`;
+  let pk='';if(pick){const w=FD([pick]);pk=card('y','Punto elegido',`${Ktx(`z_0 = ${zT(zc(pick))}`)}<div class="cxbig" style="font-size:18px">${Ktx(`f(z_0) = ${isFinite(w[0])&&isFinite(w[1])?zT(w):'\\infty'}`)}</div>${isFinite(w[0])?`<p>|f| = ${F6(cAbs(w))}, arg f = ${aN(cArg(w))}</p>`:''}`)}
+  $('cx-side').innerHTML=pk+card(pick?'':'y','Ceros',lst(zs,'ceros'))+card('','Polos',lst(ps,'polos'))+card('','Cómo se lee el color',`<p>El color es el argumento de f(z): rojo = real positivo, amarillo ≈ 60°, verde ≈ 120°, cian = real negativo, azul ≈ 240°, magenta ≈ 300°.${V.D.mod?' Cada anillo de brillo marca que |f| se duplicó.':''}${V.D.grid?' Las líneas oscuras son donde Re f o Im f valen un entero.':''}</p><p>En un cero los colores giran en sentido antihorario (una vez por cada orden); en un polo giran al revés. Los puntos blancos son donde f no es finita.</p>`)}
+function renderD(){const o=V.D,f=ccomp(o.f,['z'],'f(z)').f;const b={xa:real(o.xa,'Re mínimo'),xb:real(o.xb,'Re máximo'),ya:real(o.ya,'Im mínimo'),yb:real(o.yb,'Im máximo')};if(!(b.xb>b.xa)||!(b.yb>b.ya))throw new Error('La ventana debe tener mínimo < máximo en Re y en Im.');
+  FD=f;let ftex;try{ftex=texOf(M.parse(cprep(o.f)))}catch(e){ftex=esc(o.f)}pv(`f(z) = ${ftex}`);const key='D'+o.sub+o.f+JSON.stringify(b);
+  if(o.sub==='c'){if(key!==hkey){ZP=findZP(f,b);pick=null}sideD();
+    $('cx-data').innerHTML=`<h2>Coloreado de dominio</h2><p style="color:var(--mut);font-size:14.5px;max-width:760px">Una función compleja manda un plano a otro, así que su gráfica necesitaría cuatro dimensiones. El truco es pintar cada punto z con un color que depende del valor f(z): el tono indica el argumento y el brillo, el módulo. Así se ven de un vistazo los ceros (donde se juntan todos los colores), los polos y los cortes de rama (donde el color salta de golpe).</p>${ZP.length?`<div class="bwsc"><table class="bwT"><tr><th>Tipo</th><th>z</th><th>Orden</th></tr>${ZP.map(x=>`<tr><td>${x.pole?'Polo':'Cero'}</td><td>${Ktx(zT(x.z))}</td><td class="n">${x.ord}</td></tr>`).join('')}</table></div>`:''}`;
+    plot(b,key,G=>{paint(G);for(const x of ZP||[]){const X=G.sx(x.z[0]),Y=G.sy(x.z[1]),g=G.ctx;g.save();g.lineWidth=2.2;if(x.pole){g.strokeStyle='#000';g.beginPath();g.moveTo(X-6,Y-6);g.lineTo(X+6,Y+6);g.moveTo(X+6,Y-6);g.lineTo(X-6,Y+6);g.stroke();g.strokeStyle='#fff';g.lineWidth=1;g.stroke()}else{g.strokeStyle='#fff';g.beginPath();g.arc(X,Y,6,0,7);g.stroke();g.strokeStyle='#000';g.lineWidth=1;g.beginPath();g.arc(X,Y,7.5,0,7);g.stroke()}g.restore()}
+      if(pick){dot(G,pick[0],pick[1],'#ffffff',4.5)}});
+    leg([['wheel','arg f(z): rojo = real positivo, cian = real negativo'],['','○ cero · ✕ polo']]);bar('Toca un punto para ver f(z) ahí · arrastra para moverte · rueda o pellizco para acercar')}
+  else{const NL=9,NS=360,fam=[];for(let k=0;k<NL;k++){const x=b.xa+(b.xb-b.xa)*k/(NL-1),y=b.ya+(b.yb-b.ya)*k/(NL-1),pv_=[],ph=[],zv=[],zh=[];for(let s=0;s<=NS;s++){const u=s/NS,p1=[x,b.ya+(b.yb-b.ya)*u],p2=[b.xa+(b.xb-b.xa)*u,y];zv.push(p1);zh.push(p2);pv_.push(f([p1]));ph.push(f([p2]))}
+      fam.push({v:true,k,z:zv,w:pv_},{v:false,k,z:zh,w:ph})}
+    const all=fam.flatMap(F=>F.w).filter(w=>isFinite(w[0])&&isFinite(w[1]));if(!all.length)throw new Error('f(z) no da valores finitos en esa región.');const q=(arr,p)=>{const s=arr.slice().sort((a,b)=>a-b);return s[Math.min(s.length-1,Math.max(0,Math.floor(p*(s.length-1))))]};
+    const xs=all.map(w=>w[0]),ys=all.map(w=>w[1]),wb=boxOf([[q(xs,.02),q(ys,.02)],[q(xs,.98),q(ys,.98)]],0.5),jump=Math.hypot(wb.xb-wb.xa,wb.yb-wb.ya)*0.25;
+    const brk=pts=>{const o=[];let prev=null;for(const p of pts){if(!isFinite(p[0])||!isFinite(p[1])){o.push(null);prev=null;continue}if(prev&&Math.hypot(p[0]-prev[0],p[1]-prev[1])>jump)o.push(null);o.push(p);prev=p}return o};
+    const shade=(F)=>{const t=F.k/(NL-1);return F.v?`hsl(${210+t*20},80%,${38+t*22}%)`:`hsl(${28+t*12},92%,${42+t*16}%)`};
+    $('cx-side').innerHTML=card('y','Región en el plano z',`<canvas class="cxsm" id="cx-zc" aria-label="Región original"></canvas><p>Rectángulo ${F6(b.xa)} ≤ Re z ≤ ${F6(b.xb)}, ${F6(b.ya)} ≤ Im z ≤ ${F6(b.yb)}. Las líneas azules tienen Re z constante y las naranjas, Im z constante.</p>`)+
+      card('','Qué ves a la izquierda',`<p>La imagen de esas líneas en el plano w = f(z). Donde f′(z) ≠ 0 la transformación es conforme: las curvas imagen se siguen cortando en ángulo recto, aunque se doblen.</p>`);
+    const cz=$('cx-zc');if(cz){const w=cz.clientWidth||300,H=cz.clientHeight||220,dpr=window.devicePixelRatio||1;cz.width=w*dpr;cz.height=H*dpr;const g=cz.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const Cc=colors();const sp=Math.max(b.xb-b.xa,b.yb-b.ya)*1.25,cx=(b.xa+b.xb)/2,cy=(b.ya+b.yb)/2,sc=Math.min(w,H)/sp,sx=x=>w/2+(x-cx)*sc,sy=y=>H/2-(y-cy)*sc;
+      g.strokeStyle=Cc.line;g.lineWidth=1;g.beginPath();g.moveTo(0,sy(0));g.lineTo(w,sy(0));g.moveTo(sx(0),0);g.lineTo(sx(0),H);g.stroke();for(const F of fam){g.strokeStyle=shade(F);g.lineWidth=F.k===0||F.k===NL-1?2.4:1.5;g.beginPath();g.moveTo(sx(F.z[0][0]),sy(F.z[0][1]));g.lineTo(sx(F.z[NS][0]),sy(F.z[NS][1]));g.stroke()}
+      g.fillStyle=Cc.mut;g.font='11px Inter,sans-serif';g.fillText('plano z',8,14)}
+    $('cx-data').innerHTML=`<h2>Mapeo conforme</h2><p style="color:var(--mut);font-size:14.5px;max-width:760px">Cada punto z del rectángulo se manda a w = f(z). Ver qué les pasa a las líneas rectas ayuda a entender la función: z² dobla los ángulos en el origen, eᶻ convierte rectas verticales en circunferencias y horizontales en rayos, y las transformaciones de Möbius (az + b)/(cz + d) mandan rectas y circunferencias a rectas y circunferencias.</p>`;
+    plot(wb,key,G=>{for(const F of fam)poly(G,brk(F.w),shade(F),F.k===0||F.k===NL-1?2.6:1.6)});
+    leg([['hsl(220,80%,48%)','Re z constante'],['hsl(34,92%,50%)','Im z constante']]);bar('Plano w = f(z) · arrastra para moverte · rueda o pellizco para acercar')}}
+/* ---------- entrada, ayuda y ejemplos ---------- */
+const segH=(key,cur,items)=>`<div class="seg vxs" role="group" data-g="${key}">${items.map(([v,t])=>`<button type="button" data-v="${v}"${String(v)===String(cur)?' class="on"':''}>${t}</button>`).join('')}</div>`;
+const fld=(o,k,lb,cls='e',ph='')=>`<input class="${cls}" data-k="${k}" value="${esc(o[k])}" aria-label="${esc(lb)}"${ph?` placeholder="${esc(ph)}"`:''} spellcheck="false" autocapitalize="off" autocomplete="off">`;
+const degRow=()=>`<div class="vxr"><span class="l">Ángulos</span>${segH('deg',V.deg?1:0,[[1,'grados'],[0,'radianes']])}</div>`;
+function renderIn(){let h='';const o=V[mode];
+  if(mode==='O')h+=`<div class="vxr"><span class="l">z₁ =</span>${fld(o,'a','z₁')}</div>${UNO.has(o.op)?'':`<div class="vxr"><span class="l">z₂ =</span>${fld(o,'b','z₂')}</div>`}${o.op==='pow'?`<div class="vxr"><span class="l">n =</span>${fld(o,'n','Exponente n','n')}</div>`:''}<div class="bwops" role="group" aria-label="Operación">${OPS.map(x=>`<button type="button" data-op="${x[0]}"${x[0]===o.op?' class="on"':''} title="${esc(x[2])}">${esc(x[1])}</button>`).join('')}</div>`+degRow();
+  else if(mode==='X')h+=`<div class="vxr"><span class="l">f =</span>${fld(o,'f','Expresión')}</div><div class="vxr"><span class="l">z₁ =</span>${fld(o,'a','z₁')}</div><div class="vxr"><span class="l">z₂ =</span>${fld(o,'b','z₂')}</div>`+degRow();
+  else if(mode==='F')h+=`<div class="vxr"><span class="l">z =</span>${fld(o,'z','z')}</div>`+degRow();
+  else if(mode==='R')h+=segH('sub',o.sub,[['r','Raíces n-ésimas'],['p','Potencias zᵏ']])+`<div class="vxr"><span class="l">z =</span>${fld(o,'z','z')}</div><div class="vxr"><span class="l">n =</span>${fld(o,'n','n','n')}</div>`+degRow();
+  else if(mode==='Q')h+=`<div class="vxr"><span class="l">P(z)</span>${fld(o,'p','Ecuación')}</div>`;
+  else h+=segH('sub',o.sub,[['c','Coloreado de dominio'],['m','Mapeo z → w']])+`<div class="vxr"><span class="l">f(z) =</span>${fld(o,'f','f(z)')}</div><div class="vxr"><span class="l">Re z</span><span class="t">de</span>${fld(o,'xa','Re mínimo','n')}<span class="t">a</span>${fld(o,'xb','Re máximo','n')}</div><div class="vxr"><span class="l">Im z</span><span class="t">de</span>${fld(o,'ya','Im mínimo','n')}<span class="t">a</span>${fld(o,'yb','Im máximo','n')}</div>${o.sub==='c'?`<div class="vxr"><label><input type="checkbox" data-c="mod"${o.mod?' checked':''}>Anillos de |f|</label><label><input type="checkbox" data-c="grid"${o.grid?' checked':''}>Rejilla (Re f, Im f enteros)</label></div>`:''}`;
+  $('cx-in').innerHTML=h}
+const HELP={O:'Escribe z₁ y z₂ como 3+4i, en polar como 2∠30° o en exponencial como 2e^(iπ/6). Elige la operación para verla paso a paso y en el plano.',
+  X:'Escribe cualquier expresión con z1, z2, i, π y e. Funciones: sqrt, cbrt, exp, ln, log, sin, cos, tan, sinh, cosh, asin, conj, re, im, abs, arg, cis. Ejemplo: (z1·z2)/(z1+z2).',
+  F:'Escribe un complejo en cualquier forma: 3+4i, −2i, 2∠150°, 5 cis 30°, 2e^(iπ/3). También puedes tocar el plano para colocarlo.',
+  R:'Las raíces n-ésimas de z son n números que, elevados a la n, dan z. Las potencias muestran cómo gira y crece zᵏ.',
+  Q:'Escribe una ecuación polinomial en z, por ejemplo z^2 + 2z + 5 = 0 o z^3 = 8i. Los coeficientes también pueden ser complejos.',
+  D:'Escribe f(z), por ejemplo (z^2 − 1)/(z^2 + 1), e^z o sin(z). El coloreado de dominio muestra ceros y polos; el mapeo muestra cómo f deforma una rejilla.'};
+const EX={O:[['(3+4i)(1−2i)',{a:'3+4i',b:'1-2i',op:'mul'}],['(2+3i)/(1−i)',{a:'2+3i',b:'1-i',op:'div'}],['Suma (1+2i)+(3−i)',{a:'1+2i',b:'3-i',op:'add'}],['Distancia: (5+i)−(2+5i)',{a:'5+i',b:'2+5i',op:'sub'}],['(1+i)⁸',{a:'1+i',op:'pow',n:'8'}],['i²⁰²⁶',{a:'i',op:'pow',n:'2026'}],['(√3+i)⁶',{a:'sqrt(3)+i',op:'pow',n:'6'}],['Multiplicar por i (girar 90°)',{a:'2+i',b:'i',op:'mul'}],['2∠30° × 3∠45°',{a:'2∠30°',b:'3∠45°',op:'mul'}],['Conjugado de 4−3i',{a:'4-3i',op:'conj'}],['1/(3+4i)',{a:'3+4i',op:'inv'}]],
+  X:[['e^(iπ) + 1',{f:'e^(i*pi)+1'}],['iⁱ',{f:'i^i'}],['√(−4)',{f:'sqrt(-4)'}],['ln(−1)',{f:'ln(-1)'}],['sen(1+2i)',{f:'sin(1+2i)'}],['Impedancias en paralelo',{f:'(z1*z2)/(z1+z2)',a:'3+4i',b:'1-2i'}],['|z₁ − z₂|',{f:'abs(z1-z2)',a:'1+i',b:'4+5i'}],['Raíz cúbica principal de −8',{f:'cbrt(-8)'}],['cos(i) = cosh(1)',{f:'cos(i)'}],['(1+i)^(1+i)',{f:'(1+i)^(1+i)'}],['z₁·conj(z₁) = |z₁|²',{f:'z1*conj(z1)',a:'3+4i'}]],
+  F:[['−1 + i',{z:'-1+i'}],['3 + 4i',{z:'3+4i'}],['1 − √3 i',{z:'1-sqrt(3)i'}],['−2i',{z:'-2i'}],['−3',{z:'-3'}],['2∠150°',{z:'2∠150°'}],['5 cis 30°',{z:'5 cis 30°'}],['2e^(iπ/3)',{z:'2e^(i*pi/3)'}],['−4 − 4i',{z:'-4-4i'}]],
+  R:[['Raíces cúbicas de 8i',{sub:'r',z:'8i',n:'3'}],['Raíces cúbicas de 1',{sub:'r',z:'1',n:'3'}],['Raíces cuartas de −16',{sub:'r',z:'-16',n:'4'}],['√(3+4i)',{sub:'r',z:'3+4i',n:'2'}],['Raíces sextas de −1',{sub:'r',z:'-1',n:'6'}],['Raíces 12-ésimas de 1',{sub:'r',z:'1',n:'12'}],['Potencias de 1+i',{sub:'p',z:'1+i',n:'8'}],['Potencias de i',{sub:'p',z:'i',n:'8'}],['Espiral hacia adentro',{sub:'p',z:'0.9∠30°',n:'24'}],['Giro de 45°',{sub:'p',z:'1∠45°',n:'8'}]],
+  Q:[['z² + 2z + 5 = 0',{p:'z^2+2z+5=0'}],['z² − 4z + 13 = 0',{p:'z^2-4z+13=0'}],['z² = i',{p:'z^2=i'}],['z³ = 8i',{p:'z^3=8i'}],['z³ − 1 = 0',{p:'z^3-1=0'}],['z⁴ + 16 = 0',{p:'z^4+16=0'}],['z³ − 3z² + 4z − 2 = 0',{p:'z^3-3z^2+4z-2=0'}],['(1+i)z² − 3z + (2−i) = 0',{p:'(1+i)z^2-3z+(2-i)=0'}],['z⁵ = 1',{p:'z^5=1'}],['(z − 1)²(z² + 1) = 0',{p:'(z-1)^2*(z^2+1)=0'}]],
+  D:[['(z² − 1)/(z² + 1)',{sub:'c',f:'(z^2-1)/(z^2+1)',xa:'-2',xb:'2',ya:'-2',yb:'2'}],['z',{sub:'c',f:'z',xa:'-2',xb:'2',ya:'-2',yb:'2'}],['z³ − 1',{sub:'c',f:'z^3-1',xa:'-2',xb:'2',ya:'-2',yb:'2'}],['1/z',{sub:'c',f:'1/z',xa:'-2',xb:'2',ya:'-2',yb:'2'}],['e^z',{sub:'c',f:'e^z',xa:'-3',xb:'3',ya:'-7',yb:'7'}],['sen(z)',{sub:'c',f:'sin(z)',xa:'-7',xb:'7',ya:'-3',yb:'3'}],['√z (corte de rama)',{sub:'c',f:'sqrt(z)',xa:'-2',xb:'2',ya:'-2',yb:'2'}],['ln(z)',{sub:'c',f:'ln(z)',xa:'-2',xb:'2',ya:'-2',yb:'2'}],['tan(z)',{sub:'c',f:'tan(z)',xa:'-4',xb:'4',ya:'-2',yb:'2'}],
+    ['Mapeo: z²',{sub:'m',f:'z^2',xa:'0',xb:'2',ya:'0',yb:'2'}],['Mapeo: eᶻ',{sub:'m',f:'e^z',xa:'-1',xb:'1',ya:'-pi',yb:'pi'}],['Mapeo: 1/z',{sub:'m',f:'1/z',xa:'0.2',xb:'2',ya:'-1',yb:'1'}],['Möbius: semiplano → disco',{sub:'m',f:'(z-i)/(z+i)',xa:'-3',xb:'3',ya:'0',yb:'3'}],['Joukowski z + 1/z',{sub:'m',f:'z+1/z',xa:'0.3',xb:'2',ya:'0.3',yb:'2'}],['sen(z)',{sub:'m',f:'sin(z)',xa:'-pi/2',xb:'pi/2',ya:'0',yb:'1.5'}]]};
+function setMode(m){mode=m;$('cx-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('cx-help').textContent=HELP[m];$('cx-ex').innerHTML=EX[m].map((e,i)=>`<button type="button" data-i="${i}">${esc(e[0])}</button>`).join('');hkey='';renderIn()}
+function run(){const er=$('cx-err');er.style.display='none';try{({O:renderO,X:renderX,F:renderF,R:renderR,Q:renderQ,D:renderD})[mode]();save()}catch(e){er.textContent=String(e&&e.message||e);er.style.display='block'}}
+let tm=0;
+$('cx-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;setMode(b.dataset.m);run()});
+$('cx-ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(V[mode],EX[mode][+b.dataset.i][1]);renderIn();run()});
+$('cx-in').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.op){V.O.op=b.dataset.op;renderIn();run();return}const g=b.parentElement.dataset.g;if(!g)return;const v=b.dataset.v;if(g==='deg')V.deg=v==='1';else if(g==='sub')V[mode].sub=v;renderIn();run()});
+$('cx-in').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;V[mode][k]=t.value;clearTimeout(tm);tm=setTimeout(run,mode==='D'?450:250)});
+$('cx-in').addEventListener('change',e=>{const t=e.target,k=t.dataset.c;if(!k)return;V.D[k]=t.checked;run()});
+$('cx-fm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);run()});
+setMode(mode);let started=false;const go=()=>{if($('v-cx').hidden||started)return;started=true;run()};
+addEventListener('hashchange',()=>setTimeout(go,0));setTimeout(go,0);new MutationObserver(()=>setTimeout(go,0)).observe($('v-cx'),{attributes:true,attributeFilter:['hidden']});
+}
+}
+}
+</script>
+<script>
+{
+const S=[["edo", "Ecuaciones diferenciales", "y′", null], ["derivadas", "Derivadas", "d/dx", null], ["integrales", "Integrales", "∫", null], ["limites", "Límites", "lim", null], ["series", "Series", "Σ", null], ["laplace", "Transformada de Laplace", "ℒ", null], ["fourier", "Fourier", "ℱ", null], ["graficas-3d", "Gráficas 3D", "3D", null], ["matrices", "Matrices", "[ ]", null], ["numericos", "Métodos numéricos", "≈", null], ["plano-fase", "Plano fase", "◎", null], ["vectorial", "Cálculo vectorial", "∇", null], ["control", "Sistemas de control", "⟲", null], ["diagramas", "Diagramas de bloques", "⧉", null], ["bits", "Bits y bytes", "⊕", null], ["complejos", "Números complejos", "ℂ", null], ["form-derivadas", "Formulario de derivadas", "f′", null], ["form-integrales", "Formulario de integrales", "∫dx", null], ["form-trig", "Identidades trigonométricas", "sen", null]];
 const $=id=>document.getElementById(id),sb=$('sb'),sc=$('scrim'),bo=$('sbo');
 const open=o=>{sb.classList.toggle('open',o);sc.classList.toggle('on',o);bo.setAttribute('aria-expanded',o)};
 bo.addEventListener('click',()=>open(true));$('sbx').addEventListener('click',()=>open(false));sc.addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 function route(){const h=location.hash.slice(1),k=S.some(s=>s[0]===h)?h:'edo',s=S.find(x=>x[0]===k);
   document.querySelectorAll('.sb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===k)&&a.setAttribute('aria-current','page'));
-  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d',matrices:'v-mx',numericos:'v-nm','plano-fase':'v-pf',vectorial:'v-vc',control:'v-ct',diagramas:'v-bd',bits:'v-bw','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
+  const V={edo:'v-edo',derivadas:'v-der',integrales:'v-int',limites:'v-lim',series:'v-ser',laplace:'v-lap',fourier:'v-fou','graficas-3d':'v-g3d',matrices:'v-mx',numericos:'v-nm','plano-fase':'v-pf',vectorial:'v-vc',control:'v-ct',diagramas:'v-bd',bits:'v-bw',complejos:'v-cx','form-derivadas':'v-fd','form-integrales':'v-fi','form-trig':'v-ft'};for(const[n,id]of Object.entries(V))$(id).hidden=n!==k;$('v-soon').hidden=k in V;
   if(!(k in V)){$('so-ic').textContent=s[2];$('so-t').textContent=s[1]+': muy pronto';$('so-d').textContent=s[3]}
   document.title=(k==='edo'?'Ecuaciones diferenciales':s[1])+' · Cálculo a la mano';open(false);if(h)window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
